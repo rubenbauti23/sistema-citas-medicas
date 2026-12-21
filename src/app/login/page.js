@@ -2,12 +2,9 @@
 "use client";
 
 import { useState } from "react";
-import { useRouter } from "next/navigation";
 import styles from "./page.module.css";
 
 export default function LoginPage() {
-  const router = useRouter();
-
   const [mostrarPassword, setMostrarPassword] = useState(false);
   const [mensaje, setMensaje] = useState("");
   const [cargando, setCargando] = useState(false);
@@ -42,8 +39,7 @@ export default function LoginPage() {
       }
 
       // La cookie ya fue creada por el servidor.
-      router.replace("/dashboard");
-      router.refresh();
+      window.location.replace(resultado.destino);
     } catch (error) {
       console.error("Error al iniciar sesión:", error);
       setMensaje("No se pudo conectar con el servidor.");
@@ -79,6 +75,8 @@ export default function LoginPage() {
                 type="text"
                 placeholder="Ingresa tu usuario"
                 autoComplete="username"
+                autoCapitalize="none"
+                spellCheck={false}
                 required
                 disabled={cargando}
               />

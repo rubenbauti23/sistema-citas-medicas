@@ -1,20 +1,13 @@
-
 import { NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
-import { obtenerUsuarioActual } from "@/lib/dal";
+import { verificarAcceso } from "@/lib/dal";
 
 export const runtime = "nodejs";
 
 export async function PATCH(request, context) {
   try {
-    const usuario = await obtenerUsuarioActual();
-
-    if (!usuario) {
-      return NextResponse.json(
-        { mensaje: "Debes iniciar sesión." },
-        { status: 401 }
-      );
-    }
+    const { error } = await verificarAcceso();
+    if (error) return error;
 
     const parametros = await context.params;
     const idPaciente = Number(parametros.idPaciente);

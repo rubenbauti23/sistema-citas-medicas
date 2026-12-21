@@ -1,9 +1,9 @@
 
-import { exigirUsuario } from "@/lib/dal";
+import { exigirPersonal } from "@/lib/dal";
 import PacientesClient from "./PacientesClient";
 
 export default async function PacientesPage() {
-  await exigirUsuario();
+  await exigirPersonal();
 
   return <PacientesClient />;
 }

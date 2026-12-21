@@ -1,6 +1,6 @@
 
 import { prisma } from "@/lib/prisma";
-import { exigirUsuario } from "@/lib/dal";
+import { exigirPersonal } from "@/lib/dal";
 import DashboardClient from "./DashboardClient";
 
 function obtenerFechaBolivia() {
@@ -47,7 +47,7 @@ function convertirHora(hora) {
 }
 
 export default async function DashboardPage() {
-  const usuario = await exigirUsuario();
+  const usuario = await exigirPersonal();
 
   const fechaHoy = obtenerFechaBolivia();
   const minutosActuales = obtenerHoraBolivia();

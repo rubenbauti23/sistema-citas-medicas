@@ -1,44 +1,16 @@
-
 import { NextResponse } from "next/server";
 import bcrypt from "bcryptjs";
 import { prisma } from "@/lib/prisma";
-import { obtenerUsuarioActual } from "@/lib/dal";
+import { verificarAcceso } from "@/lib/dal";
 
 export const runtime = "nodejs";
-
-// Verifica que la solicitud pertenezca a un administrador.
-async function verificarAdministrador() {
-  const usuario = await obtenerUsuarioActual();
-
-  if (!usuario) {
-    return {
-      autorizado: false,
-      respuesta: NextResponse.json(
-        { mensaje: "Debes iniciar sesión." },
-        { status: 401 }
-      ),
-    };
-  }
-
-  if (usuario.rol !== "ADMINISTRADOR") {
-    return {
-      autorizado: false,
-      respuesta: NextResponse.json(
-        { mensaje: "No tienes permisos para realizar esta acción." },
-        { status: 403 }
-      ),
-    };
-  }
-
-  return { autorizado: true, usuario };
-}
 
 // GET: listar usuarios.
 export async function GET() {
   try {
-    const acceso = await verificarAdministrador();
+    const acceso = await verificarAcceso(["ADMINISTRADOR"]);
 
-    if (!acceso.autorizado) return acceso.respuesta;
+    if (acceso.error) return acceso.error;
 
     const usuarios = await prisma.usuario.findMany({
       select: {
@@ -67,9 +39,9 @@ export async function GET() {
 // POST: registrar un usuario.
 export async function POST(request) {
   try {
-    const acceso = await verificarAdministrador();
+    const acceso = await verificarAcceso(["ADMINISTRADOR"]);
 
-    if (!acceso.autorizado) return acceso.respuesta;
+    if (acceso.error) return acceso.error;
 
     const datos = await request.json();
 
@@ -109,9 +81,9 @@ export async function POST(request) {
       );
     }
 
-    if (!["ADMINISTRADOR", "SECRETARIA", "DOCTORA"].includes(rol)) {
+    if (!["ADMINISTRADOR", "SECRETARIA"].includes(rol)) {
       return NextResponse.json(
-        { mensaje: "El rol seleccionado no es válido." },
+        { mensaje: "Crea las cuentas médicas desde Doctoras." },
         { status: 400 }
       );
     }

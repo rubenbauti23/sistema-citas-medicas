@@ -1,43 +1,16 @@
-
 import { NextResponse } from "next/server";
 import bcrypt from "bcryptjs";
 import { prisma } from "@/lib/prisma";
-import { obtenerUsuarioActual } from "@/lib/dal";
+import { verificarAcceso } from "@/lib/dal";
 
 export const runtime = "nodejs";
-
-async function verificarAdministrador() {
-  const usuario = await obtenerUsuarioActual();
-
-  if (!usuario) {
-    return {
-      autorizado: false,
-      respuesta: NextResponse.json(
-        { mensaje: "Debes iniciar sesión." },
-        { status: 401 }
-      ),
-    };
-  }
-
-  if (usuario.rol !== "ADMINISTRADOR") {
-    return {
-      autorizado: false,
-      respuesta: NextResponse.json(
-        { mensaje: "No tienes permisos para realizar esta acción." },
-        { status: 403 }
-      ),
-    };
-  }
-
-  return { autorizado: true, usuario };
-}
 
 // PATCH: editar los datos de un usuario.
 export async function PATCH(request, context) {
   try {
-    const acceso = await verificarAdministrador();
+    const acceso = await verificarAcceso(["ADMINISTRADOR"]);
 
-    if (!acceso.autorizado) return acceso.respuesta;
+    if (acceso.error) return acceso.error;
 
     // En Next.js actual, params es una promesa.
     const parametros = await context.params;
@@ -105,6 +78,10 @@ export async function PATCH(request, context) {
         );
       }
 
+      if (datos.rol !== usuarioExistente.rol &&
+          [datos.rol, usuarioExistente.rol].includes("DOCTORA")) {
+        return NextResponse.json({ mensaje: "Las cuentas médicas se gestionan desde Doctoras." }, { status: 400 });
+      }
       data.rol = datos.rol;
     }
 
@@ -181,6 +158,11 @@ export async function PATCH(request, context) {
           { status: 400 }
         );
       }
+    }
+
+    if (data.passwordHash && usuarioExistente.rol === "DOCTORA") data.requiereCambio = true;
+    if (data.passwordHash || nuevoRol !== usuarioExistente.rol || nuevoEstado !== usuarioExistente.estado) {
+      data.versionSesion = { increment: 1 };
     }
 
     const usuarioActualizado = await prisma.usuario.update({

@@ -1,7 +1,6 @@
-
 import { NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
-import { obtenerUsuarioActual } from "@/lib/dal";
+import { verificarAcceso } from "@/lib/dal";
 import {
   convertirFecha,
   convertirHora,
@@ -13,21 +12,6 @@ const ESTADOS_VALIDOS = [
   "CANCELADA",
   "ATENDIDA",
 ];
-
-async function verificarAcceso() {
-  const usuario = await obtenerUsuarioActual();
-
-  if (!usuario) {
-    return {
-      error: NextResponse.json(
-        { mensaje: "No tienes autorización para realizar esta acción." },
-        { status: 401 }
-      ),
-    };
-  }
-
-  return { usuario };
-}
 
 // GET: consultar citas
 export async function GET(request) {

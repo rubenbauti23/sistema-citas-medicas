@@ -1,27 +1,10 @@
 
 import { NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
-import { obtenerUsuarioActual } from "@/lib/dal";
+import { verificarAcceso } from "@/lib/dal";
 import { hash } from "bcryptjs";
 
 export const runtime = "nodejs";
-
-// Verificar que exista una sesión.
-async function verificarAcceso() {
-  const usuario = await obtenerUsuarioActual();
-
-  if (!usuario) {
-    return {
-      autorizado: false,
-      respuesta: NextResponse.json(
-        { mensaje: "Debes iniciar sesión." },
-        { status: 401 }
-      ),
-    };
-  }
-
-  return { autorizado: true, usuario };
-}
 
 // Normalizar texto: eliminar tildes y caracteres especiales.
 function normalizarTexto(texto) {
@@ -85,9 +68,7 @@ export async function GET() {
   try {
     const acceso = await verificarAcceso();
 
-    if (!acceso.autorizado) {
-      return acceso.respuesta;
-    }
+    if (acceso.error) return acceso.error;
 
     const doctoras = await prisma.doctora.findMany({
       include: {
@@ -122,9 +103,7 @@ export async function POST(request) {
   try {
     const acceso = await verificarAcceso();
 
-    if (!acceso.autorizado) {
-      return acceso.respuesta;
-    }
+    if (acceso.error) return acceso.error;
 
     const datos = await request.json();
 
@@ -207,6 +186,7 @@ export async function POST(request) {
           usuario: nombreUsuario,
           passwordHash,
           rol: "DOCTORA",
+          requiereCambio: true,
           estado: "ACTIVO",
         },
       });

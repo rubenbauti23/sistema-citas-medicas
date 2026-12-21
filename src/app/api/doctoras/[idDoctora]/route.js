@@ -1,34 +1,14 @@
-
 import { NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
-import { obtenerUsuarioActual } from "@/lib/dal";
+import { verificarAcceso } from "@/lib/dal";
 
 export const runtime = "nodejs";
 
 export async function PATCH(request, context) {
   try {
-    // Verificar sesión.
-    const usuario = await obtenerUsuarioActual();
+    const { error } = await verificarAcceso();
+    if (error) return error;
 
-    if (!usuario) {
-      return NextResponse.json(
-        { mensaje: "Debes iniciar sesión." },
-        { status: 401 }
-      );
-    }
-
-    // Restringir acceso a secretaria y administrador.
-    if (!["ADMINISTRADOR", "SECRETARIA"].includes(usuario.rol)) {
-      return NextResponse.json(
-        {
-          mensaje:
-            "No tienes permisos para modificar los datos de las doctoras.",
-        },
-        { status: 403 }
-      );
-    }
-
-    // Obtener identificador.
     const parametros = await context.params;
     const idDoctora = Number(parametros.idDoctora);
 
@@ -199,12 +179,13 @@ export async function PATCH(request, context) {
         // Sincronizar estado de la cuenta.
         if (Object.hasOwn(datos, "estado")) {
           datosUsuario.estado = datos.estado;
+          datosUsuario.versionSesion = { increment: 1 };
         }
 
         if (Object.keys(datosUsuario).length > 0) {
           await tx.usuario.update({
             where: {
-              idUsuario: doctoraExistente.idUsuario,
+              idUsuario: doctoraExistente.idUsuario, rol: "DOCTORA",
             },
             data: datosUsuario,
           });

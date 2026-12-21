@@ -1,60 +1,70 @@
-//DATA ACCESS LAYER, este archivo es para poder indentificar que tipo de usuario es el que esta logueado y 
-// poder hacer las consultas a la base de datos de manera mas sencilla, sin tener que estar haciendo consultas 
-// complejas en cada endpoint.
-
-
 import "server-only";
-
+import { cache } from "react";
 import { redirect } from "next/navigation";
 import { prisma } from "@/lib/prisma";
 import { obtenerSesion } from "@/lib/session";
 
-// Obtener el usuario autenticado y comprobar que siga activo.
-export async function obtenerUsuarioActual() {
+export const vinculoDoctora = {
+  select: { idDoctora: true, nombre: true, paterno: true, estado: true },
+};
+
+export function tieneAcceso(usuario) {
+  if (usuario?.estado !== "ACTIVO") return false;
+  if (usuario.rol === "DOCTORA") return usuario.Doctora?.estado === "ACTIVO";
+  return ["ADMINISTRADOR", "SECRETARIA"].includes(usuario.rol) && !usuario.Doctora;
+}
+
+export function destino(usuario) {
+  if (usuario.rol !== "DOCTORA") return "/dashboard";
+  return "/mi-agenda";
+}
+
+// Memoización limitada al render actual. Los permisos se comprueban en cada petición.
+export const obtenerUsuarioActual = cache(async () => {
   const sesion = await obtenerSesion();
-
-  if (!sesion) {
-    return null;
-  }
-
+  if (!sesion) return null;
   const usuario = await prisma.usuario.findUnique({
-    where: {
-      idUsuario: sesion.idUsuario,
-    },
+    where: { idUsuario: sesion.idUsuario, versionSesion: sesion.versionSesion },
     select: {
-      idUsuario: true,
-      nombre: true,
-      usuario: true,
-      rol: true,
-      estado: true,
+      idUsuario: true, nombre: true, usuario: true, rol: true, estado: true,
+      requiereCambio: true, versionSesion: true, Doctora: vinculoDoctora,
     },
   });
+  return tieneAcceso(usuario) ? usuario : null;
+});
 
-  if (!usuario || usuario.estado !== "ACTIVO") {
-    return null;
-  }
-
-  return usuario;
-}
-
-// Exigir que exista una sesión válida.
 export async function exigirUsuario() {
   const usuario = await obtenerUsuarioActual();
-
-  if (!usuario) {
-    redirect("/login");
-  }
-
+  if (!usuario) redirect("/login");
   return usuario;
 }
 
-// Exigir que el usuario tenga rol de administrador.
-export async function exigirAdministrador() {
+export async function exigirPersonal() {
   const usuario = await exigirUsuario();
-
-  if (usuario.rol !== "ADMINISTRADOR") {
-    redirect("/dashboard");
-  }
-
+  if (usuario.rol === "DOCTORA") redirect(destino(usuario));
   return usuario;
+}
+
+export async function exigirAdministrador() {
+  const usuario = await exigirPersonal();
+  if (usuario.rol !== "ADMINISTRADOR") redirect("/dashboard");
+  return usuario;
+}
+
+export async function exigirDoctora() {
+  const usuario = await exigirUsuario();
+  if (usuario.rol !== "DOCTORA") redirect("/dashboard");
+  return usuario;
+}
+
+// En la API se devuelven errores JSON en lugar de redirecciones al login.
+export async function verificarAcceso(roles = ["ADMINISTRADOR", "SECRETARIA"], permitirCambio = false) {
+  const usuario = await obtenerUsuarioActual();
+  if (!usuario) {
+    return { error: Response.json({ mensaje: "Debes iniciar sesión." }, { status: 401 }) };
+  }
+  if (!roles.includes(usuario.rol) || (usuario.rol === "DOCTORA" && usuario.requiereCambio && !permitirCambio)) {
+    return { error: Response.json({ mensaje: "Acceso restringido." }, { status: 403 }) };
+  }
+  return { usuario };
 }

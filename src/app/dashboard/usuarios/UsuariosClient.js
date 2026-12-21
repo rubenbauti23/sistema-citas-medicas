@@ -314,6 +314,7 @@ export default function UsuariosClient() {
             aria-label="Filtrar por rol"
           >
             <option value="TODOS">Todos los roles</option>
+            <option value="DOCTORA">Doctora</option>
             <option value="ADMINISTRADOR">Administrador</option>
             <option value="SECRETARIA">Secretaria</option>
           </select>
@@ -385,7 +386,7 @@ export default function UsuariosClient() {
                       >
                         {usuario.rol === "ADMINISTRADOR"
                           ? "Administrador"
-                          : "Secretaria"}
+                          : usuario.rol === "DOCTORA" ? "Doctora" : "Secretaria"}
                       </span>
                     </td>
 
@@ -543,10 +544,12 @@ export default function UsuariosClient() {
                   Rol del usuario
                   <select
                     name="rol"
+                    disabled={usuarioEditar?.rol === "DOCTORA"}
                     value={formulario.rol}
                     onChange={manejarCambio}
                     required
                   >
+                    {usuarioEditar?.rol === "DOCTORA" && <option value="DOCTORA">Doctora</option>}
                     <option value="SECRETARIA">Secretaria</option>
                     <option value="ADMINISTRADOR">Administrador</option>
                   </select>

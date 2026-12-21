@@ -1,33 +1,15 @@
-
 import { NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
-import { obtenerUsuarioActual } from "@/lib/dal";
+import { verificarAcceso } from "@/lib/dal";
 
 export const runtime = "nodejs";
-
-// Comprueba que exista un usuario autenticado.
-async function verificarAcceso() {
-  const usuario = await obtenerUsuarioActual();
-
-  if (!usuario) {
-    return {
-      autorizado: false,
-      respuesta: NextResponse.json(
-        { mensaje: "Debes iniciar sesión." },
-        { status: 401 }
-      ),
-    };
-  }
-
-  return { autorizado: true, usuario };
-}
 
 // GET: obtener pacientes.
 export async function GET() {
   try {
     const acceso = await verificarAcceso();
 
-    if (!acceso.autorizado) return acceso.respuesta;
+    if (acceso.error) return acceso.error;
 
     const pacientes = await prisma.paciente.findMany({
       orderBy: {
@@ -51,7 +33,7 @@ export async function POST(request) {
   try {
     const acceso = await verificarAcceso();
 
-    if (!acceso.autorizado) return acceso.respuesta;
+    if (acceso.error) return acceso.error;
 
     const datos = await request.json();
 

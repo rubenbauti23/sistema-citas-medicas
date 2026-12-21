@@ -18,12 +18,12 @@ function obtenerClave() {
 }
 
 // Crear una sesión para el usuario autenticado.
-export async function crearSesion(idUsuario) {
-  const token = await new SignJWT({})
+export async function crearSesion(idUsuario, versionSesion) {
+  const token = await new SignJWT({ versionSesion })
     .setProtectedHeader({ alg: "HS256" })
     .setSubject(String(idUsuario))
     .setIssuedAt()
-    .setExpirationTime("8h")
+    .setExpirationTime(Math.floor(Date.now() / 1000) + DURACION_SESION)
     .sign(obtenerClave());
 
   const cookieStore = await cookies();
@@ -61,7 +61,8 @@ export async function obtenerSesion() {
       return null;
     }
 
-    return { idUsuario };
+    if (!Number.isInteger(payload.versionSesion)) return null;
+    return { idUsuario, versionSesion: payload.versionSesion };
   } catch {
     return null;
   }
