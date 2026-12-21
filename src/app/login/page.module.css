@@ -305,3 +305,30 @@
     padding: 25px 6%;
   }
 }
+
+.acceso {
+  color-scheme: light;
+  min-height: 100svh;
+  background: #eff7f4;
+  display: grid;
+  place-items: center;
+  padding: 20px;
+  color: #173a37;
+}
+.tarjeta {
+  width: min(440px, 100%);
+  padding: clamp(20px, 5vw, 36px);
+  background: white;
+  border-radius: 24px;
+  box-shadow: 0 8px 42px #1c685511;
+}
+.tarjeta .logo { margin-bottom: 24px; }
+.tarjeta h1 { font-size: 26px; letter-spacing: -.9px; }
+.tarjeta .encabezado p { color: #536a68; margin-bottom: 24px; }
+.tarjeta .campo input { font-size: 16px; }
+.verClaves { display: flex; align-items: center; gap: 8px; font-size: 14px; margin: 6px 0 20px; }
+.verClaves input { width: 18px; height: 18px; accent-color: #117c71; }
+.tarjeta .mensaje { margin: 10px 0; }
+.volver { display: block; margin: 10px auto 0; min-height: 44px; border: none; background: transparent; color: #116a5f; font-weight: 700; font-size: 14px; }
+.tarjeta .botonLogin { justify-content: center; }
+.tarjeta .mensaje { color: #a53949; }

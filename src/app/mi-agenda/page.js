@@ -21,9 +21,7 @@ export default async function MiAgendaPage() {
         <span>REHABIMED</span>
         <h1>Dra. {nombre} {paterno}</h1>
         <p>Tu cuenta está activa. La agenda de citas estará disponible próximamente.</p>
-        {usuario.requiereCambio && (
-          <p>Tienes pendiente cambiar tu contraseña. Podrás hacerlo cuando se habilite esta opción.</p>
-        )}
+        <a className={styles.clave} href="/cambiar-clave">Cambiar contraseña</a>
         <form action={salir}>
           <button type="submit">Cerrar sesión</button>
         </form>

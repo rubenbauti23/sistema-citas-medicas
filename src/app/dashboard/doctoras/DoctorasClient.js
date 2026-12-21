@@ -25,10 +25,6 @@ export default function DoctorasClient() {
   const [mensaje, setMensaje] = useState("");
   const [tipoMensaje, setTipoMensaje] = useState("");
 
-  // Credenciales de la cuenta recién creada.
-  const [credenciales, setCredenciales] = useState(null);
-  const [copiado, setCopiado] = useState(false);
-
   const mostrarMensaje = (texto, tipo = "error") => {
     setMensaje(texto);
     setTipoMensaje(tipo);
@@ -56,7 +52,8 @@ export default function DoctorasClient() {
   }, []);
 
   useEffect(() => {
-    cargarDoctoras();
+    const inicio = window.setTimeout(cargarDoctoras, 0);
+    return () => window.clearTimeout(inicio);
   }, [cargarDoctoras]);
 
   // Estadísticas.
@@ -169,12 +166,6 @@ export default function DoctorasClient() {
       setDoctoraEditar(null);
       setFormulario(FORMULARIO_INICIAL);
 
-      if (!esEdicion && resultado.cuenta) {
-        // Mostrar las credenciales una sola vez.
-        setCredenciales(resultado.cuenta);
-        setCopiado(false);
-      }
-
       mostrarMensaje(resultado.mensaje, "exito");
 
       await cargarDoctoras();
@@ -228,31 +219,32 @@ export default function DoctorasClient() {
     }
   }
 
-  // Copiar credenciales.
-  async function copiarCredenciales() {
-    if (!credenciales) return;
-
-    const texto = [
-      "Credenciales de acceso a MedAgenda",
-      `Usuario: ${credenciales.usuario}`,
-      `Contraseña temporal: ${credenciales.contrasenaTemporal}`,
-    ].join("\n");
-
+  async function gestionarAcceso(doctora, accion) {
+    const nombre = [doctora.nombre, doctora.paterno, doctora.materno].join(" ");
+    const pregunta = accion === "restablecer"
+      ? `¿Restablecer la contraseña de la Dra. ${nombre} (@${doctora.Usuario.usuario})?\n\nSe invalidarán sus sesiones y deberá cambiar la clave al volver a ingresar.`
+      : `¿Crear una cuenta para la Dra. ${nombre}?`;
+    if (guardando || !window.confirm(pregunta)) return;
+    setGuardando(true);
+    setMensaje("");
     try {
-      await navigator.clipboard.writeText(texto);
-      setCopiado(true);
-    } catch {
-      mostrarMensaje(
-        "No se pudieron copiar las credenciales. Puedes copiarlas manualmente.",
-        "error"
-      );
+      const respuesta = await fetch(`/api/doctoras/${doctora.idDoctora}/acceso`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ accion }),
+      });
+      const datos = await respuesta.json();
+      if (!respuesta.ok) {
+        if (respuesta.status === 409) await cargarDoctoras();
+        throw new Error(datos.mensaje);
+      }
+      mostrarMensaje(datos.mensaje, "exito");
+      await cargarDoctoras();
+    } catch (error) {
+      mostrarMensaje(error.message || "No se pudo gestionar el acceso.");
+    } finally {
+      setGuardando(false);
     }
-  }
-
-  // Cerrar ventana de credenciales.
-  function cerrarCredenciales() {
-    setCredenciales(null);
-    setCopiado(false);
   }
 
   // Obtener nombre del rol.
@@ -285,6 +277,7 @@ export default function DoctorasClient() {
         <button
           type="button"
           className={styles.botonPrincipal}
+          disabled={guardando}
           onClick={abrirCrear}
         >
           <span>＋</span> Nueva doctora
@@ -450,6 +443,8 @@ export default function DoctorasClient() {
 
                             <small>
                               @{doctora.Usuario.usuario}
+                              {doctora.Usuario.estado !== "ACTIVO" ? " · Inactiva" :
+                                doctora.Usuario.requiereCambio ? " · Cambio pendiente" : ""}
                             </small>
                           </div>
                         </div>
@@ -478,9 +473,23 @@ export default function DoctorasClient() {
                     {/* ACCIONES */}
                     <td>
                       <div className={styles.acciones}>
+                        {doctora.estado === "ACTIVO" && doctora.Usuario?.rol === "DOCTORA" &&
+                          doctora.Usuario.estado === "ACTIVO" && (
+                            <button type="button" className={styles.crearCuenta}
+                              disabled={guardando} onClick={() => gestionarAcceso(doctora, "restablecer")}>
+                              Restablecer clave
+                            </button>
+                          )}
+                        {doctora.estado === "ACTIVO" && !doctora.Usuario && (
+                          <button type="button" className={styles.crearCuenta}
+                            disabled={guardando} onClick={() => gestionarAcceso(doctora, "crear")}>
+                            Crear cuenta
+                          </button>
+                        )}
                         <button
                           type="button"
                           className={styles.botonAccion}
+                          disabled={guardando}
                           onClick={() => abrirEditar(doctora)}
                           title="Editar doctora"
                           aria-label={`Editar ${doctora.nombre}`}
@@ -495,6 +504,7 @@ export default function DoctorasClient() {
                               ? styles.botonDesactivar
                               : styles.botonActivar
                           }`}
+                          disabled={guardando}
                           onClick={() => cambiarEstado(doctora)}
                           title={
                             doctora.estado === "ACTIVO"
@@ -660,80 +670,6 @@ export default function DoctorasClient() {
         </div>
       )}
 
-      {/* MODAL DE CREDENCIALES */}
-      {credenciales && (
-        <div className={styles.fondoModal}>
-          <div
-            className={styles.modal}
-            role="dialog"
-            aria-modal="true"
-            aria-labelledby="titulo-credenciales"
-          >
-            <div className={styles.modalEncabezado}>
-              <div>
-                <span className={styles.etiqueta}>
-                  CUENTA CREADA
-                </span>
-
-                <h2 id="titulo-credenciales">
-                  Credenciales de acceso
-                </h2>
-
-                <p>
-                  La cuenta de la doctora se creó correctamente.
-                  Guarda estos datos y entrégaselos de forma segura.
-                </p>
-              </div>
-            </div>
-
-            <div className={styles.campos}>
-              <label>
-                Nombre de usuario
-
-                <input
-                  type="text"
-                  value={credenciales.usuario}
-                  readOnly
-                />
-              </label>
-
-              <label>
-                Contraseña temporal
-
-                <input
-                  type="text"
-                  value={credenciales.contrasenaTemporal}
-                  readOnly
-                />
-              </label>
-
-              <p>
-                La contraseña se muestra ahora porque no volverá a
-                estar disponible desde el sistema. Es recomendable
-                cambiarla después del primer inicio de sesión.
-              </p>
-            </div>
-
-            <div className={styles.modalAcciones}>
-              <button
-                type="button"
-                className={styles.botonSecundario}
-                onClick={cerrarCredenciales}
-              >
-                Cerrar
-              </button>
-
-              <button
-                type="button"
-                className={styles.botonPrincipal}
-                onClick={copiarCredenciales}
-              >
-                {copiado ? "✓ Copiado" : "Copiar credenciales"}
-              </button>
-            </div>
-          </div>
-        </div>
-      )}
     </section>
   );
 }

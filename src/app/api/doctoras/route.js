@@ -2,66 +2,9 @@
 import { NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
 import { verificarAcceso } from "@/lib/dal";
-import { hash } from "bcryptjs";
+import { crearCuentaDoctora } from "@/lib/cuentas-doctoras";
 
 export const runtime = "nodejs";
-
-// Normalizar texto: eliminar tildes y caracteres especiales.
-function normalizarTexto(texto) {
-  return texto
-    .normalize("NFD")
-    .replace(/[\u0300-\u036f]/g, "")
-    .replace(/[^a-zA-Z0-9]/g, "");
-}
-
-// Generar usuario base:
-// Inicial del primer nombre + apellido paterno.
-function generarBaseUsuario(nombre, paterno) {
-  const primerNombre = nombre.trim().split(/\s+/)[0];
-
-  const inicial = normalizarTexto(primerNombre)
-    .charAt(0)
-    .toUpperCase();
-
-  const apellido = normalizarTexto(paterno).toLowerCase();
-
-  return `${inicial}${apellido}`.slice(0, 50);
-}
-
-// Buscar un nombre de usuario que no esté registrado.
-async function generarUsuarioUnico(tx, nombre, paterno) {
-  const base = generarBaseUsuario(nombre, paterno);
-
-  let usuario = base;
-  let contador = 1;
-
-  while (
-    await tx.usuario.findUnique({
-      where: { usuario },
-      select: { idUsuario: true },
-    })
-  ) {
-    const sufijo = String(contador);
-
-    usuario = `${base.slice(0, 50 - sufijo.length)}${sufijo}`;
-
-    contador++;
-  }
-
-  return usuario;
-}
-
-// Generar contraseña temporal:
-// Apellido paterno + primeros tres dígitos del celular.
-function generarContrasenaInicial(paterno, numeroCelular) {
-  const apellido = normalizarTexto(paterno).toLowerCase();
-
-  const primerosDigitos = numeroCelular
-    .replace(/\D/g, "")
-    .slice(0, 3);
-
-  return `${apellido}${primerosDigitos}`;
-}
 
 // GET: listar doctoras con sus cuentas asociadas.
 export async function GET() {
@@ -78,6 +21,7 @@ export async function GET() {
             nombre: true,
             usuario: true,
             rol: true,
+            requiereCambio: true,
             estado: true,
           },
         },
@@ -105,7 +49,7 @@ export async function POST(request) {
 
     if (acceso.error) return acceso.error;
 
-    const datos = await request.json();
+    const datos = (await request.json().catch(() => null)) ?? {};
 
     const nombre =
       typeof datos.nombre === "string"
@@ -163,83 +107,38 @@ export async function POST(request) {
       );
     }
 
-    // Generar credenciales temporales.
-    const contrasenaTemporal = generarContrasenaInicial(
-      paterno,
-      numeroCelular
-    );
-
-    const passwordHash = await hash(contrasenaTemporal, 12);
-
-    // Crear usuario y doctora dentro de una transacción.
-    const resultado = await prisma.$transaction(async (tx) => {
-      const nombreUsuario = await generarUsuarioUnico(
-        tx,
-        nombre,
-        paterno
-      );
-
-      // Crear cuenta de acceso.
-      const nuevoUsuario = await tx.usuario.create({
-        data: {
-          nombre: nombreCompleto,
-          usuario: nombreUsuario,
-          passwordHash,
-          rol: "DOCTORA",
-          requiereCambio: true,
-          estado: "ACTIVO",
-        },
+    const ficha = { nombre, paterno, materno, numeroCelular };
+    const resultado = await prisma.$transaction(async tx => {
+      const repetida = await tx.doctora.findFirst({
+        where: ficha, select: { idDoctora: true },
       });
-
-      // Crear registro de doctora vinculado a su cuenta.
-      const nuevaDoctora = await tx.doctora.create({
-        data: {
-          nombre,
-          paterno,
-          materno,
-          numeroCelular,
-          estado: "ACTIVO",
-          idUsuario: nuevoUsuario.idUsuario,
-        },
+      if (repetida) return null;
+      const usuario = await crearCuentaDoctora(tx, ficha);
+      const doctora = await tx.doctora.create({
+        data: { ...ficha, estado: "ACTIVO", idUsuario: usuario.idUsuario },
       });
-
-      return {
-        doctora: nuevaDoctora,
-        usuario: {
-          idUsuario: nuevoUsuario.idUsuario,
-          nombre: nuevoUsuario.nombre,
-          usuario: nuevoUsuario.usuario,
-          rol: nuevoUsuario.rol,
-          estado: nuevoUsuario.estado,
-        },
-      };
+      return { doctora, usuario };
     });
 
-    // Devolver credenciales para mostrarlas una sola vez.
+    if (!resultado) {
+      return NextResponse.json({
+        mensaje: "Ya existe una doctora con estos datos. Revisa su ficha antes de crear otra.",
+      }, { status: 409 });
+    }
+
     return NextResponse.json(
       {
         mensaje:
           "Doctora y cuenta de acceso registradas correctamente.",
         doctora: resultado.doctora,
-        cuenta: {
-          ...resultado.usuario,
-          contrasenaTemporal,
-        },
+        cuenta: resultado.usuario,
       },
-      { status: 201 }
+      { status: 201, headers: { "Cache-Control": "private, no-store" } }
     );
   } catch (error) {
-    console.error(
-      "Error al registrar doctora y usuario:",
-      error
-    );
-
-    return NextResponse.json(
-      {
-        mensaje:
-          "No se pudo registrar la doctora y su cuenta.",
-      },
-      { status: 500 }
-    );
+    if (error.code === "P2002") {
+      return NextResponse.json({ mensaje: "Se creó otra cuenta al mismo tiempo. Actualiza la lista e intenta de nuevo." }, { status: 409 });
+    }
+    return NextResponse.json({ mensaje: "No se pudo registrar la doctora y su cuenta." }, { status: 500 });
   }
 }

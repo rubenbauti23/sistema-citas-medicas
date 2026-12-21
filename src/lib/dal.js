@@ -16,7 +16,7 @@ export function tieneAcceso(usuario) {
 
 export function destino(usuario) {
   if (usuario.rol !== "DOCTORA") return "/dashboard";
-  return "/mi-agenda";
+  return usuario.requiereCambio ? "/cambiar-clave" : "/mi-agenda";
 }
 
 // Memoización limitada al render actual. Los permisos se comprueban en cada petición.
@@ -51,9 +51,10 @@ export async function exigirAdministrador() {
   return usuario;
 }
 
-export async function exigirDoctora() {
+export async function exigirDoctora({ permitirCambio = false } = {}) {
   const usuario = await exigirUsuario();
   if (usuario.rol !== "DOCTORA") redirect("/dashboard");
+  if (!permitirCambio && usuario.requiereCambio) redirect("/cambiar-clave");
   return usuario;
 }
 

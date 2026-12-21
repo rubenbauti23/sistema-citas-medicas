@@ -570,3 +570,16 @@
   color: #167c72;
   font-size: 14px;
 }
+
+.crearCuenta {
+  padding: 8px 12px;
+  background: #edf8f4;
+  border: 1px solid #bcded5;
+  color: #10695f;
+  font-size: 12px;
+  font-weight: 700;
+  border-radius: 8px;
+}
+
+.crearCuenta:hover { background: #dbefe8; }
+.crearCuenta:disabled { opacity: .55; cursor: wait; }

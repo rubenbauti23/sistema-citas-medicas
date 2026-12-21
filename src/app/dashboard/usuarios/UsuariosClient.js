@@ -9,6 +9,10 @@ const FORMULARIO_INICIAL = {
   usuario: "",
   password: "",
   rol: "SECRETARIA",
+  ficha: "",
+  paterno: "",
+  materno: "",
+  numeroCelular: "",
 };
 
 export default function UsuariosClient() {
@@ -21,6 +25,10 @@ export default function UsuariosClient() {
   const [modalAbierto, setModalAbierto] = useState(false);
   const [usuarioEditar, setUsuarioEditar] = useState(null);
   const [formulario, setFormulario] = useState(FORMULARIO_INICIAL);
+
+  const [disponibles, setDisponibles] = useState([]);
+  const altaDoctora = !usuarioEditar && formulario.rol === "DOCTORA";
+  const nueva = altaDoctora && formulario.ficha === "nueva";
 
   const [guardando, setGuardando] = useState(false);
   const [mensaje, setMensaje] = useState("");
@@ -43,6 +51,7 @@ export default function UsuariosClient() {
       }
 
       setUsuarios(datos.usuarios || []);
+      setDisponibles(datos.doctorasDisponibles || []);
     } catch (error) {
       mostrarMensaje(error.message);
     } finally {
@@ -51,7 +60,8 @@ export default function UsuariosClient() {
   }, []);
 
   useEffect(() => {
-    cargarUsuarios();
+    const inicio = window.setTimeout(cargarUsuarios, 0);
+    return () => window.clearTimeout(inicio);
   }, [cargarUsuarios]);
 
   const estadisticas = useMemo(() => {
@@ -135,6 +145,15 @@ export default function UsuariosClient() {
         usuario: formulario.usuario,
         rol: formulario.rol,
       };
+
+      if (nueva) {
+        datos.paterno = formulario.paterno;
+        datos.materno = formulario.materno;
+        datos.numeroCelular = formulario.numeroCelular;
+      } else if (altaDoctora) {
+        datos.idDoctora = Number(formulario.ficha);
+        delete datos.nombre;
+      }
 
       if (!esEdicion || formulario.password) {
         datos.password = formulario.password;
@@ -488,17 +507,69 @@ export default function UsuariosClient() {
             <form onSubmit={guardarUsuario}>
               <div className={styles.campos}>
                 <label>
-                  Nombre completo
+                  Rol del usuario
+                  <select
+                    name="rol"
+                    disabled={usuarioEditar?.rol === "DOCTORA"}
+                    value={formulario.rol}
+                    onChange={manejarCambio}
+                    required
+                  >
+                    {(!usuarioEditar || usuarioEditar.rol === "DOCTORA") && <option value="DOCTORA">Doctora</option>}
+                    <option value="SECRETARIA">Secretaria</option>
+                    <option value="ADMINISTRADOR">Administrador</option>
+                  </select>
+                </label>
+
+                {altaDoctora && (
+                  <label>
+                    Ficha de doctora
+                    <select name="ficha" value={formulario.ficha} onChange={manejarCambio} required>
+                      <option value="">Selecciona una opción</option>
+                      <option value="nueva">Registrar nueva doctora</option>
+                      {disponibles.length > 0 && (
+                        <optgroup label="Doctoras activas sin cuenta">
+                          {disponibles.map(d => (
+                            <option key={d.idDoctora} value={d.idDoctora}>
+                              {d.nombre} {d.paterno} {d.materno} · ID {d.idDoctora}
+                            </option>
+                          ))}
+                        </optgroup>
+                      )}
+                    </select>
+                    <small>{disponibles.length
+                      ? "Si ya tiene citas, elige su ficha para conservarlas."
+                      : "No hay doctoras activas sin cuenta para vincular."}</small>
+                  </label>
+                )}
+
+                {(!altaDoctora || nueva) && (
+                <label>
+                  {nueva ? "Nombres" : "Nombre completo"}
                   <input
                     name="nombre"
                     type="text"
                     value={formulario.nombre}
                     onChange={manejarCambio}
-                    placeholder="Ej. María Fernanda López"
-                    maxLength={100}
+                    placeholder={nueva ? "Ej. María Fernanda" : "Ej. María Fernanda López"}
+                    maxLength={nueva ? 50 : 100}
                     required
                   />
                 </label>
+
+                )}
+                {nueva && [
+                  ["paterno", "Apellido paterno"],
+                  ["materno", "Apellido materno"],
+                  ["numeroCelular", "Celular"],
+                ].map(([campo, etiqueta]) => (
+                  <label key={campo}>
+                    {etiqueta}
+                    <input name={campo} type={campo === "numeroCelular" ? "tel" : "text"}
+                      value={formulario[campo]} onChange={manejarCambio}
+                      maxLength={campo === "numeroCelular" ? 20 : 50} required />
+                  </label>
+                ))}
 
                 <label>
                   Nombre de usuario
@@ -517,7 +588,7 @@ export default function UsuariosClient() {
                 <label>
                   {usuarioEditar
                     ? "Nueva contraseña (opcional)"
-                    : "Contraseña"}
+                    : altaDoctora ? "Contraseña temporal" : "Contraseña"}
                   <input
                     name="password"
                     type="password"
@@ -538,21 +609,6 @@ export default function UsuariosClient() {
                       ? "Solo completa este campo si deseas cambiar la contraseña."
                       : "La contraseña debe tener al menos 8 caracteres."}
                   </small>
-                </label>
-
-                <label>
-                  Rol del usuario
-                  <select
-                    name="rol"
-                    disabled={usuarioEditar?.rol === "DOCTORA"}
-                    value={formulario.rol}
-                    onChange={manejarCambio}
-                    required
-                  >
-                    {usuarioEditar?.rol === "DOCTORA" && <option value="DOCTORA">Doctora</option>}
-                    <option value="SECRETARIA">Secretaria</option>
-                    <option value="ADMINISTRADOR">Administrador</option>
-                  </select>
                 </label>
               </div>
 

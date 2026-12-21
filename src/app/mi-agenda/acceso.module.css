@@ -30,3 +30,14 @@
   background: #08776c;
   font-weight: bold;
 }
+
+.clave {
+  display: block;
+  margin-top: 22px;
+  padding: 12px;
+  text-align: center;
+  color: #08665c;
+  font-weight: 700;
+  background: #edf8f5;
+  border-radius: 12px;
+}
