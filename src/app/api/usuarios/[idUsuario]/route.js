@@ -98,7 +98,7 @@ export async function PATCH(request, context) {
 
     // Rol.
     if (Object.hasOwn(datos, "rol")) {
-      if (!["ADMINISTRADOR", "SECRETARIA"].includes(datos.rol)) {
+      if (!["ADMINISTRADOR", "SECRETARIA", "DOCTORA"].includes(datos.rol)) {
         return NextResponse.json(
           { mensaje: "El rol seleccionado no es válido." },
           { status: 400 }

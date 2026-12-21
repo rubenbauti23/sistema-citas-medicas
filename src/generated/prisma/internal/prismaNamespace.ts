@@ -774,7 +774,8 @@ export const DoctoraScalarFieldEnum = {
   paterno: 'paterno',
   materno: 'materno',
   numeroCelular: 'numeroCelular',
-  estado: 'estado'
+  estado: 'estado',
+  idUsuario: 'idUsuario'
 } as const
 
 export type DoctoraScalarFieldEnum = (typeof DoctoraScalarFieldEnum)[keyof typeof DoctoraScalarFieldEnum]
@@ -796,6 +797,8 @@ export const UsuarioScalarFieldEnum = {
   nombre: 'nombre',
   usuario: 'usuario',
   passwordHash: 'passwordHash',
+  requiereCambio: 'requiereCambio',
+  versionSesion: 'versionSesion',
   rol: 'rol',
   estado: 'estado'
 } as const
@@ -817,6 +820,14 @@ export const QueryMode = {
 } as const
 
 export type QueryMode = (typeof QueryMode)[keyof typeof QueryMode]
+
+
+export const NullsOrder = {
+  first: 'first',
+  last: 'last'
+} as const
+
+export type NullsOrder = (typeof NullsOrder)[keyof typeof NullsOrder]
 
 
 
@@ -864,6 +875,13 @@ export type StringFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 
  * Reference to a field of type 'String[]'
  */
 export type ListStringFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'String[]'>
+    
+
+
+/**
+ * Reference to a field of type 'Boolean'
+ */
+export type BooleanFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Boolean'>
     
 
 

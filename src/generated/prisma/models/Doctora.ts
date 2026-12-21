@@ -28,10 +28,12 @@ export type AggregateDoctora = {
 
 export type DoctoraAvgAggregateOutputType = {
   idDoctora: number | null
+  idUsuario: number | null
 }
 
 export type DoctoraSumAggregateOutputType = {
   idDoctora: number | null
+  idUsuario: number | null
 }
 
 export type DoctoraMinAggregateOutputType = {
@@ -41,6 +43,7 @@ export type DoctoraMinAggregateOutputType = {
   materno: string | null
   numeroCelular: string | null
   estado: string | null
+  idUsuario: number | null
 }
 
 export type DoctoraMaxAggregateOutputType = {
@@ -50,6 +53,7 @@ export type DoctoraMaxAggregateOutputType = {
   materno: string | null
   numeroCelular: string | null
   estado: string | null
+  idUsuario: number | null
 }
 
 export type DoctoraCountAggregateOutputType = {
@@ -59,16 +63,19 @@ export type DoctoraCountAggregateOutputType = {
   materno: number
   numeroCelular: number
   estado: number
+  idUsuario: number
   _all: number
 }
 
 
 export type DoctoraAvgAggregateInputType = {
   idDoctora?: true
+  idUsuario?: true
 }
 
 export type DoctoraSumAggregateInputType = {
   idDoctora?: true
+  idUsuario?: true
 }
 
 export type DoctoraMinAggregateInputType = {
@@ -78,6 +85,7 @@ export type DoctoraMinAggregateInputType = {
   materno?: true
   numeroCelular?: true
   estado?: true
+  idUsuario?: true
 }
 
 export type DoctoraMaxAggregateInputType = {
@@ -87,6 +95,7 @@ export type DoctoraMaxAggregateInputType = {
   materno?: true
   numeroCelular?: true
   estado?: true
+  idUsuario?: true
 }
 
 export type DoctoraCountAggregateInputType = {
@@ -96,6 +105,7 @@ export type DoctoraCountAggregateInputType = {
   materno?: true
   numeroCelular?: true
   estado?: true
+  idUsuario?: true
   _all?: true
 }
 
@@ -192,6 +202,7 @@ export type DoctoraGroupByOutputType = {
   materno: string
   numeroCelular: string
   estado: string
+  idUsuario: number | null
   _count: DoctoraCountAggregateOutputType | null
   _avg: DoctoraAvgAggregateOutputType | null
   _sum: DoctoraSumAggregateOutputType | null
@@ -224,6 +235,8 @@ export type DoctoraWhereInput = {
   materno?: Prisma.StringFilter<"Doctora"> | string
   numeroCelular?: Prisma.StringFilter<"Doctora"> | string
   estado?: Prisma.StringFilter<"Doctora"> | string
+  idUsuario?: Prisma.IntNullableFilter<"Doctora"> | number | null
+  Usuario?: Prisma.XOR<Prisma.UsuarioNullableScalarRelationFilter, Prisma.UsuarioWhereInput> | null
   Cita?: Prisma.CitaListRelationFilter
 }
 
@@ -234,11 +247,14 @@ export type DoctoraOrderByWithRelationInput = {
   materno?: Prisma.SortOrder
   numeroCelular?: Prisma.SortOrder
   estado?: Prisma.SortOrder
+  idUsuario?: Prisma.SortOrderInput | Prisma.SortOrder
+  Usuario?: Prisma.UsuarioOrderByWithRelationInput
   Cita?: Prisma.CitaOrderByRelationAggregateInput
 }
 
 export type DoctoraWhereUniqueInput = Prisma.AtLeast<{
   idDoctora?: number
+  idUsuario?: number
   AND?: Prisma.DoctoraWhereInput | Prisma.DoctoraWhereInput[]
   OR?: Prisma.DoctoraWhereInput[]
   NOT?: Prisma.DoctoraWhereInput | Prisma.DoctoraWhereInput[]
@@ -247,8 +263,9 @@ export type DoctoraWhereUniqueInput = Prisma.AtLeast<{
   materno?: Prisma.StringFilter<"Doctora"> | string
   numeroCelular?: Prisma.StringFilter<"Doctora"> | string
   estado?: Prisma.StringFilter<"Doctora"> | string
+  Usuario?: Prisma.XOR<Prisma.UsuarioNullableScalarRelationFilter, Prisma.UsuarioWhereInput> | null
   Cita?: Prisma.CitaListRelationFilter
-}, "idDoctora">
+}, "idDoctora" | "idUsuario">
 
 export type DoctoraOrderByWithAggregationInput = {
   idDoctora?: Prisma.SortOrder
@@ -257,6 +274,7 @@ export type DoctoraOrderByWithAggregationInput = {
   materno?: Prisma.SortOrder
   numeroCelular?: Prisma.SortOrder
   estado?: Prisma.SortOrder
+  idUsuario?: Prisma.SortOrderInput | Prisma.SortOrder
   _count?: Prisma.DoctoraCountOrderByAggregateInput
   _avg?: Prisma.DoctoraAvgOrderByAggregateInput
   _max?: Prisma.DoctoraMaxOrderByAggregateInput
@@ -274,6 +292,7 @@ export type DoctoraScalarWhereWithAggregatesInput = {
   materno?: Prisma.StringWithAggregatesFilter<"Doctora"> | string
   numeroCelular?: Prisma.StringWithAggregatesFilter<"Doctora"> | string
   estado?: Prisma.StringWithAggregatesFilter<"Doctora"> | string
+  idUsuario?: Prisma.IntNullableWithAggregatesFilter<"Doctora"> | number | null
 }
 
 export type DoctoraCreateInput = {
@@ -282,6 +301,7 @@ export type DoctoraCreateInput = {
   materno: string
   numeroCelular: string
   estado?: string
+  Usuario?: Prisma.UsuarioCreateNestedOneWithoutDoctoraInput
   Cita?: Prisma.CitaCreateNestedManyWithoutDoctoraInput
 }
 
@@ -292,6 +312,7 @@ export type DoctoraUncheckedCreateInput = {
   materno: string
   numeroCelular: string
   estado?: string
+  idUsuario?: number | null
   Cita?: Prisma.CitaUncheckedCreateNestedManyWithoutDoctoraInput
 }
 
@@ -301,6 +322,7 @@ export type DoctoraUpdateInput = {
   materno?: Prisma.StringFieldUpdateOperationsInput | string
   numeroCelular?: Prisma.StringFieldUpdateOperationsInput | string
   estado?: Prisma.StringFieldUpdateOperationsInput | string
+  Usuario?: Prisma.UsuarioUpdateOneWithoutDoctoraNestedInput
   Cita?: Prisma.CitaUpdateManyWithoutDoctoraNestedInput
 }
 
@@ -311,6 +333,7 @@ export type DoctoraUncheckedUpdateInput = {
   materno?: Prisma.StringFieldUpdateOperationsInput | string
   numeroCelular?: Prisma.StringFieldUpdateOperationsInput | string
   estado?: Prisma.StringFieldUpdateOperationsInput | string
+  idUsuario?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   Cita?: Prisma.CitaUncheckedUpdateManyWithoutDoctoraNestedInput
 }
 
@@ -321,6 +344,7 @@ export type DoctoraCreateManyInput = {
   materno: string
   numeroCelular: string
   estado?: string
+  idUsuario?: number | null
 }
 
 export type DoctoraUpdateManyMutationInput = {
@@ -338,6 +362,7 @@ export type DoctoraUncheckedUpdateManyInput = {
   materno?: Prisma.StringFieldUpdateOperationsInput | string
   numeroCelular?: Prisma.StringFieldUpdateOperationsInput | string
   estado?: Prisma.StringFieldUpdateOperationsInput | string
+  idUsuario?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
 }
 
 export type DoctoraScalarRelationFilter = {
@@ -352,10 +377,12 @@ export type DoctoraCountOrderByAggregateInput = {
   materno?: Prisma.SortOrder
   numeroCelular?: Prisma.SortOrder
   estado?: Prisma.SortOrder
+  idUsuario?: Prisma.SortOrder
 }
 
 export type DoctoraAvgOrderByAggregateInput = {
   idDoctora?: Prisma.SortOrder
+  idUsuario?: Prisma.SortOrder
 }
 
 export type DoctoraMaxOrderByAggregateInput = {
@@ -365,6 +392,7 @@ export type DoctoraMaxOrderByAggregateInput = {
   materno?: Prisma.SortOrder
   numeroCelular?: Prisma.SortOrder
   estado?: Prisma.SortOrder
+  idUsuario?: Prisma.SortOrder
 }
 
 export type DoctoraMinOrderByAggregateInput = {
@@ -374,10 +402,17 @@ export type DoctoraMinOrderByAggregateInput = {
   materno?: Prisma.SortOrder
   numeroCelular?: Prisma.SortOrder
   estado?: Prisma.SortOrder
+  idUsuario?: Prisma.SortOrder
 }
 
 export type DoctoraSumOrderByAggregateInput = {
   idDoctora?: Prisma.SortOrder
+  idUsuario?: Prisma.SortOrder
+}
+
+export type DoctoraNullableScalarRelationFilter = {
+  is?: Prisma.DoctoraWhereInput | null
+  isNot?: Prisma.DoctoraWhereInput | null
 }
 
 export type DoctoraCreateNestedOneWithoutCitaInput = {
@@ -394,12 +429,53 @@ export type DoctoraUpdateOneRequiredWithoutCitaNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.DoctoraUpdateToOneWithWhereWithoutCitaInput, Prisma.DoctoraUpdateWithoutCitaInput>, Prisma.DoctoraUncheckedUpdateWithoutCitaInput>
 }
 
+export type NullableIntFieldUpdateOperationsInput = {
+  set?: number | null
+  increment?: number
+  decrement?: number
+  multiply?: number
+  divide?: number
+}
+
+export type DoctoraCreateNestedOneWithoutUsuarioInput = {
+  create?: Prisma.XOR<Prisma.DoctoraCreateWithoutUsuarioInput, Prisma.DoctoraUncheckedCreateWithoutUsuarioInput>
+  connectOrCreate?: Prisma.DoctoraCreateOrConnectWithoutUsuarioInput
+  connect?: Prisma.DoctoraWhereUniqueInput
+}
+
+export type DoctoraUncheckedCreateNestedOneWithoutUsuarioInput = {
+  create?: Prisma.XOR<Prisma.DoctoraCreateWithoutUsuarioInput, Prisma.DoctoraUncheckedCreateWithoutUsuarioInput>
+  connectOrCreate?: Prisma.DoctoraCreateOrConnectWithoutUsuarioInput
+  connect?: Prisma.DoctoraWhereUniqueInput
+}
+
+export type DoctoraUpdateOneWithoutUsuarioNestedInput = {
+  create?: Prisma.XOR<Prisma.DoctoraCreateWithoutUsuarioInput, Prisma.DoctoraUncheckedCreateWithoutUsuarioInput>
+  connectOrCreate?: Prisma.DoctoraCreateOrConnectWithoutUsuarioInput
+  upsert?: Prisma.DoctoraUpsertWithoutUsuarioInput
+  disconnect?: Prisma.DoctoraWhereInput | boolean
+  delete?: Prisma.DoctoraWhereInput | boolean
+  connect?: Prisma.DoctoraWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.DoctoraUpdateToOneWithWhereWithoutUsuarioInput, Prisma.DoctoraUpdateWithoutUsuarioInput>, Prisma.DoctoraUncheckedUpdateWithoutUsuarioInput>
+}
+
+export type DoctoraUncheckedUpdateOneWithoutUsuarioNestedInput = {
+  create?: Prisma.XOR<Prisma.DoctoraCreateWithoutUsuarioInput, Prisma.DoctoraUncheckedCreateWithoutUsuarioInput>
+  connectOrCreate?: Prisma.DoctoraCreateOrConnectWithoutUsuarioInput
+  upsert?: Prisma.DoctoraUpsertWithoutUsuarioInput
+  disconnect?: Prisma.DoctoraWhereInput | boolean
+  delete?: Prisma.DoctoraWhereInput | boolean
+  connect?: Prisma.DoctoraWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.DoctoraUpdateToOneWithWhereWithoutUsuarioInput, Prisma.DoctoraUpdateWithoutUsuarioInput>, Prisma.DoctoraUncheckedUpdateWithoutUsuarioInput>
+}
+
 export type DoctoraCreateWithoutCitaInput = {
   nombre: string
   paterno: string
   materno: string
   numeroCelular: string
   estado?: string
+  Usuario?: Prisma.UsuarioCreateNestedOneWithoutDoctoraInput
 }
 
 export type DoctoraUncheckedCreateWithoutCitaInput = {
@@ -409,6 +485,7 @@ export type DoctoraUncheckedCreateWithoutCitaInput = {
   materno: string
   numeroCelular: string
   estado?: string
+  idUsuario?: number | null
 }
 
 export type DoctoraCreateOrConnectWithoutCitaInput = {
@@ -433,6 +510,7 @@ export type DoctoraUpdateWithoutCitaInput = {
   materno?: Prisma.StringFieldUpdateOperationsInput | string
   numeroCelular?: Prisma.StringFieldUpdateOperationsInput | string
   estado?: Prisma.StringFieldUpdateOperationsInput | string
+  Usuario?: Prisma.UsuarioUpdateOneWithoutDoctoraNestedInput
 }
 
 export type DoctoraUncheckedUpdateWithoutCitaInput = {
@@ -442,6 +520,61 @@ export type DoctoraUncheckedUpdateWithoutCitaInput = {
   materno?: Prisma.StringFieldUpdateOperationsInput | string
   numeroCelular?: Prisma.StringFieldUpdateOperationsInput | string
   estado?: Prisma.StringFieldUpdateOperationsInput | string
+  idUsuario?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+}
+
+export type DoctoraCreateWithoutUsuarioInput = {
+  nombre: string
+  paterno: string
+  materno: string
+  numeroCelular: string
+  estado?: string
+  Cita?: Prisma.CitaCreateNestedManyWithoutDoctoraInput
+}
+
+export type DoctoraUncheckedCreateWithoutUsuarioInput = {
+  idDoctora?: number
+  nombre: string
+  paterno: string
+  materno: string
+  numeroCelular: string
+  estado?: string
+  Cita?: Prisma.CitaUncheckedCreateNestedManyWithoutDoctoraInput
+}
+
+export type DoctoraCreateOrConnectWithoutUsuarioInput = {
+  where: Prisma.DoctoraWhereUniqueInput
+  create: Prisma.XOR<Prisma.DoctoraCreateWithoutUsuarioInput, Prisma.DoctoraUncheckedCreateWithoutUsuarioInput>
+}
+
+export type DoctoraUpsertWithoutUsuarioInput = {
+  update: Prisma.XOR<Prisma.DoctoraUpdateWithoutUsuarioInput, Prisma.DoctoraUncheckedUpdateWithoutUsuarioInput>
+  create: Prisma.XOR<Prisma.DoctoraCreateWithoutUsuarioInput, Prisma.DoctoraUncheckedCreateWithoutUsuarioInput>
+  where?: Prisma.DoctoraWhereInput
+}
+
+export type DoctoraUpdateToOneWithWhereWithoutUsuarioInput = {
+  where?: Prisma.DoctoraWhereInput
+  data: Prisma.XOR<Prisma.DoctoraUpdateWithoutUsuarioInput, Prisma.DoctoraUncheckedUpdateWithoutUsuarioInput>
+}
+
+export type DoctoraUpdateWithoutUsuarioInput = {
+  nombre?: Prisma.StringFieldUpdateOperationsInput | string
+  paterno?: Prisma.StringFieldUpdateOperationsInput | string
+  materno?: Prisma.StringFieldUpdateOperationsInput | string
+  numeroCelular?: Prisma.StringFieldUpdateOperationsInput | string
+  estado?: Prisma.StringFieldUpdateOperationsInput | string
+  Cita?: Prisma.CitaUpdateManyWithoutDoctoraNestedInput
+}
+
+export type DoctoraUncheckedUpdateWithoutUsuarioInput = {
+  idDoctora?: Prisma.IntFieldUpdateOperationsInput | number
+  nombre?: Prisma.StringFieldUpdateOperationsInput | string
+  paterno?: Prisma.StringFieldUpdateOperationsInput | string
+  materno?: Prisma.StringFieldUpdateOperationsInput | string
+  numeroCelular?: Prisma.StringFieldUpdateOperationsInput | string
+  estado?: Prisma.StringFieldUpdateOperationsInput | string
+  Cita?: Prisma.CitaUncheckedUpdateManyWithoutDoctoraNestedInput
 }
 
 
@@ -482,6 +615,8 @@ export type DoctoraSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs 
   materno?: boolean
   numeroCelular?: boolean
   estado?: boolean
+  idUsuario?: boolean
+  Usuario?: boolean | Prisma.Doctora$UsuarioArgs<ExtArgs>
   Cita?: boolean | Prisma.Doctora$CitaArgs<ExtArgs>
   _count?: boolean | Prisma.DoctoraCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["doctora"]>
@@ -493,6 +628,8 @@ export type DoctoraSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Exten
   materno?: boolean
   numeroCelular?: boolean
   estado?: boolean
+  idUsuario?: boolean
+  Usuario?: boolean | Prisma.Doctora$UsuarioArgs<ExtArgs>
 }, ExtArgs["result"]["doctora"]>
 
 export type DoctoraSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
@@ -502,6 +639,8 @@ export type DoctoraSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Exten
   materno?: boolean
   numeroCelular?: boolean
   estado?: boolean
+  idUsuario?: boolean
+  Usuario?: boolean | Prisma.Doctora$UsuarioArgs<ExtArgs>
 }, ExtArgs["result"]["doctora"]>
 
 export type DoctoraSelectScalar = {
@@ -511,19 +650,26 @@ export type DoctoraSelectScalar = {
   materno?: boolean
   numeroCelular?: boolean
   estado?: boolean
+  idUsuario?: boolean
 }
 
-export type DoctoraOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"idDoctora" | "nombre" | "paterno" | "materno" | "numeroCelular" | "estado", ExtArgs["result"]["doctora"]>
+export type DoctoraOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"idDoctora" | "nombre" | "paterno" | "materno" | "numeroCelular" | "estado" | "idUsuario", ExtArgs["result"]["doctora"]>
 export type DoctoraInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  Usuario?: boolean | Prisma.Doctora$UsuarioArgs<ExtArgs>
   Cita?: boolean | Prisma.Doctora$CitaArgs<ExtArgs>
   _count?: boolean | Prisma.DoctoraCountOutputTypeDefaultArgs<ExtArgs>
 }
-export type DoctoraIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {}
-export type DoctoraIncludeUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {}
+export type DoctoraIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  Usuario?: boolean | Prisma.Doctora$UsuarioArgs<ExtArgs>
+}
+export type DoctoraIncludeUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  Usuario?: boolean | Prisma.Doctora$UsuarioArgs<ExtArgs>
+}
 
 export type $DoctoraPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   name: "Doctora"
   objects: {
+    Usuario: Prisma.$UsuarioPayload<ExtArgs> | null
     Cita: Prisma.$CitaPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
@@ -533,6 +679,7 @@ export type $DoctoraPayload<ExtArgs extends runtime.Types.Extensions.InternalArg
     materno: string
     numeroCelular: string
     estado: string
+    idUsuario: number | null
   }, ExtArgs["result"]["doctora"]>
   composites: {}
 }
@@ -927,6 +1074,7 @@ readonly fields: DoctoraFieldRefs;
  */
 export interface Prisma__DoctoraClient<T, Null = never, ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
   readonly [Symbol.toStringTag]: "PrismaPromise"
+  Usuario<T extends Prisma.Doctora$UsuarioArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Doctora$UsuarioArgs<ExtArgs>>): Prisma.Prisma__UsuarioClient<runtime.Types.Result.GetResult<Prisma.$UsuarioPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   Cita<T extends Prisma.Doctora$CitaArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Doctora$CitaArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$CitaPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
@@ -963,6 +1111,7 @@ export interface DoctoraFieldRefs {
   readonly materno: Prisma.FieldRef<"Doctora", 'String'>
   readonly numeroCelular: Prisma.FieldRef<"Doctora", 'String'>
   readonly estado: Prisma.FieldRef<"Doctora", 'String'>
+  readonly idUsuario: Prisma.FieldRef<"Doctora", 'Int'>
 }
     
 
@@ -1217,6 +1366,10 @@ export type DoctoraCreateManyAndReturnArgs<ExtArgs extends runtime.Types.Extensi
    */
   data: Prisma.DoctoraCreateManyInput | Prisma.DoctoraCreateManyInput[]
   skipDuplicates?: boolean
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.DoctoraIncludeCreateManyAndReturn<ExtArgs> | null
 }
 
 /**
@@ -1287,6 +1440,10 @@ export type DoctoraUpdateManyAndReturnArgs<ExtArgs extends runtime.Types.Extensi
    * Limit how many Doctoras to update.
    */
   limit?: number
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.DoctoraIncludeUpdateManyAndReturn<ExtArgs> | null
 }
 
 /**
@@ -1353,6 +1510,25 @@ export type DoctoraDeleteManyArgs<ExtArgs extends runtime.Types.Extensions.Inter
    * Limit how many Doctoras to delete.
    */
   limit?: number
+}
+
+/**
+ * Doctora.Usuario
+ */
+export type Doctora$UsuarioArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the Usuario
+   */
+  select?: Prisma.UsuarioSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the Usuario
+   */
+  omit?: Prisma.UsuarioOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.UsuarioInclude<ExtArgs> | null
+  where?: Prisma.UsuarioWhereInput
 }
 
 /**

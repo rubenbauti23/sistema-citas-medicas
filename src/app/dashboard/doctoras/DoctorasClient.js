@@ -25,6 +25,10 @@ export default function DoctorasClient() {
   const [mensaje, setMensaje] = useState("");
   const [tipoMensaje, setTipoMensaje] = useState("");
 
+  // Credenciales de la cuenta recién creada.
+  const [credenciales, setCredenciales] = useState(null);
+  const [copiado, setCopiado] = useState(false);
+
   const mostrarMensaje = (texto, tipo = "error") => {
     setMensaje(texto);
     setTipoMensaje(tipo);
@@ -38,7 +42,9 @@ export default function DoctorasClient() {
       const datos = await respuesta.json();
 
       if (!respuesta.ok) {
-        throw new Error(datos.mensaje || "No se pudieron cargar las doctoras.");
+        throw new Error(
+          datos.mensaje || "No se pudieron cargar las doctoras."
+        );
       }
 
       setDoctoras(datos.doctoras || []);
@@ -53,12 +59,17 @@ export default function DoctorasClient() {
     cargarDoctoras();
   }, [cargarDoctoras]);
 
-  const estadisticas = useMemo(() => ({
-    total: doctoras.length,
-    activas: doctoras.filter((d) => d.estado === "ACTIVO").length,
-    inactivas: doctoras.filter((d) => d.estado === "INACTIVO").length,
-  }), [doctoras]);
+  // Estadísticas.
+  const estadisticas = useMemo(
+    () => ({
+      total: doctoras.length,
+      activas: doctoras.filter((d) => d.estado === "ACTIVO").length,
+      inactivas: doctoras.filter((d) => d.estado === "INACTIVO").length,
+    }),
+    [doctoras]
+  );
 
+  // Filtrado.
   const doctorasFiltradas = useMemo(() => {
     const termino = busqueda.trim().toLowerCase();
 
@@ -66,10 +77,13 @@ export default function DoctorasClient() {
       const nombreCompleto =
         `${d.nombre} ${d.paterno} ${d.materno}`.toLowerCase();
 
+      const usuario = d.Usuario?.usuario?.toLowerCase() || "";
+
       const coincideBusqueda =
         !termino ||
         nombreCompleto.includes(termino) ||
-        d.numeroCelular.toLowerCase().includes(termino);
+        d.numeroCelular.toLowerCase().includes(termino) ||
+        usuario.includes(termino);
 
       const coincideEstado =
         filtroEstado === "TODOS" || d.estado === filtroEstado;
@@ -78,6 +92,7 @@ export default function DoctorasClient() {
     });
   }, [doctoras, busqueda, filtroEstado]);
 
+  // Abrir formulario de creación.
   function abrirCrear() {
     setDoctoraEditar(null);
     setFormulario(FORMULARIO_INICIAL);
@@ -85,6 +100,7 @@ export default function DoctorasClient() {
     setModalAbierto(true);
   }
 
+  // Abrir formulario de edición.
   function abrirEditar(doctora) {
     setDoctoraEditar(doctora);
 
@@ -99,6 +115,7 @@ export default function DoctorasClient() {
     setModalAbierto(true);
   }
 
+  // Cerrar formulario.
   function cerrarModal() {
     if (guardando) return;
 
@@ -107,6 +124,7 @@ export default function DoctorasClient() {
     setFormulario(FORMULARIO_INICIAL);
   }
 
+  // Manejar cambios del formulario.
   function manejarCambio(evento) {
     const { name, value } = evento.target;
 
@@ -116,8 +134,10 @@ export default function DoctorasClient() {
     }));
   }
 
+  // Guardar doctora.
   async function guardarDoctora(evento) {
     evento.preventDefault();
+
     setGuardando(true);
     setMensaje("");
 
@@ -149,7 +169,14 @@ export default function DoctorasClient() {
       setDoctoraEditar(null);
       setFormulario(FORMULARIO_INICIAL);
 
+      if (!esEdicion && resultado.cuenta) {
+        // Mostrar las credenciales una sola vez.
+        setCredenciales(resultado.cuenta);
+        setCopiado(false);
+      }
+
       mostrarMensaje(resultado.mensaje, "exito");
+
       await cargarDoctoras();
     } catch (error) {
       setMensaje(error.message);
@@ -159,6 +186,7 @@ export default function DoctorasClient() {
     }
   }
 
+  // Activar o desactivar doctora.
   async function cambiarEstado(doctora) {
     const nuevoEstado =
       doctora.estado === "ACTIVO" ? "INACTIVO" : "ACTIVO";
@@ -193,18 +221,62 @@ export default function DoctorasClient() {
       }
 
       mostrarMensaje(resultado.mensaje, "exito");
+
       await cargarDoctoras();
     } catch (error) {
       mostrarMensaje(error.message, "error");
     }
   }
 
+  // Copiar credenciales.
+  async function copiarCredenciales() {
+    if (!credenciales) return;
+
+    const texto = [
+      "Credenciales de acceso a MedAgenda",
+      `Usuario: ${credenciales.usuario}`,
+      `Contraseña temporal: ${credenciales.contrasenaTemporal}`,
+    ].join("\n");
+
+    try {
+      await navigator.clipboard.writeText(texto);
+      setCopiado(true);
+    } catch {
+      mostrarMensaje(
+        "No se pudieron copiar las credenciales. Puedes copiarlas manualmente.",
+        "error"
+      );
+    }
+  }
+
+  // Cerrar ventana de credenciales.
+  function cerrarCredenciales() {
+    setCredenciales(null);
+    setCopiado(false);
+  }
+
+  // Obtener nombre del rol.
+  function obtenerNombreRol(rol) {
+    const roles = {
+      ADMINISTRADOR: "Administrador",
+      SECRETARIA: "Secretaria",
+      DOCTORA: "Doctora",
+    };
+
+    return roles[rol] || "Sin rol";
+  }
+
   return (
     <section className={styles.contenedor}>
+      {/* ENCABEZADO */}
       <div className={styles.encabezado}>
         <div>
-          <span className={styles.etiqueta}>GESTIÓN DEL CONSULTORIO</span>
+          <span className={styles.etiqueta}>
+            GESTIÓN DEL CONSULTORIO
+          </span>
+
           <h1>Doctoras</h1>
+
           <p>
             Administra la información y los datos de contacto de las doctoras.
           </p>
@@ -219,6 +291,7 @@ export default function DoctorasClient() {
         </button>
       </div>
 
+      {/* MENSAJES */}
       {mensaje && !modalAbierto && (
         <div
           className={`${styles.alerta} ${
@@ -229,6 +302,7 @@ export default function DoctorasClient() {
           role="status"
         >
           <span>{tipoMensaje === "exito" ? "✓" : "!"}</span>
+
           {mensaje}
 
           <button
@@ -241,9 +315,11 @@ export default function DoctorasClient() {
         </div>
       )}
 
+      {/* ESTADÍSTICAS */}
       <div className={styles.estadisticas}>
         <div className={styles.tarjetaEstadistica}>
           <div className={styles.iconoEstadistica}>✚</div>
+
           <div>
             <span>Total de doctoras</span>
             <strong>{estadisticas.total}</strong>
@@ -252,6 +328,7 @@ export default function DoctorasClient() {
 
         <div className={styles.tarjetaEstadistica}>
           <div className={styles.iconoEstadistica}>✓</div>
+
           <div>
             <span>Doctoras activas</span>
             <strong>{estadisticas.activas}</strong>
@@ -260,6 +337,7 @@ export default function DoctorasClient() {
 
         <div className={styles.tarjetaEstadistica}>
           <div className={styles.iconoEstadistica}>⊘</div>
+
           <div>
             <span>Doctoras inactivas</span>
             <strong>{estadisticas.inactivas}</strong>
@@ -267,10 +345,12 @@ export default function DoctorasClient() {
         </div>
       </div>
 
+      {/* DIRECTORIO */}
       <div className={styles.panel}>
         <div className={styles.panelEncabezado}>
           <div>
             <h2>Directorio de doctoras</h2>
+
             <p>
               {doctorasFiltradas.length}{" "}
               {doctorasFiltradas.length === 1
@@ -280,12 +360,14 @@ export default function DoctorasClient() {
           </div>
         </div>
 
+        {/* FILTROS */}
         <div className={styles.filtros}>
           <div className={styles.busqueda}>
             <span>⌕</span>
+
             <input
               type="search"
-              placeholder="Buscar por nombre o celular..."
+              placeholder="Buscar por nombre, celular o usuario..."
               value={busqueda}
               onChange={(e) => setBusqueda(e.target.value)}
             />
@@ -302,6 +384,7 @@ export default function DoctorasClient() {
           </select>
         </div>
 
+        {/* TABLA */}
         <div className={styles.tablaContenedor}>
           <table className={styles.tabla}>
             <thead>
@@ -310,6 +393,7 @@ export default function DoctorasClient() {
                 <th>Apellido paterno</th>
                 <th>Apellido materno</th>
                 <th>Celular</th>
+                <th>Cuenta de acceso</th>
                 <th>Estado</th>
                 <th className={styles.columnaAcciones}>Acciones</th>
               </tr>
@@ -318,13 +402,13 @@ export default function DoctorasClient() {
             <tbody>
               {cargando ? (
                 <tr>
-                  <td colSpan="6" className={styles.estadoVacio}>
+                  <td colSpan="7" className={styles.estadoVacio}>
                     Cargando doctoras...
                   </td>
                 </tr>
               ) : doctorasFiltradas.length === 0 ? (
                 <tr>
-                  <td colSpan="6" className={styles.estadoVacio}>
+                  <td colSpan="7" className={styles.estadoVacio}>
                     No se encontraron doctoras.
                   </td>
                 </tr>
@@ -345,6 +429,7 @@ export default function DoctorasClient() {
                     </td>
 
                     <td>{doctora.paterno}</td>
+
                     <td>{doctora.materno}</td>
 
                     <td>
@@ -354,6 +439,26 @@ export default function DoctorasClient() {
                       </span>
                     </td>
 
+                    {/* CUENTA VINCULADA */}
+                    <td>
+                      {doctora.Usuario ? (
+                        <div className={styles.usuarioCelda}>
+                          <div>
+                            <strong>
+                              {obtenerNombreRol(doctora.Usuario.rol)}
+                            </strong>
+
+                            <small>
+                              @{doctora.Usuario.usuario}
+                            </small>
+                          </div>
+                        </div>
+                      ) : (
+                        <span>Sin cuenta vinculada</span>
+                      )}
+                    </td>
+
+                    {/* ESTADO */}
                     <td>
                       <span
                         className={`${styles.insigniaEstado} ${
@@ -363,12 +468,14 @@ export default function DoctorasClient() {
                         }`}
                       >
                         <span />
+
                         {doctora.estado === "ACTIVO"
                           ? "Activa"
                           : "Inactiva"}
                       </span>
                     </td>
 
+                    {/* ACCIONES */}
                     <td>
                       <div className={styles.acciones}>
                         <button
@@ -412,6 +519,7 @@ export default function DoctorasClient() {
         </div>
       </div>
 
+      {/* MODAL CREAR / EDITAR */}
       {modalAbierto && (
         <div
           className={styles.fondoModal}
@@ -459,6 +567,7 @@ export default function DoctorasClient() {
               <div className={styles.campos}>
                 <label>
                   Nombre(s)
+
                   <input
                     type="text"
                     name="nombre"
@@ -472,6 +581,7 @@ export default function DoctorasClient() {
 
                 <label>
                   Apellido paterno
+
                   <input
                     type="text"
                     name="paterno"
@@ -485,6 +595,7 @@ export default function DoctorasClient() {
 
                 <label>
                   Apellido materno
+
                   <input
                     type="text"
                     name="materno"
@@ -498,6 +609,7 @@ export default function DoctorasClient() {
 
                 <label>
                   Número de celular
+
                   <input
                     type="tel"
                     name="numeroCelular"
@@ -508,8 +620,9 @@ export default function DoctorasClient() {
                     autoComplete="tel"
                     required
                   />
+
                   <small>
-                    Registra el número que utilizaremos para las notificaciones.
+                    Registra el número de contacto de la doctora.
                   </small>
                 </label>
               </div>
@@ -543,6 +656,81 @@ export default function DoctorasClient() {
                 </button>
               </div>
             </form>
+          </div>
+        </div>
+      )}
+
+      {/* MODAL DE CREDENCIALES */}
+      {credenciales && (
+        <div className={styles.fondoModal}>
+          <div
+            className={styles.modal}
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="titulo-credenciales"
+          >
+            <div className={styles.modalEncabezado}>
+              <div>
+                <span className={styles.etiqueta}>
+                  CUENTA CREADA
+                </span>
+
+                <h2 id="titulo-credenciales">
+                  Credenciales de acceso
+                </h2>
+
+                <p>
+                  La cuenta de la doctora se creó correctamente.
+                  Guarda estos datos y entrégaselos de forma segura.
+                </p>
+              </div>
+            </div>
+
+            <div className={styles.campos}>
+              <label>
+                Nombre de usuario
+
+                <input
+                  type="text"
+                  value={credenciales.usuario}
+                  readOnly
+                />
+              </label>
+
+              <label>
+                Contraseña temporal
+
+                <input
+                  type="text"
+                  value={credenciales.contrasenaTemporal}
+                  readOnly
+                />
+              </label>
+
+              <p>
+                La contraseña se muestra ahora porque no volverá a
+                estar disponible desde el sistema. Es recomendable
+                cambiarla después del primer inicio de sesión.
+              </p>
+            </div>
+
+            <div className={styles.modalAcciones}>
+              <button
+                type="button"
+                className={styles.botonSecundario}
+                onClick={cerrarCredenciales}
+              >
+                Cerrar
+              </button>
+
+              <button
+                type="button"
+                className={styles.botonPrincipal}
+                onClick={copiarCredenciales}
+              >
+                {copiado ? "✓ Copiado" : "Copiar credenciales"}
+              </button>
+            </div>
           </div>
         </div>
       )}

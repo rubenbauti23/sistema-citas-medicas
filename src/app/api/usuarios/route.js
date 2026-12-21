@@ -109,7 +109,7 @@ export async function POST(request) {
       );
     }
 
-    if (!["ADMINISTRADOR", "SECRETARIA"].includes(rol)) {
+    if (!["ADMINISTRADOR", "SECRETARIA", "DOCTORA"].includes(rol)) {
       return NextResponse.json(
         { mensaje: "El rol seleccionado no es válido." },
         { status: 400 }

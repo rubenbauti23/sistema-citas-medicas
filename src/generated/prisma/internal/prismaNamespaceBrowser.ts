@@ -92,7 +92,8 @@ export const DoctoraScalarFieldEnum = {
   paterno: 'paterno',
   materno: 'materno',
   numeroCelular: 'numeroCelular',
-  estado: 'estado'
+  estado: 'estado',
+  idUsuario: 'idUsuario'
 } as const
 
 export type DoctoraScalarFieldEnum = (typeof DoctoraScalarFieldEnum)[keyof typeof DoctoraScalarFieldEnum]
@@ -114,6 +115,8 @@ export const UsuarioScalarFieldEnum = {
   nombre: 'nombre',
   usuario: 'usuario',
   passwordHash: 'passwordHash',
+  requiereCambio: 'requiereCambio',
+  versionSesion: 'versionSesion',
   rol: 'rol',
   estado: 'estado'
 } as const
@@ -135,4 +138,12 @@ export const QueryMode = {
 } as const
 
 export type QueryMode = (typeof QueryMode)[keyof typeof QueryMode]
+
+
+export const NullsOrder = {
+  first: 'first',
+  last: 'last'
+} as const
+
+export type NullsOrder = (typeof NullsOrder)[keyof typeof NullsOrder]
 

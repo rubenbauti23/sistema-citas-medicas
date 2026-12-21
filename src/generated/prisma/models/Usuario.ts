@@ -28,10 +28,12 @@ export type AggregateUsuario = {
 
 export type UsuarioAvgAggregateOutputType = {
   idUsuario: number | null
+  versionSesion: number | null
 }
 
 export type UsuarioSumAggregateOutputType = {
   idUsuario: number | null
+  versionSesion: number | null
 }
 
 export type UsuarioMinAggregateOutputType = {
@@ -39,6 +41,8 @@ export type UsuarioMinAggregateOutputType = {
   nombre: string | null
   usuario: string | null
   passwordHash: string | null
+  requiereCambio: boolean | null
+  versionSesion: number | null
   rol: string | null
   estado: string | null
 }
@@ -48,6 +52,8 @@ export type UsuarioMaxAggregateOutputType = {
   nombre: string | null
   usuario: string | null
   passwordHash: string | null
+  requiereCambio: boolean | null
+  versionSesion: number | null
   rol: string | null
   estado: string | null
 }
@@ -57,6 +63,8 @@ export type UsuarioCountAggregateOutputType = {
   nombre: number
   usuario: number
   passwordHash: number
+  requiereCambio: number
+  versionSesion: number
   rol: number
   estado: number
   _all: number
@@ -65,10 +73,12 @@ export type UsuarioCountAggregateOutputType = {
 
 export type UsuarioAvgAggregateInputType = {
   idUsuario?: true
+  versionSesion?: true
 }
 
 export type UsuarioSumAggregateInputType = {
   idUsuario?: true
+  versionSesion?: true
 }
 
 export type UsuarioMinAggregateInputType = {
@@ -76,6 +86,8 @@ export type UsuarioMinAggregateInputType = {
   nombre?: true
   usuario?: true
   passwordHash?: true
+  requiereCambio?: true
+  versionSesion?: true
   rol?: true
   estado?: true
 }
@@ -85,6 +97,8 @@ export type UsuarioMaxAggregateInputType = {
   nombre?: true
   usuario?: true
   passwordHash?: true
+  requiereCambio?: true
+  versionSesion?: true
   rol?: true
   estado?: true
 }
@@ -94,6 +108,8 @@ export type UsuarioCountAggregateInputType = {
   nombre?: true
   usuario?: true
   passwordHash?: true
+  requiereCambio?: true
+  versionSesion?: true
   rol?: true
   estado?: true
   _all?: true
@@ -190,6 +206,8 @@ export type UsuarioGroupByOutputType = {
   nombre: string
   usuario: string
   passwordHash: string
+  requiereCambio: boolean
+  versionSesion: number
   rol: string
   estado: string
   _count: UsuarioCountAggregateOutputType | null
@@ -222,8 +240,11 @@ export type UsuarioWhereInput = {
   nombre?: Prisma.StringFilter<"Usuario"> | string
   usuario?: Prisma.StringFilter<"Usuario"> | string
   passwordHash?: Prisma.StringFilter<"Usuario"> | string
+  requiereCambio?: Prisma.BoolFilter<"Usuario"> | boolean
+  versionSesion?: Prisma.IntFilter<"Usuario"> | number
   rol?: Prisma.StringFilter<"Usuario"> | string
   estado?: Prisma.StringFilter<"Usuario"> | string
+  Doctora?: Prisma.XOR<Prisma.DoctoraNullableScalarRelationFilter, Prisma.DoctoraWhereInput> | null
 }
 
 export type UsuarioOrderByWithRelationInput = {
@@ -231,8 +252,11 @@ export type UsuarioOrderByWithRelationInput = {
   nombre?: Prisma.SortOrder
   usuario?: Prisma.SortOrder
   passwordHash?: Prisma.SortOrder
+  requiereCambio?: Prisma.SortOrder
+  versionSesion?: Prisma.SortOrder
   rol?: Prisma.SortOrder
   estado?: Prisma.SortOrder
+  Doctora?: Prisma.DoctoraOrderByWithRelationInput
 }
 
 export type UsuarioWhereUniqueInput = Prisma.AtLeast<{
@@ -243,8 +267,11 @@ export type UsuarioWhereUniqueInput = Prisma.AtLeast<{
   NOT?: Prisma.UsuarioWhereInput | Prisma.UsuarioWhereInput[]
   nombre?: Prisma.StringFilter<"Usuario"> | string
   passwordHash?: Prisma.StringFilter<"Usuario"> | string
+  requiereCambio?: Prisma.BoolFilter<"Usuario"> | boolean
+  versionSesion?: Prisma.IntFilter<"Usuario"> | number
   rol?: Prisma.StringFilter<"Usuario"> | string
   estado?: Prisma.StringFilter<"Usuario"> | string
+  Doctora?: Prisma.XOR<Prisma.DoctoraNullableScalarRelationFilter, Prisma.DoctoraWhereInput> | null
 }, "idUsuario" | "usuario">
 
 export type UsuarioOrderByWithAggregationInput = {
@@ -252,6 +279,8 @@ export type UsuarioOrderByWithAggregationInput = {
   nombre?: Prisma.SortOrder
   usuario?: Prisma.SortOrder
   passwordHash?: Prisma.SortOrder
+  requiereCambio?: Prisma.SortOrder
+  versionSesion?: Prisma.SortOrder
   rol?: Prisma.SortOrder
   estado?: Prisma.SortOrder
   _count?: Prisma.UsuarioCountOrderByAggregateInput
@@ -269,6 +298,8 @@ export type UsuarioScalarWhereWithAggregatesInput = {
   nombre?: Prisma.StringWithAggregatesFilter<"Usuario"> | string
   usuario?: Prisma.StringWithAggregatesFilter<"Usuario"> | string
   passwordHash?: Prisma.StringWithAggregatesFilter<"Usuario"> | string
+  requiereCambio?: Prisma.BoolWithAggregatesFilter<"Usuario"> | boolean
+  versionSesion?: Prisma.IntWithAggregatesFilter<"Usuario"> | number
   rol?: Prisma.StringWithAggregatesFilter<"Usuario"> | string
   estado?: Prisma.StringWithAggregatesFilter<"Usuario"> | string
 }
@@ -277,8 +308,11 @@ export type UsuarioCreateInput = {
   nombre: string
   usuario: string
   passwordHash: string
+  requiereCambio?: boolean
+  versionSesion?: number
   rol: string
   estado?: string
+  Doctora?: Prisma.DoctoraCreateNestedOneWithoutUsuarioInput
 }
 
 export type UsuarioUncheckedCreateInput = {
@@ -286,16 +320,22 @@ export type UsuarioUncheckedCreateInput = {
   nombre: string
   usuario: string
   passwordHash: string
+  requiereCambio?: boolean
+  versionSesion?: number
   rol: string
   estado?: string
+  Doctora?: Prisma.DoctoraUncheckedCreateNestedOneWithoutUsuarioInput
 }
 
 export type UsuarioUpdateInput = {
   nombre?: Prisma.StringFieldUpdateOperationsInput | string
   usuario?: Prisma.StringFieldUpdateOperationsInput | string
   passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  requiereCambio?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  versionSesion?: Prisma.IntFieldUpdateOperationsInput | number
   rol?: Prisma.StringFieldUpdateOperationsInput | string
   estado?: Prisma.StringFieldUpdateOperationsInput | string
+  Doctora?: Prisma.DoctoraUpdateOneWithoutUsuarioNestedInput
 }
 
 export type UsuarioUncheckedUpdateInput = {
@@ -303,8 +343,11 @@ export type UsuarioUncheckedUpdateInput = {
   nombre?: Prisma.StringFieldUpdateOperationsInput | string
   usuario?: Prisma.StringFieldUpdateOperationsInput | string
   passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  requiereCambio?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  versionSesion?: Prisma.IntFieldUpdateOperationsInput | number
   rol?: Prisma.StringFieldUpdateOperationsInput | string
   estado?: Prisma.StringFieldUpdateOperationsInput | string
+  Doctora?: Prisma.DoctoraUncheckedUpdateOneWithoutUsuarioNestedInput
 }
 
 export type UsuarioCreateManyInput = {
@@ -312,6 +355,8 @@ export type UsuarioCreateManyInput = {
   nombre: string
   usuario: string
   passwordHash: string
+  requiereCambio?: boolean
+  versionSesion?: number
   rol: string
   estado?: string
 }
@@ -320,6 +365,8 @@ export type UsuarioUpdateManyMutationInput = {
   nombre?: Prisma.StringFieldUpdateOperationsInput | string
   usuario?: Prisma.StringFieldUpdateOperationsInput | string
   passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  requiereCambio?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  versionSesion?: Prisma.IntFieldUpdateOperationsInput | number
   rol?: Prisma.StringFieldUpdateOperationsInput | string
   estado?: Prisma.StringFieldUpdateOperationsInput | string
 }
@@ -329,8 +376,15 @@ export type UsuarioUncheckedUpdateManyInput = {
   nombre?: Prisma.StringFieldUpdateOperationsInput | string
   usuario?: Prisma.StringFieldUpdateOperationsInput | string
   passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  requiereCambio?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  versionSesion?: Prisma.IntFieldUpdateOperationsInput | number
   rol?: Prisma.StringFieldUpdateOperationsInput | string
   estado?: Prisma.StringFieldUpdateOperationsInput | string
+}
+
+export type UsuarioNullableScalarRelationFilter = {
+  is?: Prisma.UsuarioWhereInput | null
+  isNot?: Prisma.UsuarioWhereInput | null
 }
 
 export type UsuarioCountOrderByAggregateInput = {
@@ -338,12 +392,15 @@ export type UsuarioCountOrderByAggregateInput = {
   nombre?: Prisma.SortOrder
   usuario?: Prisma.SortOrder
   passwordHash?: Prisma.SortOrder
+  requiereCambio?: Prisma.SortOrder
+  versionSesion?: Prisma.SortOrder
   rol?: Prisma.SortOrder
   estado?: Prisma.SortOrder
 }
 
 export type UsuarioAvgOrderByAggregateInput = {
   idUsuario?: Prisma.SortOrder
+  versionSesion?: Prisma.SortOrder
 }
 
 export type UsuarioMaxOrderByAggregateInput = {
@@ -351,6 +408,8 @@ export type UsuarioMaxOrderByAggregateInput = {
   nombre?: Prisma.SortOrder
   usuario?: Prisma.SortOrder
   passwordHash?: Prisma.SortOrder
+  requiereCambio?: Prisma.SortOrder
+  versionSesion?: Prisma.SortOrder
   rol?: Prisma.SortOrder
   estado?: Prisma.SortOrder
 }
@@ -360,12 +419,93 @@ export type UsuarioMinOrderByAggregateInput = {
   nombre?: Prisma.SortOrder
   usuario?: Prisma.SortOrder
   passwordHash?: Prisma.SortOrder
+  requiereCambio?: Prisma.SortOrder
+  versionSesion?: Prisma.SortOrder
   rol?: Prisma.SortOrder
   estado?: Prisma.SortOrder
 }
 
 export type UsuarioSumOrderByAggregateInput = {
   idUsuario?: Prisma.SortOrder
+  versionSesion?: Prisma.SortOrder
+}
+
+export type UsuarioCreateNestedOneWithoutDoctoraInput = {
+  create?: Prisma.XOR<Prisma.UsuarioCreateWithoutDoctoraInput, Prisma.UsuarioUncheckedCreateWithoutDoctoraInput>
+  connectOrCreate?: Prisma.UsuarioCreateOrConnectWithoutDoctoraInput
+  connect?: Prisma.UsuarioWhereUniqueInput
+}
+
+export type UsuarioUpdateOneWithoutDoctoraNestedInput = {
+  create?: Prisma.XOR<Prisma.UsuarioCreateWithoutDoctoraInput, Prisma.UsuarioUncheckedCreateWithoutDoctoraInput>
+  connectOrCreate?: Prisma.UsuarioCreateOrConnectWithoutDoctoraInput
+  upsert?: Prisma.UsuarioUpsertWithoutDoctoraInput
+  disconnect?: Prisma.UsuarioWhereInput | boolean
+  delete?: Prisma.UsuarioWhereInput | boolean
+  connect?: Prisma.UsuarioWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UsuarioUpdateToOneWithWhereWithoutDoctoraInput, Prisma.UsuarioUpdateWithoutDoctoraInput>, Prisma.UsuarioUncheckedUpdateWithoutDoctoraInput>
+}
+
+export type BoolFieldUpdateOperationsInput = {
+  set?: boolean
+}
+
+export type UsuarioCreateWithoutDoctoraInput = {
+  nombre: string
+  usuario: string
+  passwordHash: string
+  requiereCambio?: boolean
+  versionSesion?: number
+  rol: string
+  estado?: string
+}
+
+export type UsuarioUncheckedCreateWithoutDoctoraInput = {
+  idUsuario?: number
+  nombre: string
+  usuario: string
+  passwordHash: string
+  requiereCambio?: boolean
+  versionSesion?: number
+  rol: string
+  estado?: string
+}
+
+export type UsuarioCreateOrConnectWithoutDoctoraInput = {
+  where: Prisma.UsuarioWhereUniqueInput
+  create: Prisma.XOR<Prisma.UsuarioCreateWithoutDoctoraInput, Prisma.UsuarioUncheckedCreateWithoutDoctoraInput>
+}
+
+export type UsuarioUpsertWithoutDoctoraInput = {
+  update: Prisma.XOR<Prisma.UsuarioUpdateWithoutDoctoraInput, Prisma.UsuarioUncheckedUpdateWithoutDoctoraInput>
+  create: Prisma.XOR<Prisma.UsuarioCreateWithoutDoctoraInput, Prisma.UsuarioUncheckedCreateWithoutDoctoraInput>
+  where?: Prisma.UsuarioWhereInput
+}
+
+export type UsuarioUpdateToOneWithWhereWithoutDoctoraInput = {
+  where?: Prisma.UsuarioWhereInput
+  data: Prisma.XOR<Prisma.UsuarioUpdateWithoutDoctoraInput, Prisma.UsuarioUncheckedUpdateWithoutDoctoraInput>
+}
+
+export type UsuarioUpdateWithoutDoctoraInput = {
+  nombre?: Prisma.StringFieldUpdateOperationsInput | string
+  usuario?: Prisma.StringFieldUpdateOperationsInput | string
+  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  requiereCambio?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  versionSesion?: Prisma.IntFieldUpdateOperationsInput | number
+  rol?: Prisma.StringFieldUpdateOperationsInput | string
+  estado?: Prisma.StringFieldUpdateOperationsInput | string
+}
+
+export type UsuarioUncheckedUpdateWithoutDoctoraInput = {
+  idUsuario?: Prisma.IntFieldUpdateOperationsInput | number
+  nombre?: Prisma.StringFieldUpdateOperationsInput | string
+  usuario?: Prisma.StringFieldUpdateOperationsInput | string
+  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  requiereCambio?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  versionSesion?: Prisma.IntFieldUpdateOperationsInput | number
+  rol?: Prisma.StringFieldUpdateOperationsInput | string
+  estado?: Prisma.StringFieldUpdateOperationsInput | string
 }
 
 
@@ -375,8 +515,11 @@ export type UsuarioSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs 
   nombre?: boolean
   usuario?: boolean
   passwordHash?: boolean
+  requiereCambio?: boolean
+  versionSesion?: boolean
   rol?: boolean
   estado?: boolean
+  Doctora?: boolean | Prisma.Usuario$DoctoraArgs<ExtArgs>
 }, ExtArgs["result"]["usuario"]>
 
 export type UsuarioSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
@@ -384,6 +527,8 @@ export type UsuarioSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Exten
   nombre?: boolean
   usuario?: boolean
   passwordHash?: boolean
+  requiereCambio?: boolean
+  versionSesion?: boolean
   rol?: boolean
   estado?: boolean
 }, ExtArgs["result"]["usuario"]>
@@ -393,6 +538,8 @@ export type UsuarioSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Exten
   nombre?: boolean
   usuario?: boolean
   passwordHash?: boolean
+  requiereCambio?: boolean
+  versionSesion?: boolean
   rol?: boolean
   estado?: boolean
 }, ExtArgs["result"]["usuario"]>
@@ -402,20 +549,31 @@ export type UsuarioSelectScalar = {
   nombre?: boolean
   usuario?: boolean
   passwordHash?: boolean
+  requiereCambio?: boolean
+  versionSesion?: boolean
   rol?: boolean
   estado?: boolean
 }
 
-export type UsuarioOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"idUsuario" | "nombre" | "usuario" | "passwordHash" | "rol" | "estado", ExtArgs["result"]["usuario"]>
+export type UsuarioOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"idUsuario" | "nombre" | "usuario" | "passwordHash" | "requiereCambio" | "versionSesion" | "rol" | "estado", ExtArgs["result"]["usuario"]>
+export type UsuarioInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  Doctora?: boolean | Prisma.Usuario$DoctoraArgs<ExtArgs>
+}
+export type UsuarioIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {}
+export type UsuarioIncludeUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {}
 
 export type $UsuarioPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   name: "Usuario"
-  objects: {}
+  objects: {
+    Doctora: Prisma.$DoctoraPayload<ExtArgs> | null
+  }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     idUsuario: number
     nombre: string
     usuario: string
     passwordHash: string
+    requiereCambio: boolean
+    versionSesion: number
     rol: string
     estado: string
   }, ExtArgs["result"]["usuario"]>
@@ -812,6 +970,7 @@ readonly fields: UsuarioFieldRefs;
  */
 export interface Prisma__UsuarioClient<T, Null = never, ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
   readonly [Symbol.toStringTag]: "PrismaPromise"
+  Doctora<T extends Prisma.Usuario$DoctoraArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Usuario$DoctoraArgs<ExtArgs>>): Prisma.Prisma__DoctoraClient<runtime.Types.Result.GetResult<Prisma.$DoctoraPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -845,6 +1004,8 @@ export interface UsuarioFieldRefs {
   readonly nombre: Prisma.FieldRef<"Usuario", 'String'>
   readonly usuario: Prisma.FieldRef<"Usuario", 'String'>
   readonly passwordHash: Prisma.FieldRef<"Usuario", 'String'>
+  readonly requiereCambio: Prisma.FieldRef<"Usuario", 'Boolean'>
+  readonly versionSesion: Prisma.FieldRef<"Usuario", 'Int'>
   readonly rol: Prisma.FieldRef<"Usuario", 'String'>
   readonly estado: Prisma.FieldRef<"Usuario", 'String'>
 }
@@ -864,6 +1025,10 @@ export type UsuarioFindUniqueArgs<ExtArgs extends runtime.Types.Extensions.Inter
    */
   omit?: Prisma.UsuarioOmit<ExtArgs> | null
   /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.UsuarioInclude<ExtArgs> | null
+  /**
    * Filter, which Usuario to fetch.
    */
   where: Prisma.UsuarioWhereUniqueInput
@@ -882,6 +1047,10 @@ export type UsuarioFindUniqueOrThrowArgs<ExtArgs extends runtime.Types.Extension
    */
   omit?: Prisma.UsuarioOmit<ExtArgs> | null
   /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.UsuarioInclude<ExtArgs> | null
+  /**
    * Filter, which Usuario to fetch.
    */
   where: Prisma.UsuarioWhereUniqueInput
@@ -899,6 +1068,10 @@ export type UsuarioFindFirstArgs<ExtArgs extends runtime.Types.Extensions.Intern
    * Omit specific fields from the Usuario
    */
   omit?: Prisma.UsuarioOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.UsuarioInclude<ExtArgs> | null
   /**
    * Filter, which Usuario to fetch.
    */
@@ -948,6 +1121,10 @@ export type UsuarioFindFirstOrThrowArgs<ExtArgs extends runtime.Types.Extensions
    */
   omit?: Prisma.UsuarioOmit<ExtArgs> | null
   /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.UsuarioInclude<ExtArgs> | null
+  /**
    * Filter, which Usuario to fetch.
    */
   where?: Prisma.UsuarioWhereInput
@@ -995,6 +1172,10 @@ export type UsuarioFindManyArgs<ExtArgs extends runtime.Types.Extensions.Interna
    * Omit specific fields from the Usuario
    */
   omit?: Prisma.UsuarioOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.UsuarioInclude<ExtArgs> | null
   /**
    * Filter, which Usuarios to fetch.
    */
@@ -1044,6 +1225,10 @@ export type UsuarioCreateArgs<ExtArgs extends runtime.Types.Extensions.InternalA
    */
   omit?: Prisma.UsuarioOmit<ExtArgs> | null
   /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.UsuarioInclude<ExtArgs> | null
+  /**
    * The data needed to create a Usuario.
    */
   data: Prisma.XOR<Prisma.UsuarioCreateInput, Prisma.UsuarioUncheckedCreateInput>
@@ -1091,6 +1276,10 @@ export type UsuarioUpdateArgs<ExtArgs extends runtime.Types.Extensions.InternalA
    * Omit specific fields from the Usuario
    */
   omit?: Prisma.UsuarioOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.UsuarioInclude<ExtArgs> | null
   /**
    * The data needed to update a Usuario.
    */
@@ -1158,6 +1347,10 @@ export type UsuarioUpsertArgs<ExtArgs extends runtime.Types.Extensions.InternalA
    */
   omit?: Prisma.UsuarioOmit<ExtArgs> | null
   /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.UsuarioInclude<ExtArgs> | null
+  /**
    * The filter to search for the Usuario to update in case it exists.
    */
   where: Prisma.UsuarioWhereUniqueInput
@@ -1184,6 +1377,10 @@ export type UsuarioDeleteArgs<ExtArgs extends runtime.Types.Extensions.InternalA
    */
   omit?: Prisma.UsuarioOmit<ExtArgs> | null
   /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.UsuarioInclude<ExtArgs> | null
+  /**
    * Filter which Usuario to delete.
    */
   where: Prisma.UsuarioWhereUniqueInput
@@ -1204,6 +1401,25 @@ export type UsuarioDeleteManyArgs<ExtArgs extends runtime.Types.Extensions.Inter
 }
 
 /**
+ * Usuario.Doctora
+ */
+export type Usuario$DoctoraArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the Doctora
+   */
+  select?: Prisma.DoctoraSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the Doctora
+   */
+  omit?: Prisma.DoctoraOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.DoctoraInclude<ExtArgs> | null
+  where?: Prisma.DoctoraWhereInput
+}
+
+/**
  * Usuario without action
  */
 export type UsuarioDefaultArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -1215,4 +1431,8 @@ export type UsuarioDefaultArgs<ExtArgs extends runtime.Types.Extensions.Internal
    * Omit specific fields from the Usuario
    */
   omit?: Prisma.UsuarioOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.UsuarioInclude<ExtArgs> | null
 }
