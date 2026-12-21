@@ -1,6 +1,7 @@
 
 "use client";
 
+import Marca from "@/components/Marca";
 import { useState } from "react";
 import styles from "./page.module.css";
 
@@ -52,8 +53,7 @@ export default function LoginPage() {
     <main className={styles.contenedor}>
       <section className={styles.panelLogin}>
         <div className={styles.logo}>
-          <div className={styles.logoIcono}>+</div>
-          <span>MedAgenda</span>
+          <Marca completa />
         </div>
 
         <div className={styles.formularioContenedor}>
@@ -131,7 +131,7 @@ export default function LoginPage() {
         </div>
 
         <footer className={styles.footer}>
-          © 2026 MedAgenda. Todos los derechos reservados.
+          © 2026 REHABIMED. Todos los derechos reservados.
         </footer>
       </section>
 

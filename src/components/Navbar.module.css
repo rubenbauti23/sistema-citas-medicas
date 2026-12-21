@@ -26,7 +26,7 @@
   flex-shrink: 0;
   font-size: 21px;
   font-weight: 700;
-  color: #253b39;
+  color: #203553;
 }
 
 .logoIcono {
@@ -36,7 +36,7 @@
   display: flex;
   justify-content: center;
   align-items: center;
-  background: #167c72;
+  background: #08776c;
   color: white;
   font-size: 27px;
 }
@@ -61,12 +61,12 @@
 
 .enlace:hover {
   background: #f2f7f6;
-  color: #167c72;
+  color: #08776c;
 }
 
 .enlaceActivo {
   background: #e7f3f0;
-  color: #167c72;
+  color: #08776c;
 }
 
 .iconoEnlace {
@@ -128,7 +128,7 @@
   align-items: center;
   justify-content: center;
   background: #dcefeb;
-  color: #167c72;
+  color: #08776c;
   font-size: 15px;
   font-weight: 700;
 }
@@ -141,7 +141,7 @@
 .infoPerfil strong {
   margin-bottom: 4px;
   font-size: 12px;
-  color: #253b39;
+  color: #203553;
 }
 
 .infoPerfil span {
@@ -166,7 +166,7 @@
   border: 1px solid #e8efed;
   border-radius: 12px;
   background: white;
-  box-shadow: 0 10px 30px #253b3912;
+  box-shadow: 0 10px 30px #20355312;
 }
 
 .panelFlotante strong,
@@ -174,7 +174,7 @@
   display: block;
   margin-bottom: 9px;
   font-size: 13px;
-  color: #253b39;
+  color: #203553;
 }
 
 .panelFlotante p,
@@ -202,7 +202,7 @@
   border: 1px solid #e8efed;
   border-radius: 9px;
   background: white;
-  color: #167c72;
+  color: #08776c;
   font-size: 21px;
 }
 
@@ -241,7 +241,7 @@
     padding: 12px 18px 18px;
     background: white;
     border-bottom: 1px solid #e8efed;
-    box-shadow: 0 12px 20px #253b390d;
+    box-shadow: 0 12px 20px #2035530d;
   }
 
   .navegacionAbierta {

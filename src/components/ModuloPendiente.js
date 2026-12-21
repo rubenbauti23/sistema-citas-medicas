@@ -4,7 +4,7 @@ import styles from "./ModuloPendiente.module.css";
 export default function ModuloPendiente({ titulo, descripcion }) {
   return (
     <section className={styles.contenedor}>
-      <span className={styles.etiqueta}>MEDAGENDA</span>
+      <span className={styles.etiqueta}>REHABIMED</span>
       <h1>{titulo}</h1>
       <p>{descripcion}</p>
 

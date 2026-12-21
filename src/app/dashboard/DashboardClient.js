@@ -355,7 +355,7 @@ export default function DashboardClient({
       {/* PIE */}
       <section className={styles.pieDashboard}>
         <div>
-          <strong>MedAgenda</strong>
+          <strong>REHABIMED</strong>
           <p>Gestión sencilla y organizada de tus citas médicas.</p>
         </div>
         <span>Panel de gestión · {usuario.rol}</span>

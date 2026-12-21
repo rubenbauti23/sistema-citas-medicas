@@ -4,8 +4,8 @@
   display: grid;
   grid-template-columns: 1fr 1fr;
   background: #ffffff;
-  color: #253b39;
-  font-family: Arial, Helvetica, sans-serif;
+  color: #203553;
+  font-family: "Manrope Variable", Arial, Helvetica, sans-serif;
 }
 
 .panelLogin {
@@ -22,7 +22,7 @@
   gap: 10px;
   font-size: 22px;
   font-weight: 700;
-  color: #253b39;
+  color: #203553;
 }
 
 .logoIcono {
@@ -32,7 +32,7 @@
   display: flex;
   justify-content: center;
   align-items: center;
-  background: #167c72;
+  background: #08776c;
   color: white;
   font-size: 27px;
 }
@@ -44,7 +44,7 @@
 }
 
 .etiqueta {
-  color: #167c72;
+  color: #08776c;
   font-size: 12px;
   font-weight: 700;
   letter-spacing: 2px;
@@ -53,7 +53,7 @@
 .encabezado h1 {
   margin: 14px 0 10px;
   font-size: 34px;
-  color: #253b39;
+  color: #203553;
 }
 
 .encabezado p {
@@ -82,14 +82,14 @@
   border-radius: 9px;
   outline: none;
   font-size: 14px;
-  color: #253b39;
+  color: #203553;
   background: #ffffff;
   transition: border 0.2s, box-shadow 0.2s;
 }
 
 .campo input:focus {
-  border-color: #167c72;
-  box-shadow: 0 0 0 3px #167c721a;
+  border-color: #08776c;
+  box-shadow: 0 0 0 3px #08776c1a;
 }
 
 .campo input::placeholder {
@@ -111,7 +111,7 @@
   right: 12px;
   border: none;
   background: transparent;
-  color: #167c72;
+  color: #08776c;
   font-size: 12px;
   font-weight: 600;
   cursor: pointer;
@@ -124,7 +124,7 @@
   padding: 0 18px;
   border: none;
   border-radius: 9px;
-  background: #167c72;
+  background: #08776c;
   color: white;
   font-size: 14px;
   font-weight: 600;
@@ -136,7 +136,7 @@
 }
 
 .botonLogin:hover {
-  background: #11685f;
+  background: #065d54;
   transform: translateY(-1px);
 }
 
@@ -146,7 +146,7 @@
 
 .mensaje {
   margin-top: 15px;
-  color: #167c72;
+  color: #08776c;
   font-size: 13px;
   text-align: center;
 }
@@ -173,7 +173,7 @@
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  background: linear-gradient(145deg, #167c72, #10574f);
+  background: linear-gradient(145deg, #08776c, #10574f);
   color: white;
 }
 
@@ -332,3 +332,16 @@
 .volver { display: block; margin: 10px auto 0; min-height: 44px; border: none; background: transparent; color: #116a5f; font-weight: 700; font-size: 14px; }
 .tarjeta .botonLogin { justify-content: center; }
 .tarjeta .mensaje { color: #a53949; }
+
+.panelLogin { min-height: 100svh; }
+.formularioContenedor { margin: 28px auto; }
+.campo input { font-size: 16px; }
+.encabezado p, .footer, .pieFormulario { color: #536a68; }
+.encabezado h1 { letter-spacing: -1px; }
+.panelVisual { background: linear-gradient(150deg,#08776c,#064943); }
+.puntoVerde { background: #ffad48; }
+@media (max-width: 850px) {
+  .contenedor { min-height: 100svh; }
+  .panelLogin > .logo { justify-content: center; }
+  .footer { text-align: center; }
+}

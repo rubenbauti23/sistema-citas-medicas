@@ -5,7 +5,7 @@ import { prisma } from "@/lib/prisma";
 import { obtenerSesion } from "@/lib/session";
 
 export const vinculoDoctora = {
-  select: { idDoctora: true, nombre: true, paterno: true, estado: true },
+  select: { idDoctora: true, nombre: true, paterno: true, materno: true, numeroCelular: true, estado: true },
 };
 
 export function tieneAcceso(usuario) {

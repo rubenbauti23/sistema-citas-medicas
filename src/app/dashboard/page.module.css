@@ -37,7 +37,7 @@
 
 .encabezado h1 {
   margin: 0 0 9px;
-  color: #253b39;
+  color: #203553;
   font-size: 27px;
   font-weight: 750;
 }
@@ -75,12 +75,12 @@
 }
 
 .botonNuevaCita {
-  background: #167c72;
+  background: #08776c;
   color: white;
 }
 
 .botonNuevaCita:hover {
-  background: #11685f;
+  background: #065d54;
   transform: translateY(-1px);
 }
 
@@ -97,7 +97,7 @@
 
 .botonActualizar:hover {
   background: #edf6f3;
-  color: #167c72;
+  color: #08776c;
 }
 
 .botonActualizar:disabled {
@@ -168,7 +168,7 @@
 
 .verde {
   background: #e4f3ee;
-  color: #167c72;
+  color: #08776c;
 }
 
 .azul {
@@ -189,7 +189,7 @@
 .cantidad {
   display: block;
   margin: 17px 0 6px;
-  color: #253b39;
+  color: #203553;
   font-size: 31px;
   font-weight: 750;
 }
@@ -222,7 +222,7 @@
   flex-shrink: 0;
   border-radius: 12px;
   background: #d5eee6;
-  color: #167c72;
+  color: #08776c;
   font-size: 25px;
 }
 
@@ -234,7 +234,7 @@
 .proximaEtiqueta {
   display: block;
   margin-bottom: 6px;
-  color: #167c72;
+  color: #08776c;
   font-size: 10px;
   font-weight: 800;
   letter-spacing: 0.9px;
@@ -242,7 +242,7 @@
 
 .proximaInformacion h2 {
   margin: 0 0 5px;
-  color: #253b39;
+  color: #203553;
   font-size: 16px;
   font-weight: 750;
 }
@@ -269,7 +269,7 @@
 }
 
 .proximaHora strong {
-  color: #167c72;
+  color: #08776c;
   font-size: 24px;
   font-weight: 750;
 }
@@ -295,13 +295,13 @@
 .encabezadoSeccion h2,
 .encabezadoAccesos h2 {
   margin: 0 0 7px;
-  color: #253b39;
+  color: #203553;
   font-size: 17px;
   font-weight: 750;
 }
 
 .verTodo {
-  color: #167c72;
+  color: #08776c;
   font-size: 12px;
   font-weight: 650;
   white-space: nowrap;
@@ -350,7 +350,7 @@
 }
 
 .filtroDoctora:focus {
-  border-color: #167c72;
+  border-color: #08776c;
 }
 
 /* TABLA */
@@ -396,7 +396,7 @@
 }
 
 .hora {
-  color: #167c72 !important;
+  color: #08776c !important;
   font-weight: 750;
 }
 
@@ -421,7 +421,7 @@
 
 .estadoProgramada {
   background: #e7f3f0;
-  color: #167c72;
+  color: #08776c;
 }
 
 .estadoReprogramada {
@@ -458,7 +458,7 @@
   margin-bottom: 14px;
   border-radius: 14px;
   background: #eaf5f1;
-  color: #167c72;
+  color: #08776c;
   font-size: 25px;
 }
 
@@ -477,7 +477,7 @@
 .botonVacio {
   padding: 10px 15px;
   border-radius: 8px;
-  background: #167c72;
+  background: #08776c;
   color: white;
   font-size: 12px;
   font-weight: 650;
@@ -547,7 +547,7 @@
 
 .iconoCita {
   background: #e4f3ee;
-  color: #167c72;
+  color: #08776c;
 }
 
 .iconoPaciente {

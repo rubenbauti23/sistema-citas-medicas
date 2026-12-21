@@ -237,7 +237,7 @@ export default function UsuariosClient() {
           <span className={styles.etiqueta}>ADMINISTRACIÓN</span>
           <h1>Gestión de usuarios</h1>
           <p>
-            Administra las cuentas que tienen acceso a MedAgenda.
+            Administra las cuentas que tienen acceso a REHABIMED.
           </p>
         </div>
 

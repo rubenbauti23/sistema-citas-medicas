@@ -1,0 +1,9 @@
+.completa, .compacta {
+  display: block;
+  overflow: hidden;
+  flex-shrink: 0;
+  background: white;
+}
+.completa { width: min(214px, 100%); aspect-ratio: 720 / 360; }
+.compacta { width: clamp(108px, 36vw, 130px); aspect-ratio: 720 / 360; }
+.completa img, .compacta img { display: block; width: 100%; height: auto; }

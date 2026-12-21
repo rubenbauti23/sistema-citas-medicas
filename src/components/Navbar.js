@@ -1,6 +1,7 @@
 
 "use client";
 
+import Marca from "@/components/Marca";
 import { useState } from "react";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
@@ -101,8 +102,7 @@ export default function Navbar({ usuario }) {
           className={styles.logo}
           onClick={cerrarMenus}
         >
-          <div className={styles.logoIcono}>+</div>
-          <span>MedAgenda</span>
+          <Marca />
         </Link>
 
         <nav

@@ -1,5 +1,6 @@
 "use client";
 
+import Marca from "@/components/Marca";
 import { useState } from "react";
 import s from "../login/page.module.css";
 
@@ -45,7 +46,7 @@ export default function CambiarClave({ obligatorio, usuario }) {
   return (
     <main className={s.acceso}>
       <div className={s.tarjeta}>
-        <div className={s.logo}><div className={s.logoIcono}>+</div>REHABIMED</div>
+        <div className={s.logo}><Marca /></div>
         <div className={s.encabezado}>
           <h1>{obligatorio ? "Crea tu contraseña" : "Cambiar contraseña"}</h1>
           <p>{obligatorio ? "Para acceder a tu agenda, escribe la contraseña con la que ingresaste y elige una nueva." :

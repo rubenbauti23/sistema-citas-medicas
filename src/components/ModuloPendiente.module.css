@@ -4,7 +4,7 @@
 }
 
 .etiqueta {
-  color: #167c72;
+  color: #08776c;
   font-size: 11px;
   font-weight: 700;
   letter-spacing: 2px;
@@ -12,7 +12,7 @@
 
 .contenedor h1 {
   margin: 13px 0 9px;
-  color: #253b39;
+  color: #203553;
   font-size: 27px;
 }
 
@@ -42,12 +42,12 @@
   place-items: center;
   border-radius: 14px;
   background: #e7f3f0;
-  color: #167c72;
+  color: #08776c;
   font-size: 25px;
 }
 
 .tarjeta strong {
-  color: #253b39;
+  color: #203553;
   font-size: 15px;
 }
 
