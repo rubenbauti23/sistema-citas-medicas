@@ -1,3 +1,4 @@
+import { errorCampo, validarFicha } from "@/lib/validar";
 import { NextResponse } from "next/server";
 import bcrypt from "bcryptjs";
 import { prisma } from "@/lib/prisma";
@@ -52,49 +53,19 @@ export async function POST(request) {
 
     if (acceso.error) return acceso.error;
 
-    const datos = (await request.json().catch(() => null)) ?? {};
+    const datos = await request.json().catch(() => null);
+    if (!datos || typeof datos !== "object" || Array.isArray(datos)) {
+      return NextResponse.json({ mensaje: "Los datos enviados no son válidos." }, { status: 400 });
+    }
 
-    const nombre =
-      typeof datos.nombre === "string" ? datos.nombre.trim() : "";
-
-    const usuario =
-      typeof datos.usuario === "string"
-        ? datos.usuario.trim().toLowerCase()
-        : "";
-
-    const password = datos.password;
-    const rol = datos.rol;
-
+    const { password, rol } = datos;
     const esDoctora = rol === "DOCTORA";
     const vincular = esDoctora && datos.idDoctora !== undefined;
-    if (!vincular && (!nombre || nombre.length > 100)) {
-      return NextResponse.json(
-        { mensaje: "El nombre es obligatorio y no debe superar los 100 caracteres." },
-        { status: 400 }
-      );
-    }
-
-    if (!usuario || usuario.length > 50) {
-      return NextResponse.json(
-        { mensaje: "El nombre de usuario es obligatorio y no debe superar los 50 caracteres." },
-        { status: 400 }
-      );
-    }
-
-    if (
-      typeof password !== "string" ||
-      password.length < 8 ||
-      Buffer.byteLength(password, "utf8") > 72
-    ) {
-      return NextResponse.json(
-        { mensaje: "La contraseña debe tener al menos 8 caracteres y no superar los 72 bytes." },
-        { status: 400 }
-      );
-    }
-
-    if (!["ADMINISTRADOR", "SECRETARIA", "DOCTORA"].includes(rol)) {
-      return NextResponse.json({ mensaje: "Rol no válido." }, { status: 400 });
-    }
+    const mensaje = errorCampo("rol", rol) || errorCampo("usuario", datos.usuario) ||
+      errorCampo("password", password) || (!esDoctora && errorCampo("nombre", datos.nombre, 100));
+    if (mensaje) return NextResponse.json({ mensaje }, { status: 400 });
+    const usuario = datos.usuario.trim().toLowerCase();
+    const nombre = esDoctora ? null : datos.nombre.trim();
 
     const idDoctora = datos.idDoctora;
     if (vincular && (!Number.isInteger(idDoctora) || idDoctora < 1 || idDoctora > 2147483647)) {
@@ -103,16 +74,9 @@ export async function POST(request) {
 
     let ficha = null;
     if (esDoctora && !vincular) {
-      const texto = valor => typeof valor === "string" ? valor.trim() : "";
-      const paterno = texto(datos.paterno);
-      const materno = texto(datos.materno);
-      const numeroCelular = texto(datos.numeroCelular);
-      if ([nombre, paterno, materno].some(v => !v || v.length > 50) ||
-          nombre.length + paterno.length + 1 > 100 ||
-          numeroCelular.length > 20 || numeroCelular.replace(/\D/g, "").length < 3) {
-        return NextResponse.json({ mensaje: "Revisa nombres, apellidos y celular de la doctora." }, { status: 400 });
-      }
-      ficha = { nombre, paterno, materno, numeroCelular };
+      const validacion = validarFicha(datos, true);
+      if (validacion.mensaje) return NextResponse.json({ mensaje: validacion.mensaje }, { status: 400 });
+      ficha = validacion.data;
     }
 
     const passwordHash = await bcrypt.hash(password, 12);

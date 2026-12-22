@@ -1,0 +1,858 @@
+.contenedor {
+  width: 100%;
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 8px 0 40px;
+  color: var(--tinta);
+}
+
+.encabezado {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  margin-bottom: 28px;
+}
+
+.etiqueta {
+  display: inline-block;
+  color: var(--verde);
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 1.3px;
+  margin-bottom: 8px;
+}
+
+.encabezado h1 {
+  font-size: 28px;
+  line-height: 1.25;
+  margin: 0 0 7px;
+  font-weight: 750;
+}
+
+.encabezado p,
+.panelEncabezado p {
+  color: var(--secundario);
+  font-size: 14px;
+  margin: 0;
+}
+
+.botonPrincipal {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  border: none;
+  border-radius: 9px;
+  padding: 12px 18px;
+  background: var(--verde);
+  color: white;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.2s, transform 0.2s;
+}
+
+.botonPrincipal:hover {
+  background: var(--verde-fuerte);
+  transform: translateY(-1px);
+}
+
+.botonPrincipal:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.botonPrincipal span {
+  font-size: 19px;
+  line-height: 12px;
+}
+
+.alerta {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 15px;
+  margin-bottom: 20px;
+  border-radius: 9px;
+  font-size: 13px;
+}
+
+.alerta button {
+  margin-left: auto;
+  border: 0;
+  background: transparent;
+  font-size: 20px;
+  cursor: pointer;
+}
+
+.alertaExito {
+  color: #176b50;
+  background: #e7f5ed;
+}
+
+.alertaError {
+  color: #a43b3b;
+  background: #fff0ef;
+}
+
+.estadisticas {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(205px, 1fr));
+  gap: 16px;
+  margin-bottom: 25px;
+}
+
+.tarjetaEstadistica {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-height: 94px;
+  padding: 19px;
+  background: #fff;
+  border: 1px solid var(--borde);
+  border-radius: 12px;
+  box-shadow: var(--sombra);
+}
+
+.iconoEstadistica {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 43px;
+  height: 43px;
+  flex-shrink: 0;
+  border-radius: 11px;
+  color: var(--verde);
+  background: #e5f3f0;
+  font-size: 21px;
+}
+
+.tarjetaEstadistica div:last-child {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.tarjetaEstadistica span {
+  color: var(--secundario);
+  font-size: 13px;
+}
+
+.tarjetaEstadistica strong {
+  color: var(--tinta);
+  font-size: 23px;
+  font-weight: 750;
+}
+
+.panel {
+  --espacio: clamp(14px, 2vw, 26px);
+  background: #fff;
+  border: 1px solid var(--borde);
+  border-radius: 17px;
+  box-shadow: var(--sombra);
+  overflow: hidden;
+}
+
+.panelEncabezado {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--espacio);
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.panelEncabezado h2 {
+  margin: 0 0 5px;
+  font-size: 17px;
+  font-weight: 750;
+}
+
+.panelEncabezado p {
+  font-size: 13px;
+}
+
+.filtros {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 0 var(--espacio) 20px;
+}
+
+.busqueda {
+  display: flex;
+  align-items: center;
+  flex: 1;
+  min-width: 0;
+  height: 42px;
+  gap: 9px;
+  padding: 0 12px;
+  border: 1px solid var(--borde);
+  border-radius: 8px;
+  background: #fbfdfc;
+}
+
+.busqueda span {
+  color: var(--secundario);
+  font-size: 22px;
+}
+
+.busqueda input {
+  width: 100%;
+  border: none;
+  outline: none;
+  background: transparent;
+  color: var(--tinta);
+  font-size: 13px;
+}
+
+.busqueda input::placeholder {
+  color: var(--secundario);
+}
+
+.filtros select {
+  height: 42px;
+  min-width: 150px;
+  padding: 0 12px;
+  border: 1px solid var(--borde);
+  border-radius: 8px;
+  outline: none;
+  background: #fbfdfc;
+  color: #52635f;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.tablaContenedor {
+  width: 100%;
+  overflow-x: auto;
+}
+
+.tabla {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+  white-space: nowrap;
+}
+
+.tabla thead {
+  background: #f7faf9;
+}
+
+.tabla th {
+  padding: 13px 20px;
+  color: var(--secundario);
+  font-size: 12px;
+  font-weight: 750;
+  letter-spacing: 0.6px;
+  text-transform: uppercase;
+}
+
+.tabla td {
+  padding: 15px 20px;
+  border-top: 1px solid #f0f3f2;
+  font-size: 13px;
+}
+
+.tabla tbody tr:hover {
+  background: #fbfdfc;
+}
+
+.usuarioCelda {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+}
+
+.avatar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 37px;
+  height: 37px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  background: #e2f1ed;
+  color: var(--verde);
+  font-size: 14px;
+  font-weight: 750;
+}
+
+.usuarioCelda div:last-child {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.usuarioCelda strong {
+  color: var(--tinta);
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.usuarioCelda small {
+  color: var(--secundario);
+  font-size: 12px;
+}
+
+.nombreUsuario {
+  color: var(--secundario);
+  font-size: 13px;
+}
+
+.insigniaRol,
+.insigniaEstado {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 10px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.rolAdmin {
+  color: #984701;
+  background: #fff1dd;
+}
+
+.rolSecretaria {
+  color: #237a70;
+  background: #e7f4f1;
+}
+
+.estadoActivo {
+  color: #14684b;
+  background: #e9f6ee;
+}
+
+.estadoInactivo {
+  color: var(--secundario);
+  background: #f0f2f1;
+}
+
+.insigniaEstado > span {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+.columnaAcciones {
+  text-align: center;
+}
+
+.acciones {
+  display: flex;
+  justify-content: center;
+  gap: 7px;
+}
+
+.botonAccion {
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border: 1px solid #e8efed;
+  border-radius: 7px;
+  background: #fff;
+  color: #60736e;
+  font-size: 17px;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.botonAccion:hover {
+  background: #edf6f3;
+  color: var(--verde);
+}
+
+.botonDesactivar:hover {
+  color: #bd5555;
+  background: #fff0ef;
+}
+
+.botonActivar:hover {
+  color: #14684b;
+  background: #e9f6ee;
+}
+
+.estadoVacio {
+  padding: 35px 15px !important;
+  color: var(--secundario);
+  text-align: center;
+  font-size: 13px !important;
+}
+
+.celular {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  color: var(--secundario);
+  font-size: 13px;
+}
+
+.celular span {
+  color: var(--verde);
+  font-size: 14px;
+}
+
+.crearCuenta {
+  padding: 8px 12px;
+  background: #edf8f4;
+  border: 1px solid #bcded5;
+  color: #10695f;
+  font-size: 13px;
+  font-weight: 700;
+  border-radius: 8px;
+}
+
+.crearCuenta:hover { background: #dbefe8; }
+.crearCuenta:disabled { opacity: .55; cursor: wait; }
+/* Selector de vistas */
+
+.selectorVistas {
+  display: flex;
+  gap: 5px;
+  padding: 4px;
+  background: #f0f4f3;
+  border-radius: 10px;
+}
+
+.selectorVistas button {
+  display: flex;
+  gap: 7px;
+  justify-content: center;
+  align-items: center;
+  border: none;
+  background: transparent;
+  padding: 9px 13px;
+  border-radius: 7px;
+  color: var(--secundario);
+  cursor: pointer;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.selectorVistas .vistaActiva {
+  background: var(--verde);
+  color: white;
+}
+
+/* Calendario */
+
+.calendario {
+  padding: 18px var(--espacio) var(--espacio);
+  border-top: 1px solid var(--borde);
+}
+
+.calendarioEncabezado {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 25px;
+  margin-bottom: 20px;
+}
+
+.calendarioEncabezado h3 {
+  text-transform: none;
+  width: 185px;
+  color: var(--tinta);
+  font-size: 18px;
+  min-width: 0;
+  text-align: center;
+}
+
+.calendarioEncabezado button {
+  display: grid;
+  place-items: center;
+  border: 1px solid var(--borde);
+  background: white;
+  border-radius: 8px;
+  width: 40px;
+  height: 40px;
+  font-size: 24px;
+  color: var(--verde);
+  cursor: pointer;
+}
+
+.diasSemana,
+.diasCalendario {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 7px;
+}
+
+.diasSemana div {
+  text-align: center;
+  padding: 10px 2px;
+  color: var(--secundario);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.diaCalendario {
+  min-height: 76px;
+  font-size: 14px;
+  border: 1px solid var(--borde);
+  background: white;
+  border-radius: 9px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 9px;
+  padding: 10px;
+  cursor: pointer;
+  color: var(--tinta);
+  text-align: left;
+}
+
+.diaCalendario:disabled {
+  cursor: default;
+  background: #fafcfb;
+  border-color: transparent;
+}
+
+.diaCalendario:not(:disabled):hover {
+  border-color: var(--verde);
+}
+
+.diaCalendario small {
+  font-size: 12px;
+  color: #864100;
+  background: #ffecd3;
+  border-radius: 10px;
+  padding: 3px 6px;
+}
+
+.diaSeleccionado {
+  color: white;
+  background: var(--verde);
+  border-color: var(--verde);
+  font-weight: 700;
+}
+
+/* Citas del día */
+
+.citasDia {
+  border-top: 1px solid var(--borde);
+  margin-top: 26px;
+  padding-top: 22px;
+}
+
+.citasDiaEncabezado {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 18px;
+}
+
+.citasDiaEncabezado h3 {
+  margin: 0 0 5px;
+  color: var(--tinta);
+}
+
+.citasDiaEncabezado p {
+  color: var(--secundario);
+  font-size: 13px;
+  margin: 0;
+}
+
+.listaCitas {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.tarjetaCita {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 15px;
+  border: 1px solid var(--borde);
+  border-radius: 10px;
+  background: white;
+}
+
+.horaCita {
+  min-width: 65px;
+  color: var(--verde);
+  font-weight: 700;
+  font-size: 15px;
+}
+
+.detalleCita {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.detalleCita strong {
+  color: var(--tinta);
+  font-size: 14px;
+}
+
+.detalleCita span,
+.detalleCita small {
+  color: var(--secundario);
+  font-size: 13px;
+}
+
+.accionesCita {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.accionesCita button {
+  border: 1px solid #dce8e4;
+  background: white;
+  color: var(--verde);
+  border-radius: 6px;
+  padding: 7px 9px;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.accionesCita .accionCancelar {
+  color: #c34f4f;
+  border-color: #f1dada;
+}
+
+/* Estados */
+
+.estadoProgramada {
+  background: #e0f1eb;
+  color: var(--verde);
+}
+
+.estadoReprogramada {
+  background: #fff1d8;
+  color: #854507;
+}
+
+.estadoCancelada {
+  background: #fce7e7;
+  color: #a23535;
+}
+
+.estadoAtendida {
+  background: #e0f3ed;
+  color: #126549;
+}
+
+/* Tabla */
+
+.horaTabla {
+  display: block;
+  margin-top: 4px;
+  color: var(--verde);
+}
+
+.tabla td {
+  vertical-align: middle;
+}
+
+/* Formulario */
+
+.camposFechaHora {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 13px;
+}
+
+.botonAgregarPaciente {
+  border: none;
+  background: transparent;
+  color: var(--verde);
+  font-weight: 600;
+  font-size: 13px;
+  cursor: pointer;
+  text-align: left;
+  padding: 0;
+}
+
+.nuevoPaciente {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 15px;
+  border: 1px solid #cce5de;
+  border-radius: 10px;
+  background: #f4faf8;
+}
+
+.nuevoPacienteEncabezado {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  color: var(--verde);
+  font-size: 13px;
+}
+
+.nuevoPacienteEncabezado button {
+  background: transparent;
+  border: none;
+  color: #73827e;
+  cursor: pointer;
+}
+
+.botonSecundario {
+  padding: 11px 16px;
+  border: 1px solid var(--borde);
+  border-radius: 8px;
+  background: #fff;
+  color: var(--secundario);
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.botonSecundario:hover {
+  background: #f7faf9;
+}
+
+.etiqueta::before {
+  content: ""; display: inline-block; width: 20px; height: 3px;
+  background: var(--naranja); margin-right: 8px; vertical-align: middle; border-radius: 2px;
+}
+.iconoEstadistica svg, .botonAccion svg { display: block; }
+.tarjetaEstadistica:nth-child(2) .iconoEstadistica { color: #a9530b; background: #fff0dd; }
+.filtrosCitas { display: flex; gap: 12px; padding: 0 var(--espacio) 20px; }
+.filtrosCitas :is(input,select) {
+  padding: 10px 12px; min-height: 44px; min-width: 0; border-radius: 10px;
+  border: 1px solid var(--borde); background: #f6faf9;
+  color: var(--tinta); font-size: 14px;
+}
+.filtrosCitas select { max-width: 30%; }
+.busqueda:focus-within, .filtrosCitas select:focus { border-color: var(--verde); box-shadow: 0 0 0 3px #0674671a; }
+.detalleCita, .tabla td { overflow-wrap: anywhere; }
+.tabla td { white-space: normal; min-width: 105px; max-width: 360px; }
+.tabla td:has(.usuarioCelda) { min-width: 200px; }
+.diasSemana { background: #edf6f3; border-radius: 10px; margin-bottom: 8px; }
+.diasSemana div { font-weight: 750; color: var(--tinta); }
+.citasDiaEncabezado { flex-wrap: wrap; }
+.citasDiaEncabezado button { color: var(--verde-fuerte); background: #e4f6f1; border-color: #b3ded4; }
+.citasDia .estadoVacio { background: #f7faf9; border-radius: 12px; border: 1px dashed #c5d9d5; }
+.calendarioEncabezado button:hover { background: #ebf6f2; }
+
+/* Los diálogos comparten cabecera, campos y acciones. */
+.ventana {
+  border: 0; color: var(--tinta); color-scheme: light; margin: auto;
+  width: min(552px, calc(100% - 24px)); max-width: none;
+  max-height: calc(100dvh - 28px); overflow: auto; overscroll-behavior: contain;
+  border-radius: 20px; box-shadow: 0 25px 80px #102f4240; background: white;
+}
+.ventana::backdrop { background: #0f303b70; backdrop-filter: blur(3px); }
+.modal { position: relative; --margen: clamp(18px, 4vw, 28px); }
+.modalEncabezado {
+  display: flex; gap: 10px; align-items: flex-start; justify-content: space-between;
+  min-height: 98px; padding: 24px var(--margen) 20px calc(var(--margen) + 60px);
+  background: linear-gradient(115deg, #dff6ef, #f6fcfa 77%, #fff0db);
+  border-bottom: 1px solid var(--borde);
+}
+.emblema {
+  position: absolute; left: var(--margen); top: 24px;
+  display: grid; place-items: center; width: 46px; height: 46px;
+  border-radius: 15px; color: white; background: var(--verde);
+}
+.modalEncabezado .etiqueta { margin-bottom: 4px; font-size: 10px; }
+.modalEncabezado h2 { font-size: 22px; line-height: 1.25; letter-spacing: -.025em; }
+.modalEncabezado > h2 { align-self: center; }
+.modalEncabezado p, .pregunta { line-height: 1.55; color: var(--secundario); font-size: 13px; margin-top: 7px; }
+.pregunta { padding: var(--margen); margin: 0; font-size: 16px; white-space: pre-line; overflow-wrap: anywhere; }
+.cerrarModal {
+  display: grid; place-items: center; width: 38px; height: 38px;
+  border-radius: 12px; background: white; border: 1px solid var(--borde);
+  flex-shrink: 0; color: var(--secundario);
+}
+.cerrarModal:hover { color: #ae3826; background: #fff4ef; }
+.campos {
+  display: grid; grid-template-columns: repeat(2,minmax(0,1fr));
+  gap: 17px; padding: var(--margen);
+}
+.campos > * { grid-column: 1 / -1; min-width: 0; }
+.campos > label:has([name="paterno"], [name="materno"]) { grid-column: span 1; }
+.campos label {
+  display: flex; flex-direction: column; gap: 7px; min-width: 0;
+  color: var(--tinta); font-size: 14px; font-weight: 700;
+}
+.campos :is(input,select,textarea) {
+  font: inherit; font-size: 15px; font-weight: 500; min-height: 46px;
+  padding: 11px 13px; min-width: 0; width: 100%; border: 1px solid #bdd1ce;
+  background: #fbfdfc; color: var(--tinta); border-radius: 11px;
+}
+.campos textarea { resize: vertical; }
+.campos :is(input, textarea)::placeholder { color: #657889; }
+.campos :is(input,select,textarea):focus {
+  border-color: var(--verde); outline: 0; box-shadow: 0 0 0 4px #05756a17; background: white;
+}
+.campos :is(input,select,textarea):user-invalid { border-color: #b3382d; }
+.campos label small { font-size: 12px; font-weight: 500; color: var(--secundario); line-height: 1.5; }
+.errorModal { margin: 0 var(--margen) 16px; background: #fff0ec; color: #9f2c1e; padding: 12px; font-size: 14px; border-radius: 10px; }
+.modalAcciones {
+  display: flex; justify-content: flex-end; gap: 10px;
+  padding: 17px var(--margen); border-top: 1px solid var(--borde); background: #f6faf9;
+}
+.modalAcciones button { min-height: 44px; font-size: 14px; border-radius: 11px; }
+.botonPrincipal { box-shadow: 0 3px 8px #0674671a; }
+.botonAgregarPaciente { justify-self: start; margin-top: -10px; padding: 6px 0; }
+@media (max-width: 1000px) {
+  .estadisticas:has(> :nth-child(4)) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 780px) {
+  .encabezado, .filtros, .filtrosCitas { flex-direction: column; align-items: stretch; gap: 12px; }
+  .encabezado { margin-bottom: 18px; }
+  .encabezado h1 { font-size: 24px; }
+  .estadisticas { gap: 9px; margin-bottom: 16px; grid-template-columns: repeat(3,minmax(0,1fr)); }
+  .tarjetaEstadistica { min-height: 76px; gap: 8px; padding: 12px; }
+  .iconoEstadistica { width: 32px; height: 32px; }
+  .tarjetaEstadistica strong { font-size: 21px; }
+  .tarjetaEstadistica span { font-size: 12px; }
+  .busqueda, .filtrosCitas select, .filtros select { width: 100%; max-width: 100%; flex: none; }
+  .filtros input, .filtros select, .filtrosCitas :is(input,select), .campos :is(input,select,textarea) { font-size: 16px; }
+  .selectorVistas { width: 100%; }
+  .selectorVistas button { flex: 1; }
+  .tarjetaCita { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 12px; }
+  .tarjetaCita .insigniaEstado { grid-area: 1 / 2; }
+  .tarjetaCita .detalleCita, .tarjetaCita .accionesCita { grid-column: 1 / -1; }
+  .accionesCita button { flex: 1; min-height: 40px; }
+  .botonAccion { width: 40px; height: 40px; }
+  .tarjetaCita .accionesCita { width: 100%; }
+  .accionesCita button { padding: 9px; }
+  .calendarioEncabezado { gap: 9px; justify-content: space-between; margin-bottom: 12px; }
+  .calendarioEncabezado h3 { font-size: 16px; width: auto; }
+  .diasCalendario, .diasSemana { gap: 4px; }
+  .diasSemana div { font-size: 11px; }
+  .diaCalendario { min-height: 51px; padding: 5px 0; gap: 2px; align-items: center; font-size: 13px; }
+  .diaCalendario small { padding: 1px 5px; font-size: 10px; }
+  .diaCalendario small span { display: none; }
+}
+@media (max-width: 540px) {
+  .estadisticas:not(:has(> :nth-child(4))) .tarjetaEstadistica { flex-direction: column; text-align: center; justify-content: flex-start; padding: 10px 2px; }
+  .modalEncabezado { padding-left: var(--margen); min-height: auto; padding-block: 18px; }
+  .emblema { display: none; }
+  .modalEncabezado h2 { font-size: 20px; }
+  .campos > label:has([name="paterno"], [name="materno"]) { grid-column: 1 / -1; }
+  .modalAcciones button { padding: 10px 12px; }
+  .camposFechaHora { grid-template-columns: 1fr; }
+}
+@media (max-width: 380px) {
+  .modalAcciones { flex-direction: column-reverse; }
+  .estadisticas:has(> :nth-child(4)) .iconoEstadistica { display: none; }
+}
+.calendarioEncabezado h3::first-letter { text-transform: uppercase; }
+.tabla td:has(.accionesCita) { min-width: 185px; }
+.tabla td:has(.crearCuenta) { min-width: 240px; }
+@media (prefers-reduced-motion: reduce) {
+  .botonPrincipal { transition: none; }
+}
+.campos [aria-invalid="true"] { border-color: #b3382d; background: #fff9f7; }
+.avisoCampo { font-size: 13px; font-weight: 600; line-height: 1.45; color: #a52e25; }

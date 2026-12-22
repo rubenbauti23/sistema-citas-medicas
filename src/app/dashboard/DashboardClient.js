@@ -1,6 +1,8 @@
 
 "use client";
 
+import { Icono } from "@/components/Icono";
+
 import { useMemo, useState, useTransition } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
@@ -82,7 +84,7 @@ export default function DashboardClient({
             onClick={actualizarDashboard}
             disabled={actualizando}
           >
-            <span className={actualizando ? styles.girando : ""}>↻</span>
+            <span className={actualizando ? styles.girando : ""}><Icono nombre="actualizar" tam={17} /></span>
             {actualizando ? "Actualizando..." : "Actualizar"}
           </button>
 
@@ -102,7 +104,7 @@ export default function DashboardClient({
           <div className={styles.tarjetaSuperior}>
             <span>Citas de hoy</span>
             <div className={`${styles.iconoTarjeta} ${styles.verde}`}>
-              ▦
+              <Icono nombre="calendario" tam={18} />
             </div>
           </div>
           <strong className={styles.cantidad}>
@@ -117,7 +119,7 @@ export default function DashboardClient({
           <div className={styles.tarjetaSuperior}>
             <span>Por atender</span>
             <div className={`${styles.iconoTarjeta} ${styles.azul}`}>
-              ◷
+              <Icono nombre="reloj" tam={18} />
             </div>
           </div>
           <strong className={styles.cantidad}>
@@ -132,7 +134,7 @@ export default function DashboardClient({
           <div className={styles.tarjetaSuperior}>
             <span>Atendidas</span>
             <div className={`${styles.iconoTarjeta} ${styles.naranja}`}>
-              ✓
+              <Icono nombre="listo" />
             </div>
           </div>
           <strong className={styles.cantidad}>
@@ -147,7 +149,7 @@ export default function DashboardClient({
           <div className={styles.tarjetaSuperior}>
             <span>Canceladas</span>
             <div className={`${styles.iconoTarjeta} ${styles.rojo}`}>
-              ×
+              <Icono nombre="cerrar" />
             </div>
           </div>
           <strong className={styles.cantidad}>
@@ -161,7 +163,7 @@ export default function DashboardClient({
 
       {/* PRÓXIMA CITA */}
       <section className={styles.proximaSeccion}>
-        <div className={styles.proximaIcono}>◷</div>
+        <div className={styles.proximaIcono}><Icono nombre="reloj" tam={18} /></div>
 
         <div className={styles.proximaInformacion}>
           <span className={styles.proximaEtiqueta}>
@@ -207,7 +209,7 @@ export default function DashboardClient({
             href="/dashboard/citas"
             className={styles.verTodo}
           >
-            Gestionar agenda →
+            Gestionar agenda <Icono nombre="flecha" tam={16} />
           </Link>
         </div>
 
@@ -280,7 +282,7 @@ export default function DashboardClient({
           </div>
         ) : (
           <div className={styles.estadoVacio}>
-            <div>▦</div>
+            <div><Icono nombre="calendario" tam={18} /></div>
             <h3>No hay citas para mostrar</h3>
             <p>
               {filtroDoctora === "TODAS"
@@ -299,7 +301,7 @@ export default function DashboardClient({
 
         {estadisticas.reprogramadas > 0 && (
           <div className={styles.avisoReprogramadas}>
-            <span>↻</span>
+            <span><Icono nombre="actualizar" tam={17} /></span>
             Hay {estadisticas.reprogramadas}{" "}
             {estadisticas.reprogramadas === 1
               ? "cita reprogramada"
@@ -330,7 +332,7 @@ export default function DashboardClient({
 
           <Link href="/dashboard/pacientes" className={styles.acceso}>
             <span className={`${styles.accesoIcono} ${styles.iconoPaciente}`}>
-              ♙
+              <Icono nombre="grupo" tam={18} />
             </span>
             <div>
               <strong>Pacientes</strong>
@@ -341,7 +343,7 @@ export default function DashboardClient({
 
           <Link href="/dashboard/doctoras" className={styles.acceso}>
             <span className={`${styles.accesoIcono} ${styles.iconoDoctora}`}>
-              ♡
+              <Icono nombre="doctora" tam={18} />
             </span>
             <div>
               <strong>Doctoras</strong>
@@ -350,15 +352,6 @@ export default function DashboardClient({
             <b>→</b>
           </Link>
         </div>
-      </section>
-
-      {/* PIE */}
-      <section className={styles.pieDashboard}>
-        <div>
-          <strong>REHABIMED</strong>
-          <p>Gestión sencilla y organizada de tus citas médicas.</p>
-        </div>
-        <span>Panel de gestión · {usuario.rol}</span>
       </section>
     </div>
   );

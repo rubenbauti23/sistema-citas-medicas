@@ -145,7 +145,7 @@
 }
 .dialogo::backdrop { background: #07252870; backdrop-filter: blur(3px); }
 .panel { padding: 15px 24px calc(28px + env(safe-area-inset-bottom)); overflow-wrap: anywhere; }
-.panel .fila { margin: 0 -6px 16px 0; color: var(--suave); font-size: 14px; }
+.panel .fila { margin: -15px -24px 22px; padding: 16px 18px 16px 24px; color: var(--texto); font-size: 16px; font-weight: 750; background: linear-gradient(110deg, #ddf6ed, #fff3e3); border-bottom: 1px solid var(--linea); }
 .panel h2 { margin: 11px 0; font-size: 23px; letter-spacing: -.75px; }
 .panel .estado { margin: 0; font-size: 13px; }
 .dato { gap: 12px; margin: 14px 0; font-size: 14px; color: #3b5856; }
@@ -156,6 +156,7 @@
 .panel .principal { gap: 12px; justify-content: center; background: var(--verde); color: white; padding: 15px; border-radius: 14px; width: 100%; font-weight: 700; }
 .panel .opcion { width: 100%; gap: 12px; font-weight: 700; border-top: 1px solid var(--linea); padding: 17px 0; }
 .panel a.opcion { margin-top: 24px; }
+.panel button.opcion { justify-content: center; padding: 13px; border-radius: 13px; border: 1px solid #f4cdc6; background: #fff4ef; }
 .panel button.opcion, .panel button.opcion svg { color: #a53949; }
 @media (hover:hover) {
   .agenda .icono:hover, .dias button[aria-pressed=false]:hover, .opcion:hover { background: #e1efea; }

@@ -1,3 +1,4 @@
+import { validarFicha } from "@/lib/validar";
 import { NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
 import { verificarAcceso } from "@/lib/dal";
@@ -35,39 +36,17 @@ export async function POST(request) {
 
     if (acceso.error) return acceso.error;
 
-    const datos = await request.json();
-
-    const nombre =
-      typeof datos.nombre === "string" ? datos.nombre.trim() : "";
-
-    const paterno =
-      typeof datos.paterno === "string" ? datos.paterno.trim() : "";
-
-    const materno =
-      typeof datos.materno === "string" ? datos.materno.trim() : "";
-
-    if (
-      !nombre ||
-      !paterno ||
-      !materno ||
-      nombre.length > 50 ||
-      paterno.length > 50 ||
-      materno.length > 50
-    ) {
-      return NextResponse.json(
-        {
-          mensaje:
-            "Debes completar los nombres y apellidos. Cada campo admite hasta 50 caracteres.",
-        },
-        { status: 400 }
-      );
+    const datos = await request.json().catch(() => null);
+    if (!datos || typeof datos !== "object" || Array.isArray(datos)) {
+      return NextResponse.json({ mensaje: "Los datos enviados no son válidos." }, { status: 400 });
     }
+
+    const { data, mensaje } = validarFicha(datos, false);
+    if (mensaje) return NextResponse.json({ mensaje }, { status: 400 });
 
     const nuevoPaciente = await prisma.paciente.create({
       data: {
-        nombre,
-        paterno,
-        materno,
+        ...data,
         estado: "ACTIVO",
       },
     });

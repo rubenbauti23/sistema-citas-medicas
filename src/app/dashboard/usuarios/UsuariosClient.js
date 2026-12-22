@@ -1,8 +1,12 @@
 
 "use client";
 
+import { Icono } from "@/components/Icono";
+
 import { useCallback, useEffect, useMemo, useState } from "react";
-import styles from "./usuarios.module.css";
+import Campo from "../Campo";
+import { Ventana, useConfirmar } from "../Ventana";
+import styles from "../gestion.module.css";
 
 const FORMULARIO_INICIAL = {
   nombre: "",
@@ -16,6 +20,7 @@ const FORMULARIO_INICIAL = {
 };
 
 export default function UsuariosClient() {
+  const confirmar = useConfirmar();
   const [usuarios, setUsuarios] = useState([]);
   const [cargando, setCargando] = useState(true);
   const [busqueda, setBusqueda] = useState("");
@@ -199,7 +204,7 @@ export default function UsuariosClient() {
     const accion =
       nuevoEstado === "ACTIVO" ? "activar" : "desactivar";
 
-    const confirmado = window.confirm(
+    const confirmado = await confirmar(
       `¿Estás seguro de que deseas ${accion} la cuenta de ${usuario.nombre}?`
     );
 
@@ -271,7 +276,7 @@ export default function UsuariosClient() {
 
       <div className={styles.estadisticas}>
         <div className={styles.tarjetaEstadistica}>
-          <div className={styles.iconoEstadistica}>♙</div>
+          <div className={styles.iconoEstadistica}><Icono nombre="grupo" tam={18} /></div>
           <div>
             <span>Total de usuarios</span>
             <strong>{estadisticas.total}</strong>
@@ -279,7 +284,7 @@ export default function UsuariosClient() {
         </div>
 
         <div className={styles.tarjetaEstadistica}>
-          <div className={styles.iconoEstadistica}>✓</div>
+          <div className={styles.iconoEstadistica}><Icono nombre="listo" /></div>
           <div>
             <span>Cuentas activas</span>
             <strong>{estadisticas.activos}</strong>
@@ -287,7 +292,7 @@ export default function UsuariosClient() {
         </div>
 
         <div className={styles.tarjetaEstadistica}>
-          <div className={styles.iconoEstadistica}>♔</div>
+          <div className={styles.iconoEstadistica}><Icono nombre="cuenta" tam={18} /></div>
           <div>
             <span>Administradores</span>
             <strong>{estadisticas.administradores}</strong>
@@ -295,7 +300,7 @@ export default function UsuariosClient() {
         </div>
 
         <div className={styles.tarjetaEstadistica}>
-          <div className={styles.iconoEstadistica}>♧</div>
+          <div className={styles.iconoEstadistica}><Icono nombre="grupo" tam={18} /></div>
           <div>
             <span>Secretarias</span>
             <strong>{estadisticas.secretarias}</strong>
@@ -318,10 +323,11 @@ export default function UsuariosClient() {
 
         <div className={styles.filtros}>
           <div className={styles.busqueda}>
-            <span>⌕</span>
+            <span><Icono nombre="buscar" tam={18} /></span>
             <input
               type="search"
               placeholder="Buscar por nombre o usuario..."
+              aria-label="Buscar en usuarios"
               value={busqueda}
               onChange={(e) => setBusqueda(e.target.value)}
             />
@@ -431,7 +437,7 @@ export default function UsuariosClient() {
                           title="Editar usuario"
                           aria-label={`Editar ${usuario.nombre}`}
                         >
-                          ✎
+                          <Icono nombre="editar" tam={18} />
                         </button>
 
                         <button
@@ -466,18 +472,7 @@ export default function UsuariosClient() {
       </div>
 
       {modalAbierto && (
-        <div
-          className={styles.fondoModal}
-          onMouseDown={(e) => {
-            if (e.target === e.currentTarget) cerrarModal();
-          }}
-        >
-          <div
-            className={styles.modal}
-            role="dialog"
-            aria-modal="true"
-            aria-labelledby="titulo-modal"
-          >
+        <Ventana cerrar={cerrarModal} icono="cuenta">
             <div className={styles.modalEncabezado}>
               <div>
                 <span className={styles.etiqueta}>
@@ -500,7 +495,7 @@ export default function UsuariosClient() {
                 disabled={guardando}
                 aria-label="Cerrar ventana"
               >
-                ×
+                <Icono nombre="cerrar" />
               </button>
             </div>
 
@@ -508,7 +503,7 @@ export default function UsuariosClient() {
               <div className={styles.campos}>
                 <label>
                   Rol del usuario
-                  <select
+                  <Campo as="select"
                     name="rol"
                     disabled={usuarioEditar?.rol === "DOCTORA"}
                     value={formulario.rol}
@@ -518,13 +513,13 @@ export default function UsuariosClient() {
                     {(!usuarioEditar || usuarioEditar.rol === "DOCTORA") && <option value="DOCTORA">Doctora</option>}
                     <option value="SECRETARIA">Secretaria</option>
                     <option value="ADMINISTRADOR">Administrador</option>
-                  </select>
+                  </Campo>
                 </label>
 
                 {altaDoctora && (
                   <label>
                     Ficha de doctora
-                    <select name="ficha" value={formulario.ficha} onChange={manejarCambio} required>
+                    <Campo as="select" name="ficha" value={formulario.ficha} onChange={manejarCambio} required>
                       <option value="">Selecciona una opción</option>
                       <option value="nueva">Registrar nueva doctora</option>
                       {disponibles.length > 0 && (
@@ -536,7 +531,7 @@ export default function UsuariosClient() {
                           ))}
                         </optgroup>
                       )}
-                    </select>
+                    </Campo>
                     <small>{disponibles.length
                       ? "Si ya tiene citas, elige su ficha para conservarlas."
                       : "No hay doctoras activas sin cuenta para vincular."}</small>
@@ -546,7 +541,7 @@ export default function UsuariosClient() {
                 {(!altaDoctora || nueva) && (
                 <label>
                   {nueva ? "Nombres" : "Nombre completo"}
-                  <input
+                  <Campo
                     name="nombre"
                     type="text"
                     value={formulario.nombre}
@@ -565,7 +560,7 @@ export default function UsuariosClient() {
                 ].map(([campo, etiqueta]) => (
                   <label key={campo}>
                     {etiqueta}
-                    <input name={campo} type={campo === "numeroCelular" ? "tel" : "text"}
+                    <Campo name={campo} type={campo === "numeroCelular" ? "tel" : "text"}
                       value={formulario[campo]} onChange={manejarCambio}
                       maxLength={campo === "numeroCelular" ? 20 : 50} required />
                   </label>
@@ -573,7 +568,7 @@ export default function UsuariosClient() {
 
                 <label>
                   Nombre de usuario
-                  <input
+                  <Campo
                     name="usuario"
                     type="text"
                     value={formulario.usuario}
@@ -589,7 +584,7 @@ export default function UsuariosClient() {
                   {usuarioEditar
                     ? "Nueva contraseña (opcional)"
                     : altaDoctora ? "Contraseña temporal" : "Contraseña"}
-                  <input
+                  <Campo
                     name="password"
                     type="password"
                     value={formulario.password}
@@ -641,8 +636,7 @@ export default function UsuariosClient() {
                 </button>
               </div>
             </form>
-          </div>
-        </div>
+        </Ventana>
       )}
     </section>
   );

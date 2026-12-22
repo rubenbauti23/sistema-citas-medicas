@@ -1,4 +1,6 @@
 import "server-only";
+import { tieneAcceso, destino, permiteAccion } from "./permisos.js";
+export { tieneAcceso, destino };
 import { cache } from "react";
 import { redirect } from "next/navigation";
 import { prisma } from "@/lib/prisma";
@@ -7,17 +9,6 @@ import { obtenerSesion } from "@/lib/session";
 export const vinculoDoctora = {
   select: { idDoctora: true, nombre: true, paterno: true, materno: true, numeroCelular: true, estado: true },
 };
-
-export function tieneAcceso(usuario) {
-  if (usuario?.estado !== "ACTIVO") return false;
-  if (usuario.rol === "DOCTORA") return usuario.Doctora?.estado === "ACTIVO";
-  return ["ADMINISTRADOR", "SECRETARIA"].includes(usuario.rol) && !usuario.Doctora;
-}
-
-export function destino(usuario) {
-  if (usuario.rol !== "DOCTORA") return "/dashboard";
-  return usuario.requiereCambio ? "/cambiar-clave" : "/mi-agenda";
-}
 
 // Memoización limitada al render actual. Los permisos se comprueban en cada petición.
 export const obtenerUsuarioActual = cache(async () => {
@@ -64,7 +55,7 @@ export async function verificarAcceso(roles = ["ADMINISTRADOR", "SECRETARIA"], p
   if (!usuario) {
     return { error: Response.json({ mensaje: "Debes iniciar sesión." }, { status: 401 }) };
   }
-  if (!roles.includes(usuario.rol) || (usuario.rol === "DOCTORA" && usuario.requiereCambio && !permitirCambio)) {
+  if (!permiteAccion(usuario, roles, permitirCambio)) {
     return { error: Response.json({ mensaje: "Acceso restringido." }, { status: 403 }) };
   }
   return { usuario };

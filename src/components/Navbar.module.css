@@ -1,282 +1,74 @@
-
 .navbar {
-  position: sticky;
-  top: 0;
-  z-index: 100;
-  width: 100%;
-  background: #ffffff;
-  border-bottom: 1px solid #e8efed;
+  position: relative; z-index: 10;
+  background: #fff; border-bottom: 1px solid var(--borde);
+  box-shadow: 0 3px 16px #1948430d;
 }
-
+.navbar::before {
+  content: ""; display: block; height: 4px;
+  background: linear-gradient(to right, var(--naranja) 18%, var(--verde) 18%);
+}
+.contenedor, .navegacion, .acciones, .enlace, .perfil, .panelPerfil button {
+  display: flex; align-items: center; gap: 9px;
+}
 .contenedor {
-  max-width: 1440px;
-  min-height: 76px;
-  margin: 0 auto;
-  padding: 0 45px;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 30px;
+  max-width: 1440px; margin: auto; justify-content: space-between;
+  padding: 8px 45px; position: relative;
 }
-
-.logo {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  flex-shrink: 0;
-  font-size: 21px;
-  font-weight: 700;
-  color: #203553;
+.enlace, .botonIcono, .botonMovil, .perfil {
+  border: 1px solid var(--borde); background: #f4f9f8;
+  border-radius: 12px; color: var(--tinta); min-height: 44px;
+  transition: background .16s, border-color .16s;
 }
-
-.logoIcono {
-  width: 38px;
-  height: 38px;
-  border-radius: 11px;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  background: #08776c;
-  color: white;
-  font-size: 27px;
+.enlace { padding: 10px 15px; font-size: 14px; font-weight: 700; }
+.enlace svg, .botonIcono, .botonMovil { color: var(--verde); }
+.enlace:hover, .acciones button[aria-expanded="true"], .acciones > button:hover,
+.botonIcono:hover, .perfil:hover { background: #e4f5ef; border-color: #91cfc2; }
+.enlace.enlaceActivo { background: var(--verde); border-color: var(--verde); color: white; box-shadow: 0 4px 10px #08776c24; }
+.enlaceActivo svg { color: #ffca80; }
+.accionContenedor { position: relative; }
+.botonIcono, .botonMovil, .avatar { display: grid; place-items: center; width: 44px; }
+.botonMovil { display: none; }
+.perfil { background: white; text-align: left; padding: 5px 10px 5px 6px; }
+.avatar { height: 36px; width: 36px; border-radius: 50%; font-weight: 800; background: #ffead2; color: #984101; }
+.infoPerfil { display: grid; font-size: 13px; max-width: 150px; }
+.infoPerfil strong { white-space: nowrap; text-overflow: ellipsis; overflow: hidden; }
+.infoPerfil span { font-size: 12px; color: var(--secundario); }
+.panelPerfil, .panelFlotante, .navegacionAbierta {
+  border: 1px solid var(--borde); border-radius: 16px; background: white;
+  box-shadow: 0 14px 35px #17394620;
 }
-
-.navegacion {
-  display: flex;
-  align-items: center;
-  gap: 7px;
+.panelPerfil, .panelFlotante {
+  position: absolute; top: calc(100% + 12px); right: 0;
+  width: min(270px, calc(100vw - 32px)); padding: 18px; overflow-wrap: anywhere;
+  display: grid; gap: 5px; font-size: 14px; color: var(--secundario);
 }
-
-.enlace {
-  display: flex;
-  align-items: center;
-  gap: 9px;
-  padding: 12px 15px;
-  border-radius: 9px;
-  color: #73817e;
-  font-size: 13px;
-  font-weight: 600;
-  transition: 0.2s;
+.panelPerfil strong, .panelFlotante strong { color: var(--tinta); font-size: 16px; }
+.rol { justify-self: start; color: var(--verde-fuerte); font-size: 12px; font-weight: 750; background: #e5f6f1; padding: 4px 10px; border-radius: 12px; margin-top: 4px; }
+.panelPerfil button {
+  justify-content: center; width: 100%; min-height: 44px; margin-top: 12px;
+  color: #a63928; background: #fff4ef; border: 1px solid #f3ccc0;
+  border-radius: 11px; font-weight: 750;
 }
-
-.enlace:hover {
-  background: #f2f7f6;
-  color: #08776c;
+.panelPerfil button:hover { background: #ffe4db; }
+@media (max-width: 1200px) {
+  .contenedor { padding-inline: 25px; }
+  .enlace { padding-inline: 10px; gap: 6px; }
+  .infoPerfil { max-width: 105px; }
 }
-
-.enlaceActivo {
-  background: #e7f3f0;
-  color: #08776c;
+@media (max-width: 1060px) {
+  .infoPerfil { display: none; }
 }
-
-.iconoEnlace {
-  font-size: 18px;
-  line-height: 1;
-}
-
-.acciones {
-  display: flex;
-  align-items: center;
-  gap: 18px;
-}
-
-.accionContenedor {
-  position: relative;
-}
-
-.botonIcono {
-  position: relative;
-  width: 39px;
-  height: 39px;
-  border: 1px solid #e8efed;
-  border-radius: 10px;
-  background: #ffffff;
-  color: #536662;
-  font-size: 19px;
-}
-
-.botonIcono:hover {
-  background: #f5f8f7;
-}
-
-.indicador {
-  position: absolute;
-  top: 8px;
-  right: 8px;
-  width: 7px;
-  height: 7px;
-  border-radius: 50%;
-  background: #e59b56;
-  border: 1px solid white;
-}
-
-.perfil {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  padding: 4px;
-  border: none;
-  background: transparent;
-  text-align: left;
-}
-
-.avatar {
-  width: 39px;
-  height: 39px;
-  border-radius: 50%;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  background: #dcefeb;
-  color: #08776c;
-  font-size: 15px;
-  font-weight: 700;
-}
-
-.infoPerfil strong,
-.infoPerfil span {
-  display: block;
-}
-
-.infoPerfil strong {
-  margin-bottom: 4px;
-  font-size: 12px;
-  color: #203553;
-}
-
-.infoPerfil span {
-  font-size: 11px;
-  color: #899693;
-}
-
-.flecha {
-  color: #73817e;
-  font-size: 18px;
-  margin-left: 3px;
-}
-
-.panelFlotante,
-.panelPerfil {
-  position: absolute;
-  top: 53px;
-  right: 0;
-  z-index: 110;
-  width: 260px;
-  padding: 18px;
-  border: 1px solid #e8efed;
-  border-radius: 12px;
-  background: white;
-  box-shadow: 0 10px 30px #20355312;
-}
-
-.panelFlotante strong,
-.panelPerfil strong {
-  display: block;
-  margin-bottom: 9px;
-  font-size: 13px;
-  color: #203553;
-}
-
-.panelFlotante p,
-.panelPerfil p {
-  font-size: 12px;
-  color: #7b8987;
-  line-height: 1.6;
-}
-
-.panelPerfil > span {
-  font-size: 11px;
-  color: #899693;
-}
-
-.separador {
-  height: 1px;
-  margin: 14px 0;
-  background: #e8efed;
-}
-
-.botonMovil {
-  display: none;
-  width: 40px;
-  height: 40px;
-  border: 1px solid #e8efed;
-  border-radius: 9px;
-  background: white;
-  color: #08776c;
-  font-size: 21px;
-}
-
-@media (max-width: 1050px) {
-  .contenedor {
-    padding: 0 22px;
-    gap: 15px;
-  }
-
-  .navegacion {
-    gap: 2px;
-  }
-
-  .enlace {
-    padding: 11px 9px;
-    gap: 6px;
-  }
-
-  .acciones {
-    gap: 10px;
-  }
-}
-
-@media (max-width: 760px) {
-  .contenedor {
-    min-height: 68px;
-    padding: 0 18px;
-  }
-
-  .navegacion {
-    display: none;
-    position: absolute;
-    top: 68px;
-    left: 0;
-    right: 0;
-    padding: 12px 18px 18px;
-    background: white;
-    border-bottom: 1px solid #e8efed;
-    box-shadow: 0 12px 20px #2035530d;
-  }
-
+@media (max-width: 925px) {
+  .contenedor { padding: 5px 16px; }
+  .botonMovil { display: grid; }
+  .navegacion { display: none; }
   .navegacionAbierta {
-    display: flex;
-    flex-direction: column;
-    align-items: stretch;
+    display: grid; position: absolute; top: 100%; inset-inline: 12px;
+    padding: 12px; max-height: calc(100dvh - 82px); overflow: auto;
   }
-
-  .enlace {
-    padding: 14px;
-  }
-
-  .botonMovil {
-    display: block;
-  }
-
-  .infoPerfil {
-    display: none;
-  }
-
-  .flecha {
-    display: none;
-  }
-
-  .acciones {
-    gap: 9px;
-  }
-}
-
-@media (max-width: 380px) {
-  .logo {
-    font-size: 18px;
-  }
-
-  .contenedor {
-    padding: 0 12px;
-  }
+  .accionContenedor { position: static; }
+  .panelPerfil, .panelFlotante { top: 100%; right: 16px; }
+  .acciones { gap: 6px; }
+  .perfil { padding: 3px; }
+  .perfil > svg { display: none; }
 }

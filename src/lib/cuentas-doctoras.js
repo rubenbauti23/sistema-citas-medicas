@@ -1,3 +1,4 @@
+import { celularValido } from "./validar";
 import "server-only";
 import { hash } from "bcryptjs";
 
@@ -33,8 +34,8 @@ export class CelularInvalido extends Error {}
 export class ClaveDemasiadoLarga extends Error {}
 
 export async function generarHashInicial(usuario, celular) {
+  if (!celularValido(celular)) throw new CelularInvalido();
   const digitos = celular.replace(/\D/g, "");
-  if (digitos.length < 3) throw new CelularInvalido();
   const clave = usuario + digitos;
   if (Buffer.byteLength(clave, "utf8") > 72) throw new ClaveDemasiadoLarga();
   return hash(clave, 12);

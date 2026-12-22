@@ -1,9 +1,8 @@
-
 /* ESTRUCTURA GENERAL */
 
 .aplicacion {
   min-height: 100vh;
-  background: #f5f8f7;
+  background: linear-gradient(120deg, #e5f4ef, #f0f5f4 60%, #fdf3e8);
 }
 
 .contenido {
@@ -27,17 +26,18 @@
   margin-bottom: 30px;
 }
 
+.fecha::before { content: ""; display: inline-block; width: 9px; height: 9px; margin-right: 9px; border-radius: 50%; background: var(--naranja); }
 .fecha {
   display: block;
   margin-bottom: 12px;
-  color: #899693;
-  font-size: 12px;
-  text-transform: capitalize;
+  color: var(--secundario);
+  font-size: 13px;
+  font-weight: 700;
 }
 
 .encabezado h1 {
   margin: 0 0 9px;
-  color: #203553;
+  color: var(--tinta);
   font-size: 27px;
   font-weight: 750;
 }
@@ -46,7 +46,7 @@
 .encabezadoSeccion p,
 .encabezadoAccesos p {
   margin: 0;
-  color: #899693;
+  color: var(--secundario);
   font-size: 13px;
   line-height: 1.6;
 }
@@ -75,12 +75,12 @@
 }
 
 .botonNuevaCita {
-  background: #08776c;
+  background: var(--verde);
   color: white;
 }
 
 .botonNuevaCita:hover {
-  background: #065d54;
+  background: var(--verde-fuerte);
   transform: translateY(-1px);
 }
 
@@ -90,14 +90,14 @@
 }
 
 .botonActualizar {
-  border: 1px solid #e1eae6;
+  border: 1px solid var(--borde);
   background: white;
-  color: #60716d;
+  color: var(--secundario);
 }
 
 .botonActualizar:hover {
   background: #edf6f3;
-  color: #08776c;
+  color: var(--verde);
 }
 
 .botonActualizar:disabled {
@@ -132,10 +132,10 @@
 .tarjeta {
   min-width: 0;
   padding: 21px;
-  border: 1px solid #e9efed;
-  border-radius: 13px;
+  border: 1px solid var(--borde);
+  border-radius: 17px;
   background: white;
-  box-shadow: 0 3px 12px rgba(37, 59, 57, 0.025);
+  box-shadow: var(--sombra);
   transition: transform 0.2s, box-shadow 0.2s;
 }
 
@@ -149,8 +149,8 @@
   align-items: center;
   justify-content: space-between;
   gap: 10px;
-  color: #73817e;
-  font-size: 12px;
+  color: var(--secundario);
+  font-size: 13px;
   font-weight: 600;
 }
 
@@ -168,17 +168,17 @@
 
 .verde {
   background: #e4f3ee;
-  color: #08776c;
+  color: var(--verde);
 }
 
 .azul {
-  background: #e8f0fb;
-  color: #4b7fba;
+  background: #fff1df;
+  color: #a95402;
 }
 
 .naranja {
-  background: #fff2e5;
-  color: #d58a3e;
+  background: #dcf7ed;
+  color: #067467;
 }
 
 .rojo {
@@ -189,14 +189,14 @@
 .cantidad {
   display: block;
   margin: 17px 0 6px;
-  color: #203553;
+  color: var(--tinta);
   font-size: 31px;
   font-weight: 750;
 }
 
 .descripcion {
-  color: #a0aaa8;
-  font-size: 11px;
+  color: var(--secundario);
+  font-size: 12px;
   line-height: 1.5;
 }
 
@@ -208,9 +208,10 @@
   gap: 17px;
   margin-bottom: 25px;
   padding: 21px 23px;
-  border: 1px solid #cfe8e0;
-  border-radius: 13px;
-  background: linear-gradient(110deg, #eaf6f2, #f7fbf9);
+  border: 1px solid #9dd6c9;
+  border-left: 5px solid var(--verde);
+  border-radius: 17px;
+  background: linear-gradient(110deg, #d6f4eb, #f6fffb);
 }
 
 .proximaIcono {
@@ -222,7 +223,7 @@
   flex-shrink: 0;
   border-radius: 12px;
   background: #d5eee6;
-  color: #08776c;
+  color: var(--verde);
   font-size: 25px;
 }
 
@@ -234,23 +235,23 @@
 .proximaEtiqueta {
   display: block;
   margin-bottom: 6px;
-  color: #08776c;
-  font-size: 10px;
+  color: var(--verde);
+  font-size: 12px;
   font-weight: 800;
   letter-spacing: 0.9px;
 }
 
 .proximaInformacion h2 {
   margin: 0 0 5px;
-  color: #203553;
+  color: var(--tinta);
   font-size: 16px;
   font-weight: 750;
 }
 
 .proximaInformacion p {
   margin: 0;
-  color: #71817d;
-  font-size: 12px;
+  color: var(--secundario);
+  font-size: 13px;
   line-height: 1.5;
 }
 
@@ -264,12 +265,12 @@
 }
 
 .proximaHora span {
-  color: #82918e;
-  font-size: 11px;
+  color: var(--secundario);
+  font-size: 12px;
 }
 
 .proximaHora strong {
-  color: #08776c;
+  color: var(--verde);
   font-size: 24px;
   font-weight: 750;
 }
@@ -278,10 +279,10 @@
 
 .seccionAgenda {
   padding: 25px;
-  border: 1px solid #e9efed;
-  border-radius: 13px;
+  border: 1px solid var(--borde);
+  border-radius: 17px;
   background: white;
-  box-shadow: 0 3px 12px rgba(37, 59, 57, 0.025);
+  box-shadow: var(--sombra);
 }
 
 .encabezadoSeccion {
@@ -295,14 +296,17 @@
 .encabezadoSeccion h2,
 .encabezadoAccesos h2 {
   margin: 0 0 7px;
-  color: #203553;
+  color: var(--tinta);
   font-size: 17px;
   font-weight: 750;
 }
 
 .verTodo {
-  color: #08776c;
-  font-size: 12px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--verde);
+  font-size: 13px;
   font-weight: 650;
   white-space: nowrap;
 }
@@ -323,8 +327,8 @@
   display: flex;
   align-items: center;
   gap: 8px;
-  color: #82918e;
-  font-size: 12px;
+  color: var(--secundario);
+  font-size: 13px;
 }
 
 .puntoVerde {
@@ -338,19 +342,19 @@
   min-width: 190px;
   height: 39px;
   padding: 0 12px;
-  border: 1px solid #e1eae6;
+  border: 1px solid var(--borde);
   border-radius: 8px;
   outline: none;
   background: #fbfdfc;
-  color: #536662;
+  color: var(--secundario);
   font-family: inherit;
-  font-size: 12px;
+  font-size: 13px;
   color-scheme: light;
   cursor: pointer;
 }
 
 .filtroDoctora:focus {
-  border-color: #08776c;
+  border-color: var(--verde);
 }
 
 /* TABLA */
@@ -373,8 +377,8 @@
 
 .tabla th {
   padding: 14px 13px;
-  color: #899693;
-  font-size: 10px;
+  color: var(--secundario);
+  font-size: 12px;
   font-weight: 750;
   letter-spacing: 0.5px;
   text-transform: uppercase;
@@ -383,8 +387,8 @@
 .tabla td {
   padding: 16px 13px;
   border-bottom: 1px solid #eef2f1;
-  color: #536662;
-  font-size: 12px;
+  color: var(--secundario);
+  font-size: 13px;
 }
 
 .tabla tbody tr:last-child td {
@@ -396,12 +400,12 @@
 }
 
 .hora {
-  color: #08776c !important;
+  color: var(--verde) !important;
   font-weight: 750;
 }
 
 .paciente {
-  color: #304541 !important;
+  color: var(--tinta) !important;
   font-weight: 650;
 }
 
@@ -415,28 +419,28 @@
   display: inline-block;
   padding: 6px 10px;
   border-radius: 20px;
-  font-size: 10px;
+  font-size: 12px;
   font-weight: 700;
 }
 
 .estadoProgramada {
   background: #e7f3f0;
-  color: #08776c;
+  color: var(--verde);
 }
 
 .estadoReprogramada {
   background: #fff2df;
-  color: #a66b13;
+  color: #854507;
 }
 
 .estadoCancelada {
   background: #fcebea;
-  color: #bd5555;
+  color: #a23535;
 }
 
 .estadoAtendida {
-  background: #eaf0fb;
-  color: #4b7fba;
+  background: #e0f3ed;
+  color: #126549;
 }
 
 /* AGENDA VACÍA */
@@ -458,28 +462,28 @@
   margin-bottom: 14px;
   border-radius: 14px;
   background: #eaf5f1;
-  color: #08776c;
+  color: var(--verde);
   font-size: 25px;
 }
 
 .estadoVacio h3 {
   margin: 0 0 7px;
-  color: #304541;
+  color: var(--tinta);
   font-size: 15px;
 }
 
 .estadoVacio p {
   margin: 0 0 17px;
-  color: #899693;
-  font-size: 12px;
+  color: var(--secundario);
+  font-size: 13px;
 }
 
 .botonVacio {
   padding: 10px 15px;
   border-radius: 8px;
-  background: #08776c;
+  background: var(--verde);
   color: white;
-  font-size: 12px;
+  font-size: 13px;
   font-weight: 650;
 }
 
@@ -492,7 +496,7 @@
   border-radius: 8px;
   background: #fff8e9;
   color: #9b701f;
-  font-size: 12px;
+  font-size: 13px;
 }
 
 .avisoReprogramadas span {
@@ -521,7 +525,7 @@
   gap: 12px;
   min-width: 0;
   padding: 17px;
-  border: 1px solid #e9efed;
+  border: 1px solid var(--borde);
   border-radius: 11px;
   background: white;
   transition: 0.2s;
@@ -547,17 +551,17 @@
 
 .iconoCita {
   background: #e4f3ee;
-  color: #08776c;
+  color: var(--verde);
 }
 
 .iconoPaciente {
-  background: #e8f0fb;
-  color: #4b7fba;
+  background: #fff1df;
+  color: #a95402;
 }
 
 .iconoDoctora {
-  background: #fff2e5;
-  color: #d58a3e;
+  background: #dcf7ed;
+  color: #067467;
 }
 
 .acceso > div {
@@ -569,13 +573,13 @@
 }
 
 .acceso strong {
-  color: #304541;
-  font-size: 12px;
+  color: var(--tinta);
+  font-size: 13px;
 }
 
 .acceso > div span {
-  color: #899693;
-  font-size: 10px;
+  color: var(--secundario);
+  font-size: 12px;
   line-height: 1.4;
 }
 
@@ -584,28 +588,10 @@
   font-size: 17px;
 }
 
-/* PIE */
 
-.pieDashboard {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 15px;
-  margin-top: 30px;
-  padding: 10px 3px;
-}
-
-.pieDashboard strong {
-  color: #536662;
-  font-size: 12px;
-}
-
-.pieDashboard p,
-.pieDashboard > span {
-  margin: 5px 0 0;
-  color: #a0aaa8;
-  font-size: 11px;
-}
+.filtroDoctora { max-width: 100%; }
+.encabezado h1, .proximaInformacion { overflow-wrap: anywhere; }
+.encabezado > div { min-width: 0; }
 
 /* RESPONSIVE */
 
@@ -648,7 +634,7 @@
   .botonNuevaCita,
   .botonActualizar {
     padding: 11px 10px;
-    font-size: 12px;
+    font-size: 13px;
   }
 
   .estadisticas {
@@ -675,7 +661,7 @@
   }
 
   .descripcion {
-    font-size: 10px;
+    font-size: 12px;
   }
 
   .proximaSeccion {
@@ -725,10 +711,6 @@
     padding: 13px 11px;
   }
 
-  .pieDashboard {
-    align-items: flex-start;
-    flex-direction: column;
-  }
 }
 
 @media (max-width: 380px) {

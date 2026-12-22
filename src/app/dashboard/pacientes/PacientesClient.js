@@ -1,8 +1,12 @@
 
 "use client";
 
+import { Icono } from "@/components/Icono";
+
 import { useCallback, useEffect, useMemo, useState } from "react";
-import styles from "./pacientes.module.css";
+import Campo from "../Campo";
+import { Ventana, useConfirmar } from "../Ventana";
+import styles from "../gestion.module.css";
 
 const FORMULARIO_INICIAL = {
   nombre: "",
@@ -11,6 +15,7 @@ const FORMULARIO_INICIAL = {
 };
 
 export default function PacientesClient() {
+  const confirmar = useConfirmar();
   const [pacientes, setPacientes] = useState([]);
   const [cargando, setCargando] = useState(true);
   const [busqueda, setBusqueda] = useState("");
@@ -49,7 +54,8 @@ export default function PacientesClient() {
   }, []);
 
   useEffect(() => {
-    cargarPacientes();
+    const inicio = window.setTimeout(cargarPacientes, 0);
+    return () => window.clearTimeout(inicio);
   }, [cargarPacientes]);
 
   const estadisticas = useMemo(() => ({
@@ -162,7 +168,7 @@ export default function PacientesClient() {
     const accion =
       nuevoEstado === "ACTIVO" ? "activar" : "desactivar";
 
-    const confirmado = window.confirm(
+    const confirmado = await confirmar(
       `¿Deseas ${accion} a ${paciente.nombre} ${paciente.paterno} ${paciente.materno}?`
     );
 
@@ -239,7 +245,7 @@ export default function PacientesClient() {
 
       <div className={styles.estadisticas}>
         <div className={styles.tarjetaEstadistica}>
-          <div className={styles.iconoEstadistica}>♙</div>
+          <div className={styles.iconoEstadistica}><Icono nombre="grupo" tam={18} /></div>
           <div>
             <span>Total de pacientes</span>
             <strong>{estadisticas.total}</strong>
@@ -247,7 +253,7 @@ export default function PacientesClient() {
         </div>
 
         <div className={styles.tarjetaEstadistica}>
-          <div className={styles.iconoEstadistica}>✓</div>
+          <div className={styles.iconoEstadistica}><Icono nombre="listo" /></div>
           <div>
             <span>Pacientes activos</span>
             <strong>{estadisticas.activos}</strong>
@@ -255,7 +261,7 @@ export default function PacientesClient() {
         </div>
 
         <div className={styles.tarjetaEstadistica}>
-          <div className={styles.iconoEstadistica}>⊘</div>
+          <div className={styles.iconoEstadistica}><Icono nombre="pausa" /></div>
           <div>
             <span>Pacientes inactivos</span>
             <strong>{estadisticas.inactivos}</strong>
@@ -278,10 +284,11 @@ export default function PacientesClient() {
 
         <div className={styles.filtros}>
           <div className={styles.busqueda}>
-            <span>⌕</span>
+            <span><Icono nombre="buscar" tam={18} /></span>
             <input
               type="search"
               placeholder="Buscar por nombre o apellido..."
+              aria-label="Buscar en pacientes"
               value={busqueda}
               onChange={(e) => setBusqueda(e.target.value)}
             />
@@ -366,7 +373,7 @@ export default function PacientesClient() {
                           title="Editar paciente"
                           aria-label={`Editar ${paciente.nombre}`}
                         >
-                          ✎
+                          <Icono nombre="editar" tam={18} />
                         </button>
 
                         <button
@@ -401,18 +408,7 @@ export default function PacientesClient() {
       </div>
 
       {modalAbierto && (
-        <div
-          className={styles.fondoModal}
-          onMouseDown={(e) => {
-            if (e.target === e.currentTarget) cerrarModal();
-          }}
-        >
-          <div
-            className={styles.modal}
-            role="dialog"
-            aria-modal="true"
-            aria-labelledby="titulo-modal"
-          >
+        <Ventana cerrar={cerrarModal} icono="grupo">
             <div className={styles.modalEncabezado}>
               <div>
                 <span className={styles.etiqueta}>
@@ -439,7 +435,7 @@ export default function PacientesClient() {
                 disabled={guardando}
                 aria-label="Cerrar ventana"
               >
-                ×
+                <Icono nombre="cerrar" />
               </button>
             </div>
 
@@ -447,7 +443,7 @@ export default function PacientesClient() {
               <div className={styles.campos}>
                 <label>
                   Nombre(s)
-                  <input
+                  <Campo
                     type="text"
                     name="nombre"
                     value={formulario.nombre}
@@ -460,7 +456,7 @@ export default function PacientesClient() {
 
                 <label>
                   Apellido paterno
-                  <input
+                  <Campo
                     type="text"
                     name="paterno"
                     value={formulario.paterno}
@@ -473,7 +469,7 @@ export default function PacientesClient() {
 
                 <label>
                   Apellido materno
-                  <input
+                  <Campo
                     type="text"
                     name="materno"
                     value={formulario.materno}
@@ -514,8 +510,7 @@ export default function PacientesClient() {
                 </button>
               </div>
             </form>
-          </div>
-        </div>
+        </Ventana>
       )}
     </section>
   );

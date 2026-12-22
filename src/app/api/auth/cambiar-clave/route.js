@@ -1,3 +1,4 @@
+import { claveValida } from "@/lib/validar";
 import bcrypt from "bcryptjs";
 import { verificarAcceso } from "@/lib/dal";
 import { prisma } from "@/lib/prisma";
@@ -11,7 +12,7 @@ export async function POST(request) {
     if (error) return error;
     const { actual, nueva } = (await request.json().catch(() => null)) || {};
     if (typeof actual !== "string" || !actual || Buffer.byteLength(actual) > 72 ||
-        typeof nueva !== "string" || nueva.trim().length < 8 || Buffer.byteLength(nueva) > 72) {
+        !claveValida(nueva)) {
       return Response.json({ mensaje: "Revisa la contraseña actual. La nueva debe tener al menos 8 caracteres y hasta 72 bytes." }, { status: 400 });
     }
     const where = { idUsuario: usuario.idUsuario, versionSesion: usuario.versionSesion, rol: "DOCTORA", estado: "ACTIVO" };

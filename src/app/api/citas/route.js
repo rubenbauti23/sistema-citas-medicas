@@ -1,3 +1,4 @@
+import { errorCampo, identificador } from "@/lib/validar";
 import { NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
 import { verificarAcceso } from "@/lib/dal";
@@ -53,7 +54,7 @@ export async function GET(request) {
     }
 
     if (idDoctora) {
-      const id = Number(idDoctora);
+      const id = identificador(idDoctora);
 
       if (!Number.isInteger(id) || id <= 0) {
         return NextResponse.json(
@@ -141,7 +142,10 @@ export async function POST(request) {
     const acceso = await verificarAcceso();
     if (acceso.error) return acceso.error;
 
-    const datos = await request.json();
+    const datos = await request.json().catch(() => null);
+    if (!datos || typeof datos !== "object" || Array.isArray(datos)) {
+      return NextResponse.json({ mensaje: "Los datos enviados no son válidos." }, { status: 400 });
+    }
 
     const {
       fecha,
@@ -151,22 +155,8 @@ export async function POST(request) {
       idPaciente,
     } = datos;
 
-    if (!fecha || !hora || !motivo?.trim() || !idDoctora || !idPaciente) {
-      return NextResponse.json(
-        { mensaje: "Todos los campos son obligatorios." },
-        { status: 400 }
-      );
-    }
-
-    if (
-        typeof motivo !== "string" ||
-        !motivo.trim()
-    ) {
-    return NextResponse.json(
-        { mensaje: "El motivo de la cita es obligatorio." },
-        { status: 400 }
-    );
-    }
+    const mensaje = errorCampo("motivo", motivo);
+    if (mensaje) return NextResponse.json({ mensaje }, { status: 400 });
 
     const fechaConvertida = convertirFecha(fecha);
     const horaConvertida = convertirHora(hora);
@@ -178,8 +168,8 @@ export async function POST(request) {
       );
     }
 
-    const doctoraId = Number(idDoctora);
-    const pacienteId = Number(idPaciente);
+    const doctoraId = identificador(idDoctora);
+    const pacienteId = identificador(idPaciente);
 
     if (
       !Number.isInteger(doctoraId) || doctoraId <= 0 ||
