@@ -72,3 +72,19 @@
   .perfil { padding: 3px; }
   .perfil > svg { display: none; }
 }
+
+.panelPerfil .clave {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  margin-top: 12px;
+  min-height: 44px;
+  font-weight: 750;
+  background: #edf8f4;
+  border: 1px solid var(--borde);
+  color: var(--verde-fuerte);
+  border-radius: 11px;
+}
+.panelPerfil .clave:hover { background: #dbefe8; }
+.panelPerfil .clave + button { margin-top: 4px; }

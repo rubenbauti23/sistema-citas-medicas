@@ -202,6 +202,9 @@ export default function Navbar({ usuario }) {
                 <strong>{usuario.nombre}</strong>
                 <span>@{usuario.usuario}</span>
                 <span className={styles.rol}>{nombreRol}</span>
+                <Link href="/cambiar-clave" className={styles.clave} onClick={cerrarMenus}>
+                  <Icono nombre="candado" tam={18} /> Cambiar contraseña
+                </Link>
                 {error && <p role="alert">{error}</p>}
 
                 <button

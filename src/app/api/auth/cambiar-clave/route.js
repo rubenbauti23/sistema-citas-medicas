@@ -8,14 +8,14 @@ export const runtime = "nodejs";
 
 export async function POST(request) {
   try {
-    const { usuario, error } = await verificarAcceso(["DOCTORA"], true);
+    const { usuario, error } = await verificarAcceso(["DOCTORA", "SECRETARIA", "ADMINISTRADOR"], true);
     if (error) return error;
     const { actual, nueva } = (await request.json().catch(() => null)) || {};
     if (typeof actual !== "string" || !actual || Buffer.byteLength(actual) > 72 ||
         !claveValida(nueva)) {
       return Response.json({ mensaje: "Revisa la contraseña actual. La nueva debe tener al menos 8 caracteres y hasta 72 bytes." }, { status: 400 });
     }
-    const where = { idUsuario: usuario.idUsuario, versionSesion: usuario.versionSesion, rol: "DOCTORA", estado: "ACTIVO" };
+    const where = { idUsuario: usuario.idUsuario, versionSesion: usuario.versionSesion, rol: usuario.rol, estado: "ACTIVO" };
     const cuenta = await prisma.usuario.findUnique({ where, select: { passwordHash: true } });
     if (!cuenta || !(await bcrypt.compare(actual, cuenta.passwordHash))) {
       return Response.json({ mensaje: "La contraseña actual es incorrecta." }, { status: 400 });

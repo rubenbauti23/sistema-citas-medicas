@@ -5,7 +5,8 @@ import Marca from "@/components/Marca";
 import { useState } from "react";
 import s from "../login/page.module.css";
 
-export default function CambiarClave({ obligatorio, usuario }) {
+export default function CambiarClave({ obligatorio, usuario, doctora }) {
+  const destino = doctora ? "/mi-agenda" : "/dashboard";
   const [mostrar, setMostrar] = useState(false);
   const [ocupado, setOcupado] = useState(false);
   const [error, setError] = useState("");
@@ -25,7 +26,7 @@ export default function CambiarClave({ obligatorio, usuario }) {
       });
       if (r.status === 401) return window.location.replace("/login");
       if (!r.ok) return setError((await r.json()).mensaje);
-      window.location.replace("/mi-agenda");
+      window.location.replace(destino);
     } catch {
       setError("No se pudo conectar. Comprueba tu conexión e inténtalo de nuevo.");
     } finally {
@@ -34,7 +35,7 @@ export default function CambiarClave({ obligatorio, usuario }) {
   }
 
   async function salir() {
-    if (!obligatorio) return window.location.replace("/mi-agenda");
+    if (!obligatorio) return window.location.replace(destino);
     setOcupado(true);
     try {
       const r = await fetch("/api/auth/logout", { method: "POST" });
@@ -71,7 +72,7 @@ export default function CambiarClave({ obligatorio, usuario }) {
           <label className={s.verClaves}><input type="checkbox" checked={mostrar}
             onChange={e => setMostrar(e.target.checked)} /> Mostrar contraseñas</label>
           {error && <p role="alert" className={s.mensaje}>{error}</p>}
-          <button className={s.botonLogin} disabled={ocupado}>{ocupado ? "Un momento…" : "Guardar y ver mi agenda"}</button>
+          <button className={s.botonLogin} disabled={ocupado}>{ocupado ? "Un momento…" : doctora ? "Guardar y ver mi agenda" : "Guardar y volver al inicio"}</button>
         </form>
         <button className={s.volver} onClick={salir} disabled={ocupado}>{obligatorio ? "Cerrar sesión" : "Volver sin cambiar"}</button>
       </div>
