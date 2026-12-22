@@ -873,9 +873,9 @@ function TarjetaCita({ cita, onEditar, onEstado }) {
       </div>
 
       <div className={styles.detalleCita}>
-        <strong>{nombreCompleto(cita.Paciente)}</strong>
+        <strong>Paciente: {nombreCompleto(cita.Paciente)}</strong>
         <span>Dra. {nombreCompleto(cita.Doctora)}</span>
-        <small>{cita.motivo}</small>
+        <small>Motivo: {cita.motivo}</small>
       </div>
 
       <InsigniaEstado estado={cita.estado} />

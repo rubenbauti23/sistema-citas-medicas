@@ -856,3 +856,53 @@
 }
 .campos [aria-invalid="true"] { border-color: #b3382d; background: #fff9f7; }
 .avisoCampo { font-size: 13px; font-weight: 600; line-height: 1.45; color: #a52e25; }
+
+/* Agenda en paralelo. La lista puede crecer sin estirar las semanas. */
+@media (min-width: 900px) {
+  .calendario {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(350px, 43%);
+    grid-template-rows: auto auto auto 1fr;
+    column-gap: var(--espacio);
+    align-items: start;
+  }
+  .calendarioEncabezado { grid-area: 1 / 2; margin: 4px 0 18px; }
+  .diasSemana { grid-area: 2 / 2; }
+  .diasCalendario { grid-area: 3 / 2; }
+  .diasSemana, .diasCalendario { gap: 5px; }
+  .diaCalendario {
+    align-items: center;
+    min-height: 60px;
+    padding: 7px 0;
+    gap: 4px;
+  }
+  .diaCalendario small { font-size: 11px; padding: 2px 5px; }
+  .citasDia {
+    grid-area: 1 / 1 / -1 / 2;
+    align-self: stretch;
+    min-width: 0;
+    margin: 0;
+    padding: 0 var(--espacio) 0 0;
+    border-top: 0;
+    border-right: 1px solid var(--borde);
+  }
+  .tarjetaCita {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    align-items: start;
+    gap: 12px;
+  }
+  .tarjetaCita .accionesCita {
+    grid-column: 1 / -1;
+    justify-content: flex-end;
+    border-top: 1px solid var(--borde);
+    padding-top: 10px;
+  }
+  .tarjetaCita .accionesCita button { padding: 8px 13px; font-size: 13px; }
+}
+@media (min-width: 900px) and (max-width: 1199px) {
+  .diaCalendario small span { display: none; }
+  .tarjetaCita { grid-template-columns: 1fr auto; }
+  .tarjetaCita .insigniaEstado { grid-area: 1 / 2; }
+  .tarjetaCita .detalleCita { grid-column: 1 / -1; }
+}

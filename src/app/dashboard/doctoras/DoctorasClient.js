@@ -4,6 +4,7 @@
 import { Icono } from "@/components/Icono";
 
 import { useCallback, useEffect, useMemo, useState } from "react";
+import { celularValido } from "@/lib/validar";
 import Campo from "../Campo";
 import { Ventana, useConfirmar } from "../Ventana";
 import styles from "../gestion.module.css";
@@ -225,11 +226,17 @@ export default function DoctorasClient() {
   }
 
   async function gestionarAcceso(doctora, accion) {
+    if (guardando) return;
+    if (!celularValido(doctora.numeroCelular)) {
+      abrirEditar(doctora);
+      mostrarMensaje("Revisa el celular de esta doctora. Guarda un número válido, por ejemplo 70123456, y vuelve a intentar la acción.");
+      return;
+    }
     const nombre = [doctora.nombre, doctora.paterno, doctora.materno].join(" ");
     const pregunta = accion === "restablecer"
       ? `¿Restablecer la contraseña de la Dra. ${nombre} (@${doctora.Usuario.usuario})?\n\nSe invalidarán sus sesiones y deberá cambiar la clave al volver a ingresar.`
       : `¿Crear una cuenta para la Dra. ${nombre}?`;
-    if (guardando || !(await confirmar(pregunta))) return;
+    if (!(await confirmar(pregunta))) return;
     setGuardando(true);
     setMensaje("");
     try {

@@ -12,10 +12,15 @@ export function claveValida(valor) {
 
 export function celularValido(valor) {
   if (typeof valor !== "string") return false;
-  const texto = valor.trim();
-  if (texto.length > 20 || !/^\+?\d+(?:[ -]+\d+)*$/.test(texto)) return false;
-  const digitos = texto.replace(/\D/g, "");
-  if (texto.startsWith("+591")) return digitos.length === 11;
+  // Las fichas antiguas pueden incluir prefijos entre paréntesis,
+  // espacios de no separación o guiones tipográficos.
+  const texto = valor.trim().replace(/[\p{Zs}]/gu, " ").replace(/[‐‑–]/g, "-");
+  if (texto.length > 20) return false;
+  const numero = texto.replace(/^\(\+(\d{1,3})\)/, "+$1")
+    .replace(/^(\+?\d{1,3}[ -]?)?\((\d{1,4})\)/, "$1$2");
+  if (!/^\+?\d+(?:[ .-]+\d+)*$/.test(numero)) return false;
+  const digitos = numero.replace(/\D/g, "");
+  if (numero.startsWith("+591")) return digitos.length === 11;
   return digitos.length >= 7 && digitos.length <= 15;
 }
 

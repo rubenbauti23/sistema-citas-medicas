@@ -75,7 +75,7 @@ export async function POST(request, context) {
       return Response.json({ mensaje: "El nombre de usuario y el celular juntos superan los 72 bytes. Revisa la cuenta." }, { status: 400 });
     }
     if (e instanceof CelularInvalido) {
-      return Response.json({ mensaje: "Actualiza el celular de la doctora antes de continuar." }, { status: 400 });
+      return Response.json({ mensaje: "El celular registrado tiene un formato inválido. Edita la ficha, guarda el número y vuelve a intentarlo." }, { status: 400 });
     }
     if (e instanceof FichaNoDisponible || e.code === "P2002") {
       return Response.json({ mensaje: "La ficha o el usuario ya no están disponibles. Actualiza la lista." }, { status: 409 });

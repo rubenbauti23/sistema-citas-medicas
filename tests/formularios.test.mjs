@@ -47,3 +47,13 @@ test("la cita exige una fecha y una hora reales, motivo e identificadores entero
   assert.ok(errorCampo("idPaciente", false));
   assert.ok(errorCampo("idDoctora", null));
 });
+
+test("el restablecimiento admite formatos anteriores sin alterar los dígitos", () => {
+  for (const numero of ["(+591) 70 123 456", "(591) 70123456", "+591 70‑123456", "70.123.456", "(70) 123456"]) {
+    assert.ok(celularValido(numero), numero);
+    assert.equal(errorCampo("numeroCelular", numero), "");
+  }
+  for (const numero of ["", "7012", "(591 70123456", "70123456 / 71234567", "abc70123456"]) {
+    assert.equal(celularValido(numero), false);
+  }
+});
