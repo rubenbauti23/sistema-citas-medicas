@@ -1,23 +1,4 @@
-const trazos = {
-  actualizar: "M20 10a8 8 0 0 0-14-3L3 10m0-6v6h6M4 14a8 8 0 0 0 14 3l3-3m0 6v-6h-6",
-  anterior: "m14.5 6-6 6 6 6", siguiente: "m9.5 6 6 6-6 6",
-  abajo: "m6 9 6 6 6-6", cerrar: "M6 6l12 12M6 18 18 6",
-  reloj: "M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0M12 7v5l3.5 2",
-  calendario: "M5 5h14q2 0 2 2v12q0 2-2 2H5q-2 0-2-2V7q0-2 2-2ZM7 3v4m10-4v4M3 10h18m-13 5h.1m3.9 0h.1m3.9 0h.1",
-  filtro: "M3 7h3m4 0h11M3 17h11m4 0h3M10 7a2 2 0 1 1-4 0 2 2 0 1 1 4 0Zm8 10a2 2 0 1 1-4 0 2 2 0 1 1 4 0Z",
-  salir: "M10 4H5a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h5M9 12h12m-5-5 5 5-5 5",
-  candado: "M6 10h12q2 0 2 2v7q0 2-2 2H6q-2 0-2-2v-7q0-2 2-2ZM7 10V7a5 5 0 0 1 10 0v3m-5 4v3",
-  flecha: "M5 12h14m-6-6 6 6-6 6",
-};
-
-export function Icono({ nombre, tam = 20 }) {
-  return (
-    <svg width={tam} height={tam} viewBox="0 0 24 24" fill="none" stroke="currentColor"
-      strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-      <path d={trazos[nombre]} />
-    </svg>
-  );
-}
+export { Icono } from "@/components/Icono";
 
 export function Estetoscopio() {
   return (

@@ -1,3 +1,4 @@
+import { identificador, validarFicha } from "@/lib/validar";
 import { NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
 import { verificarAcceso } from "@/lib/dal";
@@ -10,9 +11,9 @@ export async function PATCH(request, context) {
     if (error) return error;
 
     const parametros = await context.params;
-    const idDoctora = Number(parametros.idDoctora);
+    const idDoctora = identificador(parametros.idDoctora);
 
-    if (!Number.isInteger(idDoctora) || idDoctora <= 0) {
+    if (!idDoctora) {
       return NextResponse.json(
         { mensaje: "El identificador de la doctora no es válido." },
         { status: 400 }
@@ -31,96 +32,14 @@ export async function PATCH(request, context) {
       );
     }
 
-    const datos = await request.json();
-
+    const datos = await request.json().catch(() => null);
     if (!datos || typeof datos !== "object" || Array.isArray(datos)) {
-      return NextResponse.json(
-        { mensaje: "Los datos enviados no son válidos." },
-        { status: 400 }
-      );
+      return NextResponse.json({ mensaje: "Los datos enviados no son válidos." }, { status: 400 });
     }
 
-    const data = {};
+    const { data, mensaje } = validarFicha(datos, true, true);
+    if (mensaje) return NextResponse.json({ mensaje }, { status: 400 });
 
-    // Validar nombre.
-    if (Object.hasOwn(datos, "nombre")) {
-      const nombre =
-        typeof datos.nombre === "string" ? datos.nombre.trim() : "";
-
-      if (!nombre || nombre.length > 50) {
-        return NextResponse.json(
-          {
-            mensaje:
-              "El nombre es obligatorio y admite hasta 50 caracteres.",
-          },
-          { status: 400 }
-        );
-      }
-
-      data.nombre = nombre;
-    }
-
-    // Validar apellido paterno.
-    if (Object.hasOwn(datos, "paterno")) {
-      const paterno =
-        typeof datos.paterno === "string" ? datos.paterno.trim() : "";
-
-      if (!paterno || paterno.length > 50) {
-        return NextResponse.json(
-          {
-            mensaje:
-              "El apellido paterno es obligatorio y admite hasta 50 caracteres.",
-          },
-          { status: 400 }
-        );
-      }
-
-      data.paterno = paterno;
-    }
-
-    // Validar apellido materno.
-    if (Object.hasOwn(datos, "materno")) {
-      const materno =
-        typeof datos.materno === "string" ? datos.materno.trim() : "";
-
-      if (!materno || materno.length > 50) {
-        return NextResponse.json(
-          {
-            mensaje:
-              "El apellido materno es obligatorio y admite hasta 50 caracteres.",
-          },
-          { status: 400 }
-        );
-      }
-
-      data.materno = materno;
-    }
-
-    // Validar celular.
-    if (Object.hasOwn(datos, "numeroCelular")) {
-      const numeroCelular =
-        typeof datos.numeroCelular === "string"
-          ? datos.numeroCelular.trim()
-          : "";
-
-      if (
-        !numeroCelular ||
-        numeroCelular.length > 20 ||
-        numeroCelular.replace(/\D/g, "").length < 3
-      ) {
-        return NextResponse.json(
-          {
-            mensaje:
-              "El número celular debe contener al menos tres dígitos y admitir hasta 20 caracteres.",
-          },
-          { status: 400 }
-        );
-      }
-
-      data.numeroCelular = numeroCelular;
-    }
-
-    // Validar estado.
     if (Object.hasOwn(datos, "estado")) {
       if (!["ACTIVO", "INACTIVO"].includes(datos.estado)) {
         return NextResponse.json(

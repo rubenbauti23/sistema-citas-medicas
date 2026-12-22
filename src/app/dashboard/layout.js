@@ -1,3 +1,4 @@
+import { Confirmaciones } from "./Ventana";
 
 import { exigirPersonal } from "@/lib/dal";
 import Navbar from "@/components/Navbar";
@@ -11,7 +12,7 @@ export default async function DashboardLayout({ children }) {
       <Navbar usuario={usuario} />
 
       <main className={styles.contenido}>
-        {children}
+        <Confirmaciones>{children}</Confirmaciones>
       </main>
     </div>
   );

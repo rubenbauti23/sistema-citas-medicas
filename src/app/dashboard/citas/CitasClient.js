@@ -1,8 +1,12 @@
 
 "use client";
 
+import { Icono } from "@/components/Icono";
+
 import { useCallback, useEffect, useMemo, useState } from "react";
-import styles from "./citas.module.css";
+import Campo from "../Campo";
+import { Ventana, useConfirmar } from "../Ventana";
+import styles from "../gestion.module.css";
 
 const formularioInicial = {
   fecha: new Date().toLocaleDateString("en-CA"),
@@ -53,6 +57,7 @@ function obtenerEstado(estado) {
 }
 
 export default function CitasClient() {
+  const confirmar = useConfirmar();
   const [citas, setCitas] = useState([]);
   const [pacientes, setPacientes] = useState([]);
   const [doctoras, setDoctoras] = useState([]);
@@ -120,7 +125,8 @@ export default function CitasClient() {
   }, []);
 
   useEffect(() => {
-    cargarDatos();
+    const inicio = window.setTimeout(cargarDatos, 0);
+    return () => window.clearTimeout(inicio);
   }, [cargarDatos]);
 
   const citasFiltradas = useMemo(() => {
@@ -221,6 +227,8 @@ export default function CitasClient() {
 
   async function registrarPacienteRapido(evento) {
     evento.preventDefault();
+    if (cargandoGuardar) return;
+    setCargandoGuardar(true);
     setError("");
 
     try {
@@ -255,6 +263,8 @@ export default function CitasClient() {
 
     } catch (error) {
       setError(error.message);
+    } finally {
+      setCargandoGuardar(false);
     }
   }
 
@@ -262,6 +272,7 @@ export default function CitasClient() {
     evento.preventDefault();
     setError("");
     setExito("");
+    if (mostrarPacienteNuevo || cargandoGuardar) return;
 
     if (
       !formulario.fecha ||
@@ -324,7 +335,7 @@ export default function CitasClient() {
       ATENDIDA: "marcar esta cita como atendida",
     };
 
-    if (!window.confirm(`¿Deseas ${acciones[nuevoEstado]}?`)) return;
+    if (!(await confirmar(`¿Deseas ${acciones[nuevoEstado]}?`))) return;
 
     setError("");
     setExito("");
@@ -415,21 +426,21 @@ export default function CitasClient() {
       </div>
 
       {error && !mostrarModal && (
-        <div className={styles.alertaError}>{error}</div>
+        <div className={`${styles.alerta} ${styles.alertaError}`} role="alert">{error}</div>
       )}
 
       {exito && (
-        <div className={styles.alertaExito}>
+        <div className={`${styles.alerta} ${styles.alertaExito}`} role="status">
           {exito}
           <button onClick={() => setExito("")}>×</button>
         </div>
       )}
 
       <div className={styles.estadisticas}>
-        <TarjetaEstadistica titulo="Total de citas" valor={estadisticas.total} />
-        <TarjetaEstadistica titulo="Pendientes" valor={estadisticas.programadas} />
-        <TarjetaEstadistica titulo="Atendidas" valor={estadisticas.atendidas} />
-        <TarjetaEstadistica titulo="Canceladas" valor={estadisticas.canceladas} />
+        <TarjetaEstadistica icono="calendario" titulo="Total de citas" valor={estadisticas.total} />
+        <TarjetaEstadistica icono="reloj" titulo="Pendientes" valor={estadisticas.programadas} />
+        <TarjetaEstadistica icono="listo" titulo="Atendidas" valor={estadisticas.atendidas} />
+        <TarjetaEstadistica icono="cerrar" titulo="Canceladas" valor={estadisticas.canceladas} />
       </div>
 
       <section className={styles.panel}>
@@ -444,13 +455,13 @@ export default function CitasClient() {
               className={vista === "calendario" ? styles.vistaActiva : ""}
               onClick={() => setVista("calendario")}
             >
-              ▦ Calendario
+              <Icono nombre="calendario" tam={18} /> Calendario
             </button>
             <button
               className={vista === "tabla" ? styles.vistaActiva : ""}
               onClick={() => setVista("tabla")}
             >
-              ☷ Tabla
+              <Icono nombre="tabla" tam={18} /> Tabla
             </button>
           </div>
         </div>
@@ -459,11 +470,13 @@ export default function CitasClient() {
           <input
             className={styles.busqueda}
             placeholder="Buscar paciente, doctora o motivo..."
+            aria-label="Buscar en citas"
             value={busqueda}
             onChange={(e) => setBusqueda(e.target.value)}
           />
 
           <select
+            aria-label="Doctora"
             value={filtroDoctora}
             onChange={(e) => setFiltroDoctora(e.target.value)}
           >
@@ -476,6 +489,7 @@ export default function CitasClient() {
           </select>
 
           <select
+            aria-label="Estado"
             value={filtroEstado}
             onChange={(e) => setFiltroEstado(e.target.value)}
           >
@@ -492,14 +506,14 @@ export default function CitasClient() {
         ) : vista === "calendario" ? (
           <div className={styles.calendario}>
             <div className={styles.calendarioEncabezado}>
-              <button onClick={() => cambiarMes(-1)}>‹</button>
+              <button aria-label="Mes anterior" onClick={() => cambiarMes(-1)}><Icono nombre="anterior" /></button>
               <h3>
                 {mesActual.toLocaleDateString("es-BO", {
                   month: "long",
                   year: "numeric",
                 })}
               </h3>
-              <button onClick={() => cambiarMes(1)}>›</button>
+              <button aria-label="Mes siguiente" onClick={() => cambiarMes(1)}><Icono nombre="siguiente" /></button>
             </div>
 
             <div className={styles.diasSemana}>
@@ -513,6 +527,8 @@ export default function CitasClient() {
                 <button
                   key={indice}
                   disabled={!dia}
+                  aria-pressed={dia?.fecha === fechaSeleccionada}
+                  aria-label={dia ? `${fechaLegible(dia.fecha)}, ${dia.cantidad} citas` : undefined}
                   className={`${styles.diaCalendario} ${
                     dia?.fecha === fechaSeleccionada ? styles.diaSeleccionado : ""
                   }`}
@@ -522,7 +538,7 @@ export default function CitasClient() {
                     <>
                       <span>{dia.dia}</span>
                       {dia.cantidad > 0 && (
-                        <small>{dia.cantidad} cita{dia.cantidad !== 1 ? "s" : ""}</small>
+                        <small>{dia.cantidad}<span> cita{dia.cantidad !== 1 ? "s" : ""}</span></small>
                       )}
                     </>
                   )}
@@ -629,27 +645,28 @@ export default function CitasClient() {
       </section>
 
       {mostrarModal && (
-        <div className={styles.fondoModal} onMouseDown={cerrarModal}>
-          <div
-            className={styles.modal}
-            onMouseDown={(e) => e.stopPropagation()}
-          >
+        <Ventana cerrar={cerrarModal} icono="calendario">
             <div className={styles.modalEncabezado}>
               <div>
-                <h2>{citaEditando ? "Editar cita" : "Nueva cita médica"}</h2>
+                <span className={styles.etiqueta}>AGENDA</span>
+                <h2 id="titulo-modal">{citaEditando ? "Editar cita" : "Nueva cita médica"}</h2>
                 <p>Completa la información de la consulta.</p>
               </div>
-              <button className={styles.cerrarModal} onClick={cerrarModal}>
-                ×
+              <button aria-label="Cerrar ventana" className={styles.cerrarModal} onClick={cerrarModal}>
+                <Icono nombre="cerrar" />
               </button>
             </div>
 
+            {mostrarPacienteNuevo && (
+              <form id="alta-rapida" onSubmit={registrarPacienteRapido} />
+            )}
             <form onSubmit={guardarCita}>
               <div className={styles.campos}>
                 <label>
                   Paciente
-                  <select
+                  <Campo as="select"
                     name="idPaciente"
+                    disabled={mostrarPacienteNuevo}
                     value={formulario.idPaciente}
                     onChange={cambiarCampo}
                     required
@@ -660,7 +677,7 @@ export default function CitasClient() {
                         {nombreCompleto(paciente)}
                       </option>
                     ))}
-                  </select>
+                  </Campo>
                 </label>
 
                 {!mostrarPacienteNuevo && (
@@ -682,15 +699,18 @@ export default function CitasClient() {
                       <strong>Registro rápido de paciente</strong>
                       <button
                         type="button"
-                        onClick={() => setMostrarPacienteNuevo(false)}
+                        disabled={cargandoGuardar}
+                        onClick={() => { setMostrarPacienteNuevo(false); setError(""); }}
                       >
                         Cerrar
                       </button>
                     </div>
 
+                    {error && <div className={styles.errorModal} role="alert">{error}</div>}
                     <label>
                       Nombre
-                      <input
+                      <Campo form="alta-rapida"
+                        disabled={cargandoGuardar}
                         name="nombre"
                         value={nuevoPaciente.nombre}
                         onChange={cambiarPaciente}
@@ -701,7 +721,8 @@ export default function CitasClient() {
 
                     <label>
                       Apellido paterno
-                      <input
+                      <Campo form="alta-rapida"
+                        disabled={cargandoGuardar}
                         name="paterno"
                         value={nuevoPaciente.paterno}
                         onChange={cambiarPaciente}
@@ -712,7 +733,8 @@ export default function CitasClient() {
 
                     <label>
                       Apellido materno
-                      <input
+                      <Campo form="alta-rapida"
+                        disabled={cargandoGuardar}
                         name="materno"
                         value={nuevoPaciente.materno}
                         onChange={cambiarPaciente}
@@ -722,18 +744,19 @@ export default function CitasClient() {
                     </label>
 
                     <button
-                      type="button"
+                      type="submit"
+                      form="alta-rapida"
+                      disabled={cargandoGuardar}
                       className={styles.botonPrincipal}
-                      onClick={registrarPacienteRapido}
                     >
-                      Guardar y seleccionar paciente
+                      {cargandoGuardar ? "Guardando…" : "Guardar y seleccionar paciente"}
                     </button>
                   </div>
                 )}
 
                 <label>
                   Doctora
-                  <select
+                  <Campo as="select"
                     name="idDoctora"
                     value={formulario.idDoctora}
                     onChange={cambiarCampo}
@@ -745,13 +768,13 @@ export default function CitasClient() {
                         {nombreCompleto(doctora)}
                       </option>
                     ))}
-                  </select>
+                  </Campo>
                 </label>
 
                 <div className={styles.camposFechaHora}>
                   <label>
                     Fecha
-                    <input
+                    <Campo
                       type="date"
                       name="fecha"
                       value={formulario.fecha}
@@ -762,7 +785,7 @@ export default function CitasClient() {
 
                   <label>
                     Hora
-                    <input
+                    <Campo
                       type="time"
                       name="hora"
                       value={formulario.hora}
@@ -774,7 +797,7 @@ export default function CitasClient() {
 
                 <label>
                   Motivo de consulta
-                  <textarea
+                  <Campo as="textarea"
                     name="motivo"
                     value={formulario.motivo}
                     onChange={cambiarCampo}
@@ -785,7 +808,7 @@ export default function CitasClient() {
                 </label>
               </div>
 
-              {error && <div className={styles.errorModal}>{error}</div>}
+              {error && !mostrarPacienteNuevo && <div className={styles.errorModal} role="alert">{error}</div>}
 
               <div className={styles.modalAcciones}>
                 <button
@@ -799,7 +822,7 @@ export default function CitasClient() {
                 <button
                   type="submit"
                   className={styles.botonPrincipal}
-                  disabled={cargandoGuardar}
+                  disabled={cargandoGuardar || mostrarPacienteNuevo}
                 >
                   {cargandoGuardar
                     ? "Guardando..."
@@ -809,18 +832,17 @@ export default function CitasClient() {
                 </button>
               </div>
             </form>
-          </div>
-        </div>
+        </Ventana>
       )}
     </div>
   );
 }
 
-function TarjetaEstadistica({ titulo, valor }) {
+function TarjetaEstadistica({ titulo, valor, icono }) {
   return (
     <div className={styles.tarjetaEstadistica}>
-      <span>{titulo}</span>
-      <strong>{valor}</strong>
+      <div className={styles.iconoEstadistica}><Icono nombre={icono} /></div>
+      <div><span>{titulo}</span><strong>{valor}</strong></div>
     </div>
   );
 }

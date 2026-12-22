@@ -1,3 +1,4 @@
+import { errorCampo, identificador } from "@/lib/validar";
 import { NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
 import { verificarAcceso } from "@/lib/dal";
@@ -22,9 +23,9 @@ export async function PATCH(request, context) {
     if (acceso.error) return acceso.error;
 
     const parametros = await context.params;
-    const idCita = Number(parametros.idCita);
+    const idCita = identificador(parametros.idCita);
 
-    if (!Number.isInteger(idCita) || idCita <= 0) {
+    if (!idCita) {
       return NextResponse.json(
         { mensaje: "El identificador de la cita no es válido." },
         { status: 400 }
@@ -42,7 +43,14 @@ export async function PATCH(request, context) {
       );
     }
 
-    const datos = await request.json();
+    const datos = await request.json().catch(() => null);
+    if (!datos || typeof datos !== "object" || Array.isArray(datos)) {
+      return NextResponse.json({ mensaje: "Los datos enviados no son válidos." }, { status: 400 });
+    }
+    const campos = ["fecha", "hora", "motivo", "idDoctora", "idPaciente", "estado"];
+    if (!campos.some(campo => Object.hasOwn(datos, campo))) {
+      return NextResponse.json({ mensaje: "No se recibieron cambios." }, { status: 400 });
+    }
     const actualizacion = {};
 
     // Fecha
@@ -71,22 +79,14 @@ export async function PATCH(request, context) {
 
     // Motivo
     if (Object.hasOwn(datos, "motivo")) {
-      if (
-        typeof datos.motivo !== "string" ||
-        !datos.motivo.trim()
-        ) {
-        return NextResponse.json(
-            { mensaje: "El motivo de la cita no es válido." },
-            { status: 400 }
-        );
-        }
-
+      const mensaje = errorCampo("motivo", datos.motivo);
+      if (mensaje) return NextResponse.json({ mensaje }, { status: 400 });
       actualizacion.motivo = datos.motivo.trim();
     }
 
     // Doctora
     const doctoraId = Object.hasOwn(datos, "idDoctora")
-      ? Number(datos.idDoctora)
+      ? identificador(datos.idDoctora)
       : citaActual.idDoctora;
 
     if (
@@ -116,7 +116,7 @@ export async function PATCH(request, context) {
 
     // Paciente
     const pacienteId = Object.hasOwn(datos, "idPaciente")
-      ? Number(datos.idPaciente)
+      ? identificador(datos.idPaciente)
       : citaActual.idPaciente;
 
     if (

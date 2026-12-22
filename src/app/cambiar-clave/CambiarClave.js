@@ -1,5 +1,6 @@
 "use client";
 
+import { claveValida } from "@/lib/validar";
 import Marca from "@/components/Marca";
 import { useState } from "react";
 import s from "../login/page.module.css";
@@ -13,6 +14,8 @@ export default function CambiarClave({ obligatorio, usuario }) {
     evento.preventDefault();
     const { actual, nueva, repetir } = Object.fromEntries(new FormData(evento.currentTarget));
     if (nueva !== repetir) return setError("Las contraseñas nuevas no coinciden.");
+    if (!claveValida(nueva)) return setError("Usa al menos 8 caracteres sin contar espacios en los extremos y hasta 72 bytes.");
+    if (actual === nueva) return setError("Elige una contraseña diferente de la actual.");
     setOcupado(true);
     setError("");
     try {

@@ -1,9 +1,10 @@
 
 "use client";
 
+import { Icono } from "@/components/Icono";
 import Marca from "@/components/Marca";
 import { useState } from "react";
-import styles from "./page.module.css";
+import s from "./page.module.css";
 
 export default function LoginPage() {
   const [mostrarPassword, setMostrarPassword] = useState(false);
@@ -14,7 +15,6 @@ export default function LoginPage() {
     event.preventDefault();
 
     setMensaje("");
-    setCargando(true);
 
     const formulario = new FormData(event.currentTarget);
 
@@ -23,6 +23,11 @@ export default function LoginPage() {
       password: formulario.get("password"),
     };
 
+    if (!datos.usuario.trim()) return setMensaje("Escribe tu nombre de usuario.");
+    if (new TextEncoder().encode(datos.password).length > 72) {
+      return setMensaje("La contraseña supera el límite de 72 bytes.");
+    }
+    setCargando(true);
     try {
       const respuesta = await fetch("/api/auth/login", {
         method: "POST",
@@ -50,135 +55,46 @@ export default function LoginPage() {
   }
 
   return (
-    <main className={styles.contenedor}>
-      <section className={styles.panelLogin}>
-        <div className={styles.logo}>
-          <Marca completa />
-        </div>
-
-        <div className={styles.formularioContenedor}>
-          <div className={styles.encabezado}>
-            <span className={styles.etiqueta}>BIENVENIDO</span>
+    <main className={s.acceso}>
+      <div className={s.marco}>
+        <section className={s.panel}>
+          <div className={s.logo}><Marca completa /></div>
+          <div className={s.encabezado}>
             <h1>Iniciar sesión</h1>
-            <p>
-              Ingresa tus credenciales para acceder al
-              sistema de gestión de citas médicas.
-            </p>
+            <p>Accede al sistema de citas médicas.</p>
           </div>
-
           <form onSubmit={manejarLogin}>
-            <div className={styles.campo}>
+            <div className={s.campo}>
               <label htmlFor="usuario">Usuario</label>
-              <input
-                id="usuario"
-                name="usuario"
-                type="text"
-                placeholder="Ingresa tu usuario"
-                autoComplete="username"
-                autoCapitalize="none"
-                spellCheck={false}
-                required
-                disabled={cargando}
-              />
+              <div className={s.control}>
+                <Icono nombre="persona" />
+                <input id="usuario" name="usuario" type="text" placeholder="Ingresa tu usuario"
+                  maxLength={50} autoComplete="username" autoCapitalize="none" spellCheck={false} required disabled={cargando} />
+              </div>
             </div>
-
-            <div className={styles.campo}>
+            <div className={s.campo}>
               <label htmlFor="password">Contraseña</label>
-
-              <div className={styles.passwordContenedor}>
-                <input
-                  id="password"
-                  name="password"
-                  type={mostrarPassword ? "text" : "password"}
-                  placeholder="Ingresa tu contraseña"
-                  autoComplete="current-password"
-                  required
-                  disabled={cargando}
-                />
-
-                <button
-                  type="button"
-                  className={styles.botonMostrar}
-                  onClick={() =>
-                    setMostrarPassword(!mostrarPassword)
-                  }
-                  disabled={cargando}
-                >
-                  {mostrarPassword ? "Ocultar" : "Mostrar"}
+              <div className={s.control}>
+                <Icono nombre="candado" />
+                <input id="password" name="password" type={mostrarPassword ? "text" : "password"}
+                  placeholder="Ingresa tu contraseña" autoComplete="current-password" required disabled={cargando} />
+                <button type="button" aria-label={mostrarPassword ? "Ocultar contraseña" : "Mostrar contraseña"}
+                  onClick={() => setMostrarPassword(!mostrarPassword)} disabled={cargando}>
+                  <Icono nombre={mostrarPassword ? "ocultar" : "ver"} />
                 </button>
               </div>
             </div>
-
-            <button
-              type="submit"
-              className={styles.botonLogin}
-              disabled={cargando}
-            >
-              {cargando ? "Verificando..." : "Ingresar al sistema"}
-              {!cargando && <span>→</span>}
+            {mensaje && <p className={s.mensaje} role="alert">{mensaje}</p>}
+            <button type="submit" className={s.botonLogin} disabled={cargando}>
+              {cargando ? "Verificando…" : "Ingresar al sistema"}
+              {!cargando && <Icono nombre="flecha" />}
             </button>
-
-            {mensaje && (
-              <p className={styles.mensaje} role="alert">
-                {mensaje}
-              </p>
-            )}
           </form>
-
-          <p className={styles.pieFormulario}>
-            Acceso exclusivo para personal autorizado.
-          </p>
-        </div>
-
-        <footer className={styles.footer}>
-          © 2026 REHABIMED. Todos los derechos reservados.
-        </footer>
-      </section>
-
-      <section className={styles.panelVisual}>
-        <div
-          className={`${styles.decoracion} ${styles.decoracionUno}`}
-        ></div>
-
-        <div
-          className={`${styles.decoracion} ${styles.decoracionDos}`}
-        ></div>
-
-        <div className={styles.contenidoVisual}>
-          <div className={styles.iconoMedico}>⚕</div>
-
-          <span className={styles.textoSuperior}>
-            GESTIÓN MÉDICA INTELIGENTE
-          </span>
-
-          <h2>
-            Una mejor organización
-            <br />
-            para una mejor atención.
-          </h2>
-
-          <p>
-            Administra tus citas, organiza la información
-            de tus pacientes y mantén una gestión médica
-            sencilla y eficiente.
-          </p>
-
-          <div className={styles.tarjetaInformativa}>
-            <div className={styles.puntoVerde}></div>
-
-            <div>
-              <strong>Todo en un solo lugar</strong>
-              <span>
-                Organización y control de tus citas médicas.
-              </span>
-            </div>
-          </div>
-        </div>
-
-        <div className={styles.textoInferior}>
-          Simplificando la gestión de cada consulta.
-        </div>
-      </section>
+        </section>
+        <aside className={s.visual}>
+          <h2>Cada cita, un paso<br /> hacia el bienestar.</h2>
+        </aside>
+      </div>
     </main>
   );
 }

@@ -1,8 +1,12 @@
 
 "use client";
 
+import { Icono } from "@/components/Icono";
+
 import { useCallback, useEffect, useMemo, useState } from "react";
-import styles from "./doctoras.module.css";
+import Campo from "../Campo";
+import { Ventana, useConfirmar } from "../Ventana";
+import styles from "../gestion.module.css";
 
 const FORMULARIO_INICIAL = {
   nombre: "",
@@ -12,6 +16,7 @@ const FORMULARIO_INICIAL = {
 };
 
 export default function DoctorasClient() {
+  const confirmar = useConfirmar();
   const [doctoras, setDoctoras] = useState([]);
   const [cargando, setCargando] = useState(true);
   const [busqueda, setBusqueda] = useState("");
@@ -185,7 +190,7 @@ export default function DoctorasClient() {
     const accion =
       nuevoEstado === "ACTIVO" ? "activar" : "desactivar";
 
-    const confirmado = window.confirm(
+    const confirmado = await confirmar(
       `¿Deseas ${accion} a la Dra. ${doctora.nombre} ${doctora.paterno} ${doctora.materno}?`
     );
 
@@ -224,7 +229,7 @@ export default function DoctorasClient() {
     const pregunta = accion === "restablecer"
       ? `¿Restablecer la contraseña de la Dra. ${nombre} (@${doctora.Usuario.usuario})?\n\nSe invalidarán sus sesiones y deberá cambiar la clave al volver a ingresar.`
       : `¿Crear una cuenta para la Dra. ${nombre}?`;
-    if (guardando || !window.confirm(pregunta)) return;
+    if (guardando || !(await confirmar(pregunta))) return;
     setGuardando(true);
     setMensaje("");
     try {
@@ -311,7 +316,7 @@ export default function DoctorasClient() {
       {/* ESTADÍSTICAS */}
       <div className={styles.estadisticas}>
         <div className={styles.tarjetaEstadistica}>
-          <div className={styles.iconoEstadistica}>✚</div>
+          <div className={styles.iconoEstadistica}><Icono nombre="doctora" tam={18} /></div>
 
           <div>
             <span>Total de doctoras</span>
@@ -320,7 +325,7 @@ export default function DoctorasClient() {
         </div>
 
         <div className={styles.tarjetaEstadistica}>
-          <div className={styles.iconoEstadistica}>✓</div>
+          <div className={styles.iconoEstadistica}><Icono nombre="listo" /></div>
 
           <div>
             <span>Doctoras activas</span>
@@ -329,7 +334,7 @@ export default function DoctorasClient() {
         </div>
 
         <div className={styles.tarjetaEstadistica}>
-          <div className={styles.iconoEstadistica}>⊘</div>
+          <div className={styles.iconoEstadistica}><Icono nombre="pausa" /></div>
 
           <div>
             <span>Doctoras inactivas</span>
@@ -356,11 +361,12 @@ export default function DoctorasClient() {
         {/* FILTROS */}
         <div className={styles.filtros}>
           <div className={styles.busqueda}>
-            <span>⌕</span>
+            <span><Icono nombre="buscar" tam={18} /></span>
 
             <input
               type="search"
               placeholder="Buscar por nombre, celular o usuario..."
+              aria-label="Buscar en doctoras"
               value={busqueda}
               onChange={(e) => setBusqueda(e.target.value)}
             />
@@ -382,7 +388,7 @@ export default function DoctorasClient() {
           <table className={styles.tabla}>
             <thead>
               <tr>
-                <th>Doctora</th>
+                <th>Nombre(s)</th>
                 <th>Apellido paterno</th>
                 <th>Apellido materno</th>
                 <th>Celular</th>
@@ -416,7 +422,6 @@ export default function DoctorasClient() {
 
                         <div>
                           <strong>{doctora.nombre}</strong>
-                          <small>ID: {doctora.idDoctora}</small>
                         </div>
                       </div>
                     </td>
@@ -477,7 +482,7 @@ export default function DoctorasClient() {
                           doctora.Usuario.estado === "ACTIVO" && (
                             <button type="button" className={styles.crearCuenta}
                               disabled={guardando} onClick={() => gestionarAcceso(doctora, "restablecer")}>
-                              Restablecer clave
+                              Restablecer contraseña
                             </button>
                           )}
                         {doctora.estado === "ACTIVO" && !doctora.Usuario && (
@@ -494,7 +499,7 @@ export default function DoctorasClient() {
                           title="Editar doctora"
                           aria-label={`Editar ${doctora.nombre}`}
                         >
-                          ✎
+                          <Icono nombre="editar" tam={18} />
                         </button>
 
                         <button
@@ -531,18 +536,7 @@ export default function DoctorasClient() {
 
       {/* MODAL CREAR / EDITAR */}
       {modalAbierto && (
-        <div
-          className={styles.fondoModal}
-          onMouseDown={(e) => {
-            if (e.target === e.currentTarget) cerrarModal();
-          }}
-        >
-          <div
-            className={styles.modal}
-            role="dialog"
-            aria-modal="true"
-            aria-labelledby="titulo-modal"
-          >
+        <Ventana cerrar={cerrarModal} icono="doctora">
             <div className={styles.modalEncabezado}>
               <div>
                 <span className={styles.etiqueta}>
@@ -569,7 +563,7 @@ export default function DoctorasClient() {
                 disabled={guardando}
                 aria-label="Cerrar ventana"
               >
-                ×
+                <Icono nombre="cerrar" />
               </button>
             </div>
 
@@ -578,7 +572,7 @@ export default function DoctorasClient() {
                 <label>
                   Nombre(s)
 
-                  <input
+                  <Campo
                     type="text"
                     name="nombre"
                     value={formulario.nombre}
@@ -592,7 +586,7 @@ export default function DoctorasClient() {
                 <label>
                   Apellido paterno
 
-                  <input
+                  <Campo
                     type="text"
                     name="paterno"
                     value={formulario.paterno}
@@ -606,7 +600,7 @@ export default function DoctorasClient() {
                 <label>
                   Apellido materno
 
-                  <input
+                  <Campo
                     type="text"
                     name="materno"
                     value={formulario.materno}
@@ -620,7 +614,7 @@ export default function DoctorasClient() {
                 <label>
                   Número de celular
 
-                  <input
+                  <Campo
                     type="tel"
                     name="numeroCelular"
                     value={formulario.numeroCelular}
@@ -666,8 +660,7 @@ export default function DoctorasClient() {
                 </button>
               </div>
             </form>
-          </div>
-        </div>
+        </Ventana>
       )}
 
     </section>

@@ -2,7 +2,8 @@
 "use client";
 
 import Marca from "@/components/Marca";
-import { useState } from "react";
+import { Icono } from "./Icono";
+import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import styles from "./Navbar.module.css";
@@ -15,6 +16,26 @@ export default function Navbar({ usuario }) {
   const [menuPerfil, setMenuPerfil] = useState(false);
   const [notificaciones, setNotificaciones] = useState(false);
   const [cerrandoSesion, setCerrandoSesion] = useState(false);
+
+  const barra = useRef(null);
+  const [error, setError] = useState("");
+
+  useEffect(() => {
+    function fuera(e) {
+      if (!barra.current?.contains(e.target)) cerrarMenus();
+    }
+    function tecla(e) {
+      if (e.key === "Escape") cerrarMenus();
+    }
+    document.addEventListener("pointerdown", fuera);
+    document.addEventListener("focusin", fuera);
+    document.addEventListener("keydown", tecla);
+    return () => {
+      document.removeEventListener("pointerdown", fuera);
+      document.removeEventListener("focusin", fuera);
+      document.removeEventListener("keydown", tecla);
+    };
+  }, []);
 
   const esAdministrador = usuario.rol === "ADMINISTRADOR";
 
@@ -31,22 +52,22 @@ export default function Navbar({ usuario }) {
     {
       nombre: "Inicio",
       ruta: "/dashboard",
-      icono: "⌂",
+      icono: "inicio",
     },
     {
       nombre: "Citas",
       ruta: "/dashboard/citas",
-      icono: "▦",
+      icono: "calendario",
     },
     {
       nombre: "Doctoras",
       ruta: "/dashboard/doctoras",
-      icono: "✚",
+      icono: "doctora",
     },
     {
       nombre: "Pacientes",
       ruta: "/dashboard/pacientes",
-      icono: "♙",
+      icono: "grupo",
     },
   ];
 
@@ -54,7 +75,7 @@ export default function Navbar({ usuario }) {
     enlaces.push({
       nombre: "Usuarios",
       ruta: "/dashboard/usuarios",
-      icono: "♧",
+      icono: "cuenta",
     });
   }
 
@@ -73,6 +94,7 @@ export default function Navbar({ usuario }) {
   }
 
   async function manejarCerrarSesion() {
+    setError("");
     setCerrandoSesion(true);
 
     try {
@@ -90,12 +112,13 @@ export default function Navbar({ usuario }) {
       router.refresh();
     } catch (error) {
       console.error("Error al cerrar sesión:", error);
+      setError("No se pudo cerrar la sesión. Vuelve a intentarlo.");
       setCerrandoSesion(false);
     }
   }
 
   return (
-    <header className={styles.navbar}>
+    <header ref={barra} className={styles.navbar}>
       <div className={styles.contenedor}>
         <Link
           href="/dashboard"
@@ -105,7 +128,7 @@ export default function Navbar({ usuario }) {
           <Marca />
         </Link>
 
-        <nav
+        <nav aria-label="Secciones" id="secciones"
           className={`${styles.navegacion} ${
             menuMovil ? styles.navegacionAbierta : ""
           }`}
@@ -113,6 +136,7 @@ export default function Navbar({ usuario }) {
           {enlaces.map((enlace) => (
             <Link
               key={enlace.ruta}
+              aria-current={esActivo(enlace.ruta) ? "page" : undefined}
               href={enlace.ruta}
               onClick={cerrarMenus}
               className={`${styles.enlace} ${
@@ -121,10 +145,7 @@ export default function Navbar({ usuario }) {
                   : ""
               }`}
             >
-              <span className={styles.iconoEnlace}>
-                {enlace.icono}
-              </span>
-
+              <Icono nombre={enlace.icono} tam={18} />
               {enlace.nombre}
             </Link>
           ))}
@@ -135,14 +156,14 @@ export default function Navbar({ usuario }) {
             <button
               type="button"
               className={styles.botonIcono}
-              aria-label="Notificaciones"
+              aria-label="Notificaciones" aria-expanded={notificaciones}
               onClick={() => {
+                setMenuMovil(false);
                 setNotificaciones(!notificaciones);
                 setMenuPerfil(false);
               }}
             >
-              ♧
-              <span className={styles.indicador}></span>
+              <Icono nombre="campana" />
             </button>
 
             {notificaciones && (
@@ -157,7 +178,9 @@ export default function Navbar({ usuario }) {
             <button
               type="button"
               className={styles.perfil}
+              aria-label="Mi perfil" aria-expanded={menuPerfil}
               onClick={() => {
+                setMenuMovil(false);
                 setMenuPerfil(!menuPerfil);
                 setNotificaciones(false);
               }}
@@ -171,22 +194,22 @@ export default function Navbar({ usuario }) {
                 <span>{nombreRol}</span>
               </div>
 
-              <span className={styles.flecha}>⌄</span>
+              <Icono nombre="abajo" tam={16} />
             </button>
 
             {menuPerfil && (
               <div className={styles.panelPerfil}>
                 <strong>{usuario.nombre}</strong>
-                <span>{usuario.usuario}</span>
-                <span>{nombreRol}</span>
-
-                <div className={styles.separador}></div>
+                <span>@{usuario.usuario}</span>
+                <span className={styles.rol}>{nombreRol}</span>
+                {error && <p role="alert">{error}</p>}
 
                 <button
                   type="button"
                   onClick={manejarCerrarSesion}
                   disabled={cerrandoSesion}
                 >
+                  <Icono nombre="salir" tam={18} />
                   {cerrandoSesion
                     ? "Cerrando sesión..."
                     : "Cerrar sesión"}
@@ -198,11 +221,11 @@ export default function Navbar({ usuario }) {
           <button
             type="button"
             className={styles.botonMovil}
-            aria-label="Abrir menú"
+            aria-controls="secciones" aria-label={menuMovil ? "Cerrar menú" : "Abrir menú"}
             aria-expanded={menuMovil}
-            onClick={() => setMenuMovil(!menuMovil)}
+            onClick={() => { cerrarMenus(); setMenuMovil(!menuMovil); }}
           >
-            {menuMovil ? "✕" : "☰"}
+            <Icono nombre={menuMovil ? "cerrar" : "menu"} />
           </button>
         </div>
       </div>

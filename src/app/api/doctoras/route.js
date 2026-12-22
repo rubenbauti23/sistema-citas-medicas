@@ -1,3 +1,4 @@
+import { validarFicha } from "@/lib/validar";
 
 import { NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
@@ -49,65 +50,14 @@ export async function POST(request) {
 
     if (acceso.error) return acceso.error;
 
-    const datos = (await request.json().catch(() => null)) ?? {};
-
-    const nombre =
-      typeof datos.nombre === "string"
-        ? datos.nombre.trim()
-        : "";
-
-    const paterno =
-      typeof datos.paterno === "string"
-        ? datos.paterno.trim()
-        : "";
-
-    const materno =
-      typeof datos.materno === "string"
-        ? datos.materno.trim()
-        : "";
-
-    const numeroCelular =
-      typeof datos.numeroCelular === "string"
-        ? datos.numeroCelular.trim()
-        : "";
-
-    const nombreCompleto = `${nombre} ${paterno}`;
-
-    // Validar información recibida.
-    if (
-      !nombre ||
-      !paterno ||
-      !materno ||
-      !numeroCelular ||
-      nombre.length > 50 ||
-      paterno.length > 50 ||
-      materno.length > 50 ||
-      numeroCelular.length > 20 ||
-      nombreCompleto.length > 100
-    ) {
-      return NextResponse.json(
-        {
-          mensaje:
-            "Completa todos los campos. Los nombres y apellidos admiten hasta 50 caracteres, el celular hasta 20 y el nombre completo de la cuenta hasta 100.",
-        },
-        { status: 400 }
-      );
+    const datos = await request.json().catch(() => null);
+    if (!datos || typeof datos !== "object" || Array.isArray(datos)) {
+      return NextResponse.json({ mensaje: "Los datos enviados no son válidos." }, { status: 400 });
     }
 
-    // Validar que existan al menos tres dígitos en el celular.
-    const digitosCelular = numeroCelular.replace(/\D/g, "");
+    const { data: ficha, mensaje } = validarFicha(datos, true);
+    if (mensaje) return NextResponse.json({ mensaje }, { status: 400 });
 
-    if (digitosCelular.length < 3) {
-      return NextResponse.json(
-        {
-          mensaje:
-            "El número de celular debe contener al menos tres dígitos.",
-        },
-        { status: 400 }
-      );
-    }
-
-    const ficha = { nombre, paterno, materno, numeroCelular };
     const resultado = await prisma.$transaction(async tx => {
       const repetida = await tx.doctora.findFirst({
         where: ficha, select: { idDoctora: true },

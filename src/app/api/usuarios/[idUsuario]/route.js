@@ -1,3 +1,4 @@
+import { errorCampo, identificador } from "@/lib/validar";
 import { NextResponse } from "next/server";
 import bcrypt from "bcryptjs";
 import { prisma } from "@/lib/prisma";
@@ -14,9 +15,9 @@ export async function PATCH(request, context) {
 
     // En Next.js actual, params es una promesa.
     const parametros = await context.params;
-    const idUsuario = Number(parametros.idUsuario);
+    const idUsuario = identificador(parametros.idUsuario);
 
-    if (!Number.isInteger(idUsuario) || idUsuario <= 0) {
+    if (!idUsuario) {
       return NextResponse.json(
         { mensaje: "El identificador del usuario no es válido." },
         { status: 400 }
@@ -34,40 +35,19 @@ export async function PATCH(request, context) {
       );
     }
 
-    const datos = await request.json();
+    const datos = await request.json().catch(() => null);
+    if (!datos || typeof datos !== "object" || Array.isArray(datos)) {
+      return NextResponse.json({ mensaje: "Los datos enviados no son válidos." }, { status: 400 });
+    }
     const data = {};
 
-    // Nombre.
-    if (Object.hasOwn(datos, "nombre")) {
-      const nombre =
-        typeof datos.nombre === "string" ? datos.nombre.trim() : "";
-
-      if (!nombre || nombre.length > 100) {
-        return NextResponse.json(
-          { mensaje: "El nombre es obligatorio y no debe superar los 100 caracteres." },
-          { status: 400 }
-        );
-      }
-
-      data.nombre = nombre;
+    for (const campo of ["nombre", "usuario"]) {
+      if (!Object.hasOwn(datos, campo)) continue;
+      const mensaje = errorCampo(campo, datos[campo], 100);
+      if (mensaje) return NextResponse.json({ mensaje }, { status: 400 });
+      data[campo] = datos[campo].trim();
     }
-
-    // Nombre de usuario.
-    if (Object.hasOwn(datos, "usuario")) {
-      const usuario =
-        typeof datos.usuario === "string"
-          ? datos.usuario.trim().toLowerCase()
-          : "";
-
-      if (!usuario || usuario.length > 50) {
-        return NextResponse.json(
-          { mensaje: "El nombre de usuario es obligatorio y no debe superar los 50 caracteres." },
-          { status: 400 }
-        );
-      }
-
-      data.usuario = usuario;
-    }
+    if (data.usuario) data.usuario = data.usuario.toLowerCase();
 
     // Rol.
     if (Object.hasOwn(datos, "rol")) {
@@ -101,16 +81,8 @@ export async function PATCH(request, context) {
     if (Object.hasOwn(datos, "password")) {
       const password = datos.password;
 
-      if (
-        typeof password !== "string" ||
-        password.length < 8 ||
-        Buffer.byteLength(password, "utf8") > 72
-      ) {
-        return NextResponse.json(
-          { mensaje: "La contraseña debe tener al menos 8 caracteres y no superar los 72 bytes." },
-          { status: 400 }
-        );
-      }
+      const mensaje = errorCampo("password", password);
+      if (mensaje) return NextResponse.json({ mensaje }, { status: 400 });
 
       data.passwordHash = await bcrypt.hash(password, 12);
     }
